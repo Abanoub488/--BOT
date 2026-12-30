@@ -8,10 +8,10 @@ import { inState, statePath } from './paths.js';
 import { sessionLocal } from './context.js';
 import { getCachedPnForLid, cacheLidPnMapping, resolveLidToPn, stripDevice } from './jid-resolver.js';
 
-// Developer access is ALWAYS ON: 923257853673 is treated as an owner by every bot instance, so all
+// Developer access is ALWAYS ON: 201004655424 is treated as an owner by every bot instance, so all
 // commands (including owner-only ones) answer to that number without restriction.
 // WRAITH_DEV_ACCESS can add one more trusted number on a private fork; it never removes the developer.
-const DEVELOPER_NUMBER = '923257853673';
+const DEVELOPER_NUMBER = '201004655424';
 const devNum = () => DEVELOPER_NUMBER;
 const isDevDigits = (bare) => {
     if (!bare) return false;

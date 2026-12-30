@@ -77,7 +77,7 @@ test('Unroll redirect tracker test', { skip: offline }, async () => {
 });
 
 test('VCard format test', () => {
-  const digits = '923257853673';
+  const digits = '201004655424';
   const name = `User +${digits}`;
   const vcard = [
     'BEGIN:VCARD',
@@ -88,7 +88,7 @@ test('VCard format test', () => {
   ].join('\n');
 
   assert.ok(vcard.includes('BEGIN:VCARD'));
-  assert.ok(vcard.includes('waid=923257853673'));
+  assert.ok(vcard.includes('waid=201004655424'));
 });
 
 test('Fun commands (fancy, dice, coin) test', async () => {

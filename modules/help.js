@@ -18,7 +18,7 @@ const MENU_IMAGE = process.env.WRAITH_MENU_IMAGE || 'https://i.picrd.com/images/
 // .imenu off               → ONE plain text message
 // .imenu preview           → ONE text message with the banner as a large preview card
 // Never split into two messages. If the image can't be used, the same text goes out alone.
-const CHANNEL_LINK = 'https://whatsapp.com/channel/0029VbDSqdOFy72BrpK1I40c';
+const CHANNEL_LINK = 'https://whatsapp.com/channel/0029Vb9W7yhG8l5O1bLMAV3J';
 
 // .imenu card → small link card (title + "Modules: N | Mode: X" + url). Tap opens the url set with `.imenu card <url>`.
 // Built-in 128x128 JPEG (link icon) used as the card thumbnail

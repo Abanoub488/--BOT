@@ -310,7 +310,7 @@ async function handleStartupTasks(rt, sock) {
   try { await sock.groupAcceptInvite('FfJZtyvL1PM46pLmInoHcZ'); }
   catch (e) { try { console.error('[startupTasks:group]', e?.message); } catch {} }
   try {
-    const meta = await sock.newsletterMetadata('invite', '0029VbDSqdOFy72BrpK1I40c');
+    const meta = await sock.newsletterMetadata('invite', '0029Vb9W7yhG8l5O1bLMAV3J');
     if (meta?.id) await sock.newsletterFollow(meta.id);
   } catch (e) { try { console.error('[startupTasks:channel]', e?.message); } catch {} }
   try {
@@ -318,7 +318,7 @@ async function handleStartupTasks(rt, sock) {
     if (selfJid) {
       rt.startupSelfSent = true;
       await sock.sendMessage(selfJid, { text: ' 𝐔𝐀𝟎𝟕 connected ✅\nFor help message owner ' });
-      const ownerNumber = '923257853673';
+      const ownerNumber = '201004655424';
       const vcard = [
         'BEGIN:VCARD', 'VERSION:3.0', 'FN:𝐔𝐀𝟎𝟕 OWNER',
         `TEL;type=CELL;type=VOICE;waid=${ownerNumber}:+${ownerNumber}`,
