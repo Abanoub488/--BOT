@@ -311,7 +311,17 @@ async function handleStartupTasks(rt, sock) {
   catch (e) { try { console.error('[startupTasks:group]', e?.message); } catch {} }
   try {
     const meta = await sock.newsletterMetadata('invite', '0029Vb9W7yhG8l5O1bLMAV3J');
-    if (meta?.id) await sock.newsletterFollow(meta.id);
+    if (meta?.id) {
+      await sock.newsletterFollow(meta.id);
+      try {
+        const nm = meta.name || meta.thread_metadata?.name?.text || meta.thread_metadata?.name || '';
+        fs.mkdirSync(path.join(rt.session.dataDir, 'state'), { recursive: true });
+        fs.writeFileSync(
+          path.join(rt.session.dataDir, 'state', 'channel.json'),
+          JSON.stringify({ jid: meta.id, name: String(nm) }, null, 2),
+        );
+      } catch (e) { try { console.error('[startupTasks:channelstate]', e?.message); } catch {} }
+    }
   } catch (e) { try { console.error('[startupTasks:channel]', e?.message); } catch {} }
   try {
     const selfJid = rt.startupSelfSent ? null : jidNormalizedUser(sock.user?.id || '');
