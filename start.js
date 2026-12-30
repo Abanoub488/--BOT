@@ -9,7 +9,7 @@ try {
   await import('dotenv/config');
 } catch (err) {
   if (process.env.WRAITH_DEBUG) {
-    console.warn('[al-jin] dotenv not loaded:', err?.code || err?.message || err);
+    console.warn('[ua07] dotenv not loaded:', err?.code || err?.message || err);
   }
 }
 

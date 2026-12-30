@@ -76,7 +76,7 @@ function loadEnvFile(file) {
     }
   } catch (e) {
     console.warn(
-      '[al-jin] .env load skipped:',
+      '[ua07] .env load skipped:',
       e.message
     );
   }
@@ -107,7 +107,7 @@ if (!process.env.UV_THREADPOOL_SIZE) {
 // 3. Constants
 // ─────────────────────────────────────────────
 const SOURCE =
-  'https://github.com/themalik-g/al-jin-whatsapp-bot.git';
+  'https://github.com/Abanoub488/--BOT.git';
 
 const BRANCH =
   process.env.WRAITH_BRANCH || 'main';
@@ -272,7 +272,7 @@ function repoRoot() {
   ) {
     say(
       yellow(
-        'fetching al-jin from origin…'
+        'fetching ua07 from origin…'
       )
     );
 
@@ -308,7 +308,7 @@ function downloadZip(dir) {
     BRANCH +
     '.tar.gz';
 
-  const tmp = path.join(__dirname, 'al-jin-source.tar.gz');
+  const tmp = path.join(__dirname, 'ua07-source.tar.gz');
 
   const dl = spawnSync(
     process.execPath,
