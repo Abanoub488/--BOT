@@ -287,6 +287,8 @@ const quranCommandSmart  = lazy('./modules/x-quran.js', 'quranCommandSmart');
 const mushafCommand      = lazy('./modules/x-quran.js', 'mushafCommand');
 const bibleCommand       = lazy('./modules/x-christian.js', 'bibleCommand');
 const bibleBookCommand   = lazy('./modules/x-christian.js', 'bibleBookCommand');
+const feastsCommand      = lazy('./modules/x-christian.js', 'feastsCommand');
+const feastCommand       = lazy('./modules/x-christian.js', 'feastCommand');
 const religionGate       = lazy('./modules/x-christian.js', 'religionGate');
 
 // getMode + EPHOTO list, resolved lazily via cached promises
@@ -588,7 +590,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'islamic', 'hadith', 'quransearch', 'hadeessearch', 'islamsearch', 'qs', 'hs', 'is',
         'religion', 'دين', 'verse', 'اية', 'psalm', 'مزمور', 'saint', 'قديس', 'prayer', 'صلاة',
         'coptic', 'قبطي', 'psalms', 'مزامير', 'christian', 'gospel', 'انجيل', 'إنجيل', 'قرآن',
-        'bible', 'سفر', 'mushaf', 'مصحف',
+        'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -1039,6 +1041,11 @@ export async function dispatch(sock, update, sessionId = 'main') {
           }
           case 'bible':
           case 'سفر': await bibleCommand(csock, chat, msg, rest); break;
+          case 'feasts':
+          case 'اعياد':
+          case 'أعياد': await feastsCommand(csock, chat, msg, rest); break;
+          case 'feast':
+          case 'عيد': await feastCommand(csock, chat, msg, rest); break;
           case 'img':
           case 'image': await imageCommand(csock, chat, msg, rest); break;
           case 'movie': await movieCommand(csock, chat, msg, rest); break;

@@ -385,6 +385,16 @@ const BASE_COMMAND_DETAILS = {
     description: 'Sends a short prayer from the Coptic Agpeya (the prayer of the day rotates through the bundled prayers of the Morning Hour).',
     usage: ['.prayer', '.صلاة'],
   },
+  feasts: {
+    title: '🎉 Coptic Feasts of the Year',
+    description: 'Lists the seven major Lord\'s feasts (الأعياد السيدية الكبرى) with their Gregorian date, weekday and Coptic date for the current Gregorian year. Nothing is a stored date table: Easter comes from the Orthodox paschal rule (Julian computus, converted), Palm Sunday, Ascension and Pentecost are counted from it, and Nativity (29 Kiahk), Epiphany (11 Toba) and Annunciation (29 Baramhat) are placed by the Coptic calendar.',
+    usage: ['.feasts', '.أعياد'],
+  },
+  feast: {
+    title: '🎉 One Coptic Feast',
+    description: 'One feast by name, in Arabic or English: its date this year, its Coptic date and how many days are left (or gone).',
+    usage: ['.feast القيامة', '.feast الشعانين', '.feast nativity', '.عيد الغطاس'],
+  },
   bible: {
     title: '📚 Any Book of the Bible',
     description: 'Sends any of the 66 books as a text document: give the Arabic or English name or an abbreviation. With no name (or an unknown one) it lists the books. The same lookup answers .book <name> when the name is a book of the Bible.',
@@ -1000,6 +1010,9 @@ const COMMAND_DETAILS = {
   قرآن: BASE_COMMAND_DETAILS.quran,
   مصحف: BASE_COMMAND_DETAILS.mushaf,
   سفر: BASE_COMMAND_DETAILS.bible,
+  أعياد: BASE_COMMAND_DETAILS.feasts,
+  اعياد: BASE_COMMAND_DETAILS.feasts,
+  عيد: BASE_COMMAND_DETAILS.feast,
   آية: BASE_COMMAND_DETAILS.verse,
   readtext: BASE_COMMAND_DETAILS.ocr,
   exifwipe: BASE_COMMAND_DETAILS.sanitize,
