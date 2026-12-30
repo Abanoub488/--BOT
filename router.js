@@ -274,6 +274,21 @@ const quransearchCommand = lazy('./modules/islamic.js', 'quransearchCommand');
 const hadeessearchCommand = lazy('./modules/islamic.js', 'hadeessearchCommand');
 const islamsearchCommand = lazy('./modules/islamic.js', 'islamsearchCommand');
 
+// religion mode + christian pack (modules/x-christian.js)
+const religionCommand    = lazy('./modules/x-christian.js', 'religionCommand');
+const verseCommand       = lazy('./modules/x-christian.js', 'verseCommand');
+const psalmCommand       = lazy('./modules/x-christian.js', 'psalmCommand');
+const saintCommand       = lazy('./modules/x-christian.js', 'saintCommand');
+const prayerCommand      = lazy('./modules/x-christian.js', 'prayerCommand');
+const copticCommand      = lazy('./modules/x-christian.js', 'copticCommand');
+const psalmsCommand      = lazy('./modules/x-christian.js', 'psalmsCommand');
+const gospelCommand      = lazy('./modules/x-christian.js', 'gospelCommand');
+const quranCommandSmart  = lazy('./modules/x-quran.js', 'quranCommandSmart');
+const mushafCommand      = lazy('./modules/x-quran.js', 'mushafCommand');
+const bibleCommand       = lazy('./modules/x-christian.js', 'bibleCommand');
+const bibleBookCommand   = lazy('./modules/x-christian.js', 'bibleBookCommand');
+const religionGate       = lazy('./modules/x-christian.js', 'religionGate');
+
 // getMode + EPHOTO list, resolved lazily via cached promises
 let _getModePromise = null;
 function getModeLazy() {
@@ -571,6 +586,9 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'wp', 'dp', 'resetwp',
         'prayertimes', 'pts', 'quran', 'sora', 'para', 'muslim', 'bukhari', 'search',
         'islamic', 'hadith', 'quransearch', 'hadeessearch', 'islamsearch', 'qs', 'hs', 'is',
+        'religion', 'دين', 'verse', 'اية', 'psalm', 'مزمور', 'saint', 'قديس', 'prayer', 'صلاة',
+        'coptic', 'قبطي', 'psalms', 'مزامير', 'christian', 'gospel', 'انجيل', 'إنجيل', 'قرآن',
+        'bible', 'سفر', 'mushaf', 'مصحف',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -663,6 +681,12 @@ export async function dispatch(sock, update, sessionId = 'main') {
       let cmdFailed = false;
 
       try {
+        // religion mode: the other side's commands answer with a short note (modules/x-christian.js)
+        try {
+          const gate = await religionGate(verb, rest);
+          if (gate) { await sock.sendMessage(chat, { text: gate }, { quoted: msg }); continue; }
+        } catch (e) { console.error('[router] religion gate', e.message); }
+
         switch (verb) {
           case 'tagallnoadmin': await tagallnoadminCommand(csock, chat, msg, rest); break;
           case 'hidetagnoadmin': await hidetagnoadminCommand(csock, chat, msg, rest); break;
@@ -877,6 +901,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'menu': await helpCommand(csock, chat, msg, rest); break;
           case 'islamic':
           case 'hadith': await helpCommand(csock, chat, msg, ['islamic']); break;
+          case 'christian': await helpCommand(csock, chat, msg, ['christian']); break;
           case 'usermanual': await usermanualCommand(csock, chat, msg); break;
           case 'schedule': await scheduleCommand(csock, chat, msg, rest); break;
           case 'nschedule': await nscheduleCommand(csock, chat, msg, rest); break;
@@ -914,11 +939,31 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'fact': await factCommand(csock, chat, msg); break;
           case 'prayertimes':
           case 'pts': await prayertimesCommand(csock, chat, msg, rest); break;
-          case 'quran': await quranCommand(csock, chat, msg, rest); break;
+          case 'quran':
+          case 'قرآن': await quranCommandSmart(csock, chat, msg, rest); break;
+          case 'mushaf':
+          case 'مصحف': await mushafCommand(csock, chat, msg); break;
           case 'sora': await soraCommand(csock, chat, msg, rest); break;
           case 'para': await paraCommand(csock, chat, msg, rest); break;
           case 'muslim': await muslimCommand(csock, chat, msg, rest); break;
           case 'bukhari': await bukhariCommand(csock, chat, msg, rest); break;
+          case 'religion':
+          case 'دين': await religionCommand(csock, chat, msg, rest); break;
+          case 'verse':
+          case 'اية': await verseCommand(csock, chat, msg, rest); break;
+          case 'psalm':
+          case 'مزمور': await psalmCommand(csock, chat, msg, rest); break;
+          case 'saint':
+          case 'قديس': await saintCommand(csock, chat, msg, rest); break;
+          case 'prayer':
+          case 'صلاة': await prayerCommand(csock, chat, msg, rest); break;
+          case 'coptic':
+          case 'قبطي': await copticCommand(csock, chat, msg, rest); break;
+          case 'psalms':
+          case 'مزامير': await psalmsCommand(csock, chat, msg, rest); break;
+          case 'gospel':
+          case 'انجيل':
+          case 'إنجيل': await gospelCommand(csock, chat, msg, rest); break;
           case 'search': {
             if ((rest[0] || '').toLowerCase() === 'quran') {
               await searchQuranCommand(csock, chat, msg, rest.slice(1));
@@ -986,7 +1031,14 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'islamsearch':
           case 'is': await islamsearchCommand(csock, chat, msg, rest); break;
           case 'book':
-          case 'books': await bookCommand(csock, chat, msg, rest); break;
+          case 'books': {
+            // a Bible book name goes to the Bible, anything else stays a book search
+            const bibleBook = await bibleBookCommand(csock, chat, msg, rest);
+            if (!bibleBook) await bookCommand(csock, chat, msg, rest);
+            break;
+          }
+          case 'bible':
+          case 'سفر': await bibleCommand(csock, chat, msg, rest); break;
           case 'img':
           case 'image': await imageCommand(csock, chat, msg, rest); break;
           case 'movie': await movieCommand(csock, chat, msg, rest); break;

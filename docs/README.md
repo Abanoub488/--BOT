@@ -23,6 +23,7 @@
 - [Movie and series downloader](./whatsapp-movie-series-downloader.md)
 - [Book downloader](./book-downloader.md)
 - [Islamic tools and Quran search](./islamic-tools.md)
+- [Religion mode and Christian tools](./christian-tools.md)
 
 ## Help
 

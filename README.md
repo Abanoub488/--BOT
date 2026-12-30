@@ -156,6 +156,7 @@ Many WhatsApp bots need a custom Baileys fork or extra plugins for the good part
 | **📚 Dedicated book engine** | `.book` finds and sends free books ([details](docs/book-downloader.md)). |
 | **🎬 Dedicated movie and series engine** | Seasons, episodes, paging and quality choice ([details](docs/whatsapp-movie-series-downloader.md)). |
 | **🕌 Quran and Islamic search** | Verse lookup, AI and keyword search, hadith, plus full **Surah** and **Juz/Para** PDF downloads ([details](docs/islamic-tools.md)). |
+| **✝️ Religion mode and Christian tools** | `.religion christian` turns on verse of the day and verse by reference, psalm of the day, saint of the day (Coptic Synaxarium), prayers, the Coptic date, and any of the 66 books of the Bible as a download. Islamic commands answer with a short note while it is on; the default stays muslim ([details](docs/christian-tools.md)). |
 | **⏰ Full scheduling** | Schedule text or media to groups, channels and private chats. |
 | **👥 Complete group management** | Moderation, anti-link, anti-spam, warnings, welcome messages, bulk tools. |
 | **🔑 Custom pairing codes** | Readable codes like `ALMEHTAB` with automatic fallback to a random code (`WRAITH_PAIR_CODES` for your own list). |
@@ -361,7 +362,8 @@ Stuck while deploying? Message the developer on WhatsApp. Support is free and ne
 | Message recovery | Ghost (anti-delete, anti-edit), Peek (view-once), Lurk (status saver) | [Features](docs/features.md) |
 | Downloaders | YouTube, Instagram, TikTok, Facebook, X, Pinterest, Threads, Reddit, GitHub, MediaFire | [Features](docs/features.md#universal-downloader) |
 | Movies, series, books | `.movie` `.series` `.continue` `.book` | [Movies](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) |
-| Islamic tools | `.quran` `.sora` `.para` `.islamsearch` `.bukhari` `.muslim` `.prayertimes` | [Islamic tools](docs/islamic-tools.md) |
+| Islamic tools | `.quran` (verse, surah document, list) `.mushaf` `.sora` `.para` `.islamsearch` `.bukhari` `.muslim` `.prayertimes` | [Islamic tools](docs/islamic-tools.md) |
+| Religion mode and Christian tools | `.religion` `.verse` `.psalm` `.saint` `.prayer` `.coptic` `.psalms` `.gospel` `.book <سفر>` | [Christian tools](docs/christian-tools.md) |
 | Scheduling | `.schedule` for groups, channels and chats, including group open/close | [Features](docs/features.md#scheduling) |
 | Group admin | `.kick` `.promote` `.tagall` `.antilink` `.antispam` `.warn` `.gshield` | [Features](docs/features.md#group-management) |
 | AI and documents | `.jin` `.bot` `.gemini` `.ppt` `.ocr` `.tts` `.subtitle` | [Features](docs/features.md#ai-speech-and-documents) |
@@ -388,7 +390,7 @@ Everything beyond this page lives in [`docs/`](docs/README.md).
 |---|---|
 | 🚀 Getting started | [One-click start](docs/one-click-deploy.md) · [Manual install](docs/manual-install.md) · [Deployment](docs/whatsapp-bot-deployment.md) · [Lite and hosting](docs/lite-and-hosting.md) · [Bun support](docs/bun-launcher.md) |
 | 🎮 Using the bot | [Features](docs/features.md) · [Commands](docs/whatsapp-bot-commands.md) · [Categories](docs/command-categories.md) · [Stealth](docs/stealth.md) · [Settings and keys](docs/settings-and-keys.md) · [Configuration](docs/whatsapp-bot-configuration.md) |
-| 🎬 Dedicated engines | [Movies and series](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) · [Islamic tools](docs/islamic-tools.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) |
+| 🎬 Dedicated engines | [Movies and series](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) · [Islamic tools](docs/islamic-tools.md) · [Christian tools](docs/christian-tools.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) |
 | 🔧 Help | [Troubleshooting](docs/whatsapp-bot-troubleshooting.md) · [FAQ](docs/faq.md) · [Support](docs/support.md) |
 | 🏗️ Reference | [Project structure](docs/project-structure.md) · [Architecture](docs/whatsapp-bot-architecture.md) · [JID system](docs/whatsapp-jid-system.md) · [Changelog](docs/changelog/README.md) · [𝐔𝐀𝟎𝟕 vs other bots](docs/ua07-vs-other-whatsapp-bots.md) · [𝐔𝐀𝟎𝟕 vs Levanter & Knight](docs/ua07-vs-levanter-knight-and-more.md) · [Baileys 7.2.4+ features](docs/baileys-7-features.md) |
 | 🤝 Project | [Contributing](docs/contributing.md) · [MIT License](LICENSE) |

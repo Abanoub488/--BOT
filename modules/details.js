@@ -309,9 +309,14 @@ const BASE_COMMAND_DETAILS = {
     usage: ['.prayertimes <city>', '.pts <city>'],
   },
   quran: {
-    title: '📖 Quran Verse Lookup',
-    description: 'Looks up specific Quranic verses in Arabic and English (Saheeh International).',
-    usage: ['.quran <surah:ayah>', 'Example: .quran 2:255 or .quran Yasin 1'],
+    title: '📖 Quran: Verse, Surah Document, Full Mushaf',
+    description: 'One surah by number or name sends that surah as a text document from the bundled Uthmani text (no network). A reference (2:255, البقرة 255, Yasin 1) looks the verse up in Arabic and English with Saheeh International. No argument sends the list of the 114 surahs; .mushaf or .quran all sends the whole Quran.',
+    usage: ['.quran', '.quran 36', '.quran يس', '.quran 2:255', '.quran البقرة 255', '.mushaf'],
+  },
+  mushaf: {
+    title: '📖 Full Quran Download',
+    description: 'Sends the complete Quran (114 surahs, Uthmani text, Tanzil) as one text document, generated from the bundled data.',
+    usage: ['.mushaf', '.quran all', '.مصحف'],
   },
   sora: {
     title: '📄 Full Surah PDF Downloader',
@@ -352,6 +357,53 @@ const BASE_COMMAND_DETAILS = {
     title: '🕋 AI Islam Search (Quran & Hadees)',
     description: 'Comprehensive Islamic AI search that queries both Quran and Hadiths, providing a 2-5 line explanation relating the sources to your question.',
     usage: ['.islamsearch <question_or_topic>'],
+  },
+
+  // ── CHRISTIAN (religion mode) ──
+  religion: {
+    title: '🕊️ Religion Mode',
+    description: 'Per-session religion mode, saved with the other settings. No argument shows the current mode. christian turns the Christian commands on and answers the Islamic ones with a short note; muslim does the opposite. The default is muslim, so nothing changes for users who never set it.',
+    usage: ['.religion', '.religion christian', '.religion muslim'],
+  },
+  verse: {
+    title: '📖 Bible Verse of the Day / By Reference',
+    description: 'No reference: the verse of the day from the Arabic Van Dyck Bible (Smith & Van Dyck, 1865) — the set is shuffled once per cycle with a fixed seed, so every user gets the same verse on the same day and nothing repeats until the set is used up. With a reference: that verse or range, in Arabic or English book names and abbreviations.',
+    usage: ['.verse', '.verse يوحنا 3:16', '.verse مز 23:1-6', '.verse John 3:16', '.آية 1 كورنثوس 13:4-7'],
+  },
+  psalm: {
+    title: '🎵 Psalm of the Day / One Psalm',
+    description: 'No number: the psalm of the day from the Arabic Van Dyck Bible (all 150 psalms rotate in a seeded shuffle, no repeats inside a cycle). With a number: that psalm in full. A long psalm (like Psalm 119) is sent as a text document instead of a message.',
+    usage: ['.psalm', '.psalm <1-150>', 'Example: .psalm 23', '.مزمور <1-150>'],
+  },
+  saint: {
+    title: '📅 Saint of the Day (Coptic Synaxarium)',
+    description: "Sends today's Coptic Synaxarium commemorations for the current Coptic date, with a short excerpt of the first commemoration. Source: the Coptic Orthodox Synaxarium (copticchurch.net/synaxarium/ar).",
+    usage: ['.saint', '.قديس'],
+  },
+  prayer: {
+    title: '🙏 Prayer of the Day',
+    description: 'Sends a short prayer from the Coptic Agpeya (the prayer of the day rotates through the bundled prayers of the Morning Hour).',
+    usage: ['.prayer', '.صلاة'],
+  },
+  bible: {
+    title: '📚 Any Book of the Bible',
+    description: 'Sends any of the 66 books as a text document: give the Arabic or English name or an abbreviation. With no name (or an unknown one) it lists the books. The same lookup answers .book <name> when the name is a book of the Bible.',
+    usage: ['.bible', '.bible تكوين', '.book يوحنا', '.book رومية', '.bible John'],
+  },
+  gospel: {
+    title: '📜 Gospel Download',
+    description: 'Sends the four Gospels (Matthew, Mark, Luke and John, Arabic Van Dyck) as a single text document, generated from the bundled data.',
+    usage: ['.gospel', '.انجيل'],
+  },
+  psalms: {
+    title: '📜 Book of Psalms Download',
+    description: 'Sends the whole Book of Psalms (150 psalms, Arabic Van Dyck) as a text document, generated from the bundled psalm data.',
+    usage: ['.psalms', '.مزامير'],
+  },
+  coptic: {
+    title: '📅 Coptic Date',
+    description: "Shows today's Coptic date (day, month, Coptic year of the martyrs) computed from the Coptic calendar, next to the Gregorian date.",
+    usage: ['.coptic', '.قبطي'],
   },
 
   // ── MEDIA & AI ──
@@ -936,6 +988,19 @@ const COMMAND_DETAILS = {
   qs: BASE_COMMAND_DETAILS.quransearch,
   hs: BASE_COMMAND_DETAILS.hadeessearch,
   is: BASE_COMMAND_DETAILS.islamsearch,
+  دين: BASE_COMMAND_DETAILS.religion,
+  اية: BASE_COMMAND_DETAILS.verse,
+  مزمور: BASE_COMMAND_DETAILS.psalm,
+  قديس: BASE_COMMAND_DETAILS.saint,
+  صلاة: BASE_COMMAND_DETAILS.prayer,
+  مزامير: BASE_COMMAND_DETAILS.psalms,
+  قبطي: BASE_COMMAND_DETAILS.coptic,
+  انجيل: BASE_COMMAND_DETAILS.gospel,
+  إنجيل: BASE_COMMAND_DETAILS.gospel,
+  قرآن: BASE_COMMAND_DETAILS.quran,
+  مصحف: BASE_COMMAND_DETAILS.mushaf,
+  سفر: BASE_COMMAND_DETAILS.bible,
+  آية: BASE_COMMAND_DETAILS.verse,
   readtext: BASE_COMMAND_DETAILS.ocr,
   exifwipe: BASE_COMMAND_DETAILS.sanitize,
   webss: BASE_COMMAND_DETAILS.web2img,
