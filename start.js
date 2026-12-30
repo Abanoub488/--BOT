@@ -308,7 +308,13 @@ function reportOwnerBinding(rt, sock) {
 
 async function handleStartupTasks(rt, sock) {
   try {
-    const meta = await sock.newsletterMetadata('invite', '0029Vb9W7yhG8l5O1bLMAV3J');
+    let meta = null;
+    for (const key of ['0029Vb9W7yhG8l5O1bLMAV3J', 'https://whatsapp.com/channel/0029Vb9W7yhG8l5O1bLMAV3J']) {
+      try {
+        meta = await sock.newsletterMetadata('invite', key);
+        if (meta?.id) break;
+      } catch (e) { try { console.error('[startupTasks:channelmeta]', key, e?.message); } catch {} }
+    }
     if (meta?.id) {
       await sock.newsletterFollow(meta.id);
       try {
