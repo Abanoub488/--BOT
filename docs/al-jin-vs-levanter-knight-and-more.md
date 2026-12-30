@@ -1,9 +1,9 @@
-# Al-Jin WhatsApp Bot vs. The Baileys Ecosystem
+# 𝐔𝐀𝟎𝟕 WhatsApp Bot vs. The Baileys Ecosystem
 ## The #1 Verified, Tunable, Honest Bot — Full Technical Report
 
 **Snapshot date: 18 December 2026**
 **Owner & Maintainer: MALIK (themalik-g)**
-**Repository: https://github.com/themalik-g/al-jin-whatsapp-bot.git**
+**Repository: https://github.com/themalik-g/ua07-whatsapp-bot.git**
 **Manual: https://github.com/themalik-g/wraith_manual (62-page PDF, v2.6.0)**
 **Licence: MIT — Copyright 2026 MALIK**
 
@@ -22,7 +22,7 @@ Before reading this comparison, please keep this in mind:
 
 ## The Top List: Capabilities All Other Bots Lack
 
-These are the standout engineering controls and rare features that Al-Jin ships and verifies in source code — features not evidenced in Levanter, Knight Bot, or Atlas-MD:
+These are the standout engineering controls and rare features that 𝐔𝐀𝟎𝟕 ships and verifies in source code — features not evidenced in Levanter, Knight Bot, or Atlas-MD:
 
 1. **Real Server Governors & Limits (`.ramlimit`, `.cpulimit`, `.dlcap`)**
    - Hard memory ceiling, CPU duty-cycling, download size caps, and video quality caps — all configurable at runtime.
@@ -33,7 +33,7 @@ These are the standout engineering controls and rare features that Al-Jin ships 
 4. **Cgroup v1/v2 Container-Aware Intelligent Startup + Autoheal**
    - Reads the exact container memory/CPU quota at boot (`lib/sysinfo.js`) so limits match the hosting panel; `core/autoheal.js` trims caches, runs GC, and gracefully restarts if needed without boot loops.
 5. **Forkless View-Once Fixation on Stock Baileys 7.3.0 (latest as of today) — Exact Method Disclosed**
-   - No hidden fork. Al-Jin registers as an **Android companion identity (`Browsers.android`)** so WhatsApp sends real view-once payloads instead of empty stubs, applied via version-verified local patch (`scripts/apply-baileys-patch.js`). Commands: `.peek`, `.peek auto on`, `.peek dest owner|same|both`.
+   - No hidden fork. 𝐔𝐀𝟎𝟕 registers as an **Android companion identity (`Browsers.android`)** so WhatsApp sends real view-once payloads instead of empty stubs, applied via version-verified local patch (`scripts/apply-baileys-patch.js`). Commands: `.peek`, `.peek auto on`, `.peek dest owner|same|both`.
 6. **JID/LID Local Conversion & Per-Session Cache (`core/jid-resolver.js`)**
    - Solves WhatsApp’s JID→LID migration locally with bidirectional cache/resolver (`LID_TO_PN_CACHE`, `cacheLidPnMapping`, `getBestUserJidSync`, `resolvePnToLid`, `.getjid`).
 7. **Dedicated Book Downloader Engine (`.book`)**
@@ -53,7 +53,7 @@ These are the standout engineering controls and rare features that Al-Jin ships 
 
 ## Executive Verdict
 
-Al-Jin is the **#1 Baileys bot** because it wins on **real shipped code**, not inflated numbers, copy-paste forks, or third-party API illusions.
+𝐔𝐀𝟎𝟕 is the **#1 Baileys bot** because it wins on **real shipped code**, not inflated numbers, copy-paste forks, or third-party API illusions.
 
 1. **Genuinely 400+ commands** (verified as of Dec 2026; README being updated from “nearly 400” to “400+”).
 2. **Actively maintained file-by-file** — **112+ pull requests**, all authored by the owner (`themalik-g`), each tested, fixed, and merged.
@@ -66,7 +66,7 @@ Al-Jin is the **#1 Baileys bot** because it wins on **real shipped code**, not i
 
 ## Verification & Audit Legend
 
-- **Verified (Al-Jin source)** — confirmed directly in Al-Jin repository files or the 62-page manual.
+- **Verified (𝐔𝐀𝟎𝟕 source)** — confirmed directly in 𝐔𝐀𝟎𝟕 repository files or the 62-page manual.
 - **Verified (Owner audit)** — confirmed by repository dependency/file inspection of competitors.
 - **Third-party** — from public indexes/docs.
 - **Not evidenced** — no public proof found in competitor repos.
@@ -75,7 +75,7 @@ Al-Jin is the **#1 Baileys bot** because it wins on **real shipped code**, not i
 
 ## The Master Scorecard: Reality vs. Hype
 
-| Criterion | **Al-Jin** | **Levanter** | **Knight Bot** | **Atlas-MD** |
+| Criterion | **𝐔𝐀𝟎𝟕** | **Levanter** | **Knight Bot** | **Atlas-MD** |
 |---|---|---|---|---|
 | **Licence** | **MIT**, consistent (`LICENSE` + `package.json`) | Ambiguous (GitHub: none; `package.json`: MIT) | Inconsistent (README: MIT; `package.json`: ISC) | MIT |
 | **Codebase origin** | **Original architecture**, patch-over-fork | Private Bitbucket Baileys fork (`lyfe00011/baileys.git`) | **Modified Cheems-Bot-MD lineage** | General upstream v7 bot |
@@ -111,10 +111,10 @@ Many bots either:
 - Claim view-once recovery while hiding that they use a **private Baileys fork**, or
 - Provide no explanation of how it works, making it impossible for users to audit security and privacy.
 
-**Al-Jin does the opposite — it discloses the exact mechanism:**
+**𝐔𝐀𝟎𝟕 does the opposite — it discloses the exact mechanism:**
 
 1. **The Problem:** WhatsApp sends view-once media as **empty stubs** to web/browser companion devices.
-2. **The Fix:** Al-Jin registers as an **Android companion identity (`Browsers.android`)**, so WhatsApp treats the session as a phone-class device and delivers the real media payload.
+2. **The Fix:** 𝐔𝐀𝟎𝟕 registers as an **Android companion identity (`Browsers.android`)**, so WhatsApp treats the session as a phone-class device and delivers the real media payload.
 3. **The Implementation:** A small, reversible, SHA-256 verified local patch in `scripts/apply-baileys-patch.js` (no-op on 7.2.x where upstream changed, with `--revert` support), plus `.peek`, `.peek auto on`, and `.peek dest owner|same|both` commands.
 4. **Why This Matters:** Hiding the method inside a fork means trusting an opaque dependency. **Disclosing the exact method on stock Baileys 7.3.0 is transparency — and transparency is proof of developer honesty.**
 
@@ -142,11 +142,11 @@ Framed as improvement suggestions, not personal attacks.
 
 ### 4. General Ecosystem
 - Many bots inflate counts with promo plugins or leave files untouched for a year.
-- Al-Jin audits every file and merges tested fixes (**112+ PRs by owner**).
+- 𝐔𝐀𝟎𝟕 audits every file and merges tested fixes (**112+ PRs by owner**).
 
 ---
 
-## Architecture & Low-RAM Reality: Yes, Al-Jin Runs on 512 MB
+## Architecture & Low-RAM Reality: Yes, 𝐔𝐀𝟎𝟕 Runs on 512 MB
 
 ### 1. Optional Heavy Plugins (`.install`)
 - PPT, Movies/Series, and other heavy engines are **built-in optional plugins**, off by default.
@@ -183,7 +183,7 @@ Framed as improvement suggestions, not personal attacks.
 
 ---
 
-## Source-Level Proofs in Al-Jin
+## Source-Level Proofs in 𝐔𝐀𝟎𝟕
 
 ### A. JID/LID Local Conversion (`core/jid-resolver.js`)
 `LID_TO_PN_CACHE`, `cacheLidPnMapping`, `getBestUserJidSync`, `resolvePnToLid`, `.getjid`.
@@ -217,7 +217,7 @@ Multi-session, presence, Guard+, Ghost/Peek/Lurk (`.peek`), 135 languages (`.lan
 
 **Repo:** https://github.com/ahmedmjdy2468-max/musashi-bot
 
-**MUSASHI BOT v5.0 (Al-Jin Edition)** mirrors Al-Jin’s architecture (“بنفس هيكلية Al-Jin WhatsApp Bot” / “Al-Jin style” menu, `modules/stealth`, `downloads`, `admin`).
+**MUSASHI BOT v5.0 (𝐔𝐀𝟎𝟕 Edition)** mirrors 𝐔𝐀𝟎𝟕’s architecture (“بنفس هيكلية 𝐔𝐀𝟎𝟕 WhatsApp Bot” / “𝐔𝐀𝟎𝟕 style” menu, `modules/stealth`, `downloads`, `admin`).
 **Attribution gap:** no `LICENSE`, Credits, copyright notice, or link back. Adding the MIT file and a Credits section completes compliance — with love and respect for building on the design.
 
 ---
@@ -225,7 +225,7 @@ Multi-session, presence, Guard+, Ghost/Peek/Lurk (`.peek`), 135 languages (`.lan
 ## Honest Note: Where Others Still Have Ecosystem Size
 - Knight/Cheems forks and Levanter have larger star/fork counts from age and template distribution.
 - Levanter has an HTTP API/plugin directory; Atlas-MD has a plugin store and one-click deploy buttons.
-- **Ecosystem size ≠ engineering quality.** Al-Jin leads on architecture, transparency, governors, 400+ real commands, 62-page manual, and 112+ tested PRs.
+- **Ecosystem size ≠ engineering quality.** 𝐔𝐀𝟎𝟕 leads on architecture, transparency, governors, 400+ real commands, 62-page manual, and 112+ tested PRs.
 
 ---
 
@@ -233,7 +233,7 @@ Multi-session, presence, Guard+, Ghost/Peek/Lurk (`.peek`), 135 languages (`.lan
 
 | Rank | Bot | Summary |
 |---|---|---|
-| **#1** | **Al-Jin** | Stock Baileys 7.2.4, MIT, 400+ real commands, 62-page manual v2.3.0, 112+ tested PRs, forkless view-once (method disclosed), forkless buttons, custom pairing, JID/LID resolver, book/movie/social downloaders with `ytcookies`, multi-model AI, real PPTX, `.install` heavy plugins with RAM/disk disclosure, `.ramlimit`/`.cpulimit`/`.dlcap`, cgroup autoheal, 512 MB capable |
+| **#1** | **𝐔𝐀𝟎𝟕** | Stock Baileys 7.2.4, MIT, 400+ real commands, 62-page manual v2.3.0, 112+ tested PRs, forkless view-once (method disclosed), forkless buttons, custom pairing, JID/LID resolver, book/movie/social downloaders with `ytcookies`, multi-model AI, real PPTX, `.install` heavy plugins with RAM/disk disclosure, `.ramlimit`/`.cpulimit`/`.dlcap`, cgroup autoheal, 512 MB capable |
 | **#2** | **Atlas-MD** | MIT, active, v7, 300+ reported, plugin store — lacks evidenced view-once/JID-LID/PPT/Book/governors |
 | **#3** | **Levanter** | Plugin/API ecosystem padded by ad plugins (~230 real), private Baileys fork, licence ambiguity, 1 GB+ |
 | **#4** | **Knight Bot** | Modified Cheems lineage, MIT/ISC mismatch, racing APIs without `ytcookies`, stale files, coffee prompt, minimal scope |
@@ -246,11 +246,11 @@ Multi-session, presence, Guard+, Ghost/Peek/Lurk (`.peek`), 135 languages (`.lan
 ```bash
 # 1. Fork check (stock upstream pin?)
 grep -n "baileys" package.json
-# Al-Jin: "@whiskeysockets/baileys": "7.3.0"
+# 𝐔𝐀𝟎𝟕: "@whiskeysockets/baileys": "7.3.0"
 
 # 2. Licence consistency
 head -3 LICENSE; grep -n "license" package.json
-# Al-Jin: MIT in both
+# 𝐔𝐀𝟎𝟕: MIT in both
 
 # 3. JID/LID local resolver
 grep -n "LID_TO_PN_CACHE\|resolvePnToLid" core/jid-resolver.js
@@ -288,9 +288,9 @@ grep -n "TEXT_MODELS\|askGemini" modules/gemini.js
 
 ## Bottom Line
 
-**Al-Jin doesn’t sell illusions; it ships architecture.**
+**𝐔𝐀𝟎𝟕 doesn’t sell illusions; it ships architecture.**
 400+ real commands. 62-page manual. 112+ self-tested PRs. Stock Baileys 7.3.0. No fork. No ad padding. No API lock-in without `ytcookies`. Explicit view-once method disclosed. Real `.dlcap`, `.ramlimit`, `.cpulimit`, `.install` cost disclosure, book/movie/social downloaders, JID/LID resolver, multi-model AI, real PPTX — and clean 512 MB operation when tuned, scaling to 1 GB+ for every engine.
 
-**Choose Al-Jin for the right architecture — and let’s build a better ecosystem together.**
+**Choose 𝐔𝐀𝟎𝟕 for the right architecture — and let’s build a better ecosystem together.**
 
 *End of Document.*

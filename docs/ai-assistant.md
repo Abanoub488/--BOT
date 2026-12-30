@@ -1,6 +1,6 @@
 # AI chat, auto-reply and assistant
 
-Al-Jin has a built-in AI. It remembers every person who talks to it, knows the whole bot (every command, setting and guide) and can answer "how do I…?" questions with the exact command.
+𝐔𝐀𝟎𝟕 has a built-in AI. It remembers every person who talks to it, knows the whole bot (every command, setting and guide) and can answer "how do I…?" questions with the exact command.
 
 ## `.bot` — ask the AI
 
@@ -27,7 +27,7 @@ GPT extras (`.setvar`): `OPENAI_MODEL` (default `gpt-4o-mini`) and `OPENAI_BASE_
 ## `.bot auto` — answer every message in a chat
 
 - `.bot auto on` — the bot answers **every** message in this chat. In a group, each person gets their own memory. Group admins/owner only.
-- `.bot auto mention` — only when someone replies to the bot, tags it or says "Al-Jin".
+- `.bot auto mention` — only when someone replies to the bot, tags it or says "𝐔𝐀𝟎𝟕".
 - `.bot auto off` — stop. `.bot auto` shows the status.
 Auto-reply works for everyone in the chat where it is switched on (independent of `.mode`). It has built-in limits (per person and per chat) so it can't spam or loop with another bot.
 
@@ -36,7 +36,7 @@ Auto-reply works for everyone in the chat where it is switched on (independent o
 - `.assistant on` — in **private** chats the bot answers every message from people who **use the bot** (they have sent it a command before). On first contact it introduces itself as your AI assistant. People who never used the bot are ignored.
 - `.assistant private on` — also handle **everybody** who messages you privately with something other than a command: it introduces itself, helps them, and tells you when someone needs you.
 - `.assistant notify on|off` — get a message when the AI passes something on to you.
-- `.assistant ainame <name>` — change what the assistant calls itself (default Al-Jin; `.assistant ainame clear` restores it).
+- `.assistant ainame <name>` — change what the assistant calls itself (default 𝐔𝐀𝟎𝟕; `.assistant ainame clear` restores it).
 - `.assistant name <your name>` — the name it uses for you ("the AI assistant of …").
 - `.assistant info <text>` — your instructions, e.g. "I'm busy until 6pm; for orders ask for the order number".
 - `.assistant off` — switch off. No private chat is sent to the AI or answered automatically (this also removes private-chat `.bot auto`). Groups are never touched by the assistant.

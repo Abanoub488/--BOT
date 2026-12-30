@@ -1,6 +1,6 @@
 # Session ID
 
-A **Session ID** (`Aljin` + 8 to 10 letters/digits, for example `Aljink7x2mq4p9a`) is a short key to your saved WhatsApp login. Link once on the Al-Jin session site (QR code or pairing code), then start the bot anywhere with the ID instead of pairing again. Letters are not case-sensitive.
+A **Session ID** (`Aljin` + 8 to 10 letters/digits, for example `Aljink7x2mq4p9a`) is a short key to your saved WhatsApp login. Link once on the 𝐔𝐀𝟎𝟕 session site (QR code or pairing code), then start the bot anywhere with the ID instead of pairing again. Letters are not case-sensitive.
 
 ## Use it
 Any ONE of these (first found wins): `node index.js --session-id=Aljin...` → `SESSION_ID` variable (panel, `.env`, Docker `-e`) → `const SESSION_ID` at the top of `index.js`.

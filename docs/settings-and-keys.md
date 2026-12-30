@@ -8,7 +8,7 @@ Everything is optional. The bot works out of the box.
 
 ## Free API keys (optional)
 
-Al-Jin works without keys, and every feature that uses an online service has a fallback. Adding free keys makes AI and speech features faster. Set them from WhatsApp (owner only):
+𝐔𝐀𝟎𝟕 works without keys, and every feature that uses an online service has a fallback. Adding free keys makes AI and speech features faster. Set them from WhatsApp (owner only):
 
 ```
 .setvar GROQ_API_KEY <key>        # console.groq.com — free AI + Whisper large-v3 speech-to-text (most accurate)
@@ -48,7 +48,7 @@ A few messages whose whole point is a one-tap button (copy code, open link) are 
 
 ## Bot language
 
-Al-Jin can answer in 135 languages. English needs no work. For any other language each line is translated once (Google, with MyMemory as fallback) and cached on disk in `state/i18n/`; if translation fails the original English is sent, so the bot never breaks.
+𝐔𝐀𝟎𝟕 can answer in 135 languages. English needs no work. For any other language each line is translated once (Google, with MyMemory as fallback) and cached on disk in `state/i18n/`; if translation fails the original English is sent, so the bot never breaks.
 
 | Command | What it does |
 |---|---|

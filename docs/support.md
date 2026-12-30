@@ -1,6 +1,6 @@
 # Support
 
-**WhatsApp support:** message **@insaf.pk** on WhatsApp, or [open a chat directly](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20Al-Jin). Support is free; no premium plan is needed.
+**WhatsApp support:** message **@insaf.pk** on WhatsApp, or [open a chat directly](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕). Support is free; no premium plan is needed.
 
 ## Before you write
 
@@ -12,7 +12,7 @@
 
 ## Other ways
 
-- Bugs and ideas: [GitHub issues](https://github.com/themalik-g/al-jin-whatsapp-bot/issues)
+- Bugs and ideas: [GitHub issues](https://github.com/themalik-g/ua07-whatsapp-bot/issues)
 - Security problems: use a private security advisory, not a public issue
 
 [← All docs](./README.md)

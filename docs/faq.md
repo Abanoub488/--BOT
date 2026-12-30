@@ -9,13 +9,13 @@ Short answers to the questions people ask most.
 ## Questions
 
 **I know nothing about computers. Can I really run this?**
-Yes. On Windows, download `Al-Jin-Start.bat`, double-click it, type your number and enter the code in WhatsApp. See [One-Click Start](./one-click-deploy.md).
+Yes. On Windows, download `𝐔𝐀𝟎𝟕-Start.bat`, double-click it, type your number and enter the code in WhatsApp. See [One-Click Start](./one-click-deploy.md).
 
 **Do I need to install Node.js, npm or git first?**
 No. The one-click file sets up what is missing by itself, without administrator rights.
 
 **I closed the window / my PC restarted. What now?**
-Open the same file again (`Al-Jin-Start.bat` on Windows, `bash aljin.sh` on Termux, Linux and macOS). Your WhatsApp login is saved, so there is no new code.
+Open the same file again (`𝐔𝐀𝟎𝟕-Start.bat` on Windows, `bash aljin.sh` on Termux, Linux and macOS). Your WhatsApp login is saved, so there is no new code.
 
 **Does it need a QR code?**
 No. It uses an 8-character pairing code.
@@ -27,7 +27,7 @@ Yes. Multi-session is built in (`.addsession`).
 Yes. MIT-licensed and free to use, modify and distribute.
 
 **How do I download movies on WhatsApp with a bot?**
-Send `.movie <name>`, pick a result and a quality, and Al-Jin sends the video into the chat. For series use `.series <name> -s 2 -ep 5` or `-full`. The catalogue is Moviebox, with the Internet Archive as a public-domain fallback.
+Send `.movie <name>`, pick a result and a quality, and 𝐔𝐀𝟎𝟕 sends the video into the chat. For series use `.series <name> -s 2 -ep 5` or `-full`. The catalogue is Moviebox, with the Internet Archive as a public-domain fallback.
 
 **Can it download a TV series season by season?**
 Yes. `-s <season>` selects a season, `-ep <number>` an episode, and `-full` sends everything 3 episodes at a time (then `.continue`).
@@ -57,7 +57,7 @@ Yes, through Termux, with one pasted line. See [One-Click Start](./one-click-dep
 Yes. Heavy jobs run one at a time, downloads are streamed to disk and deleted after sending, and `.cpulimit` / `.ramlimit` cap resource use.
 
 **Can my number get banned?**
-Your data stays on your own device, but Al-Jin is an unofficial client and WhatsApp can restrict accounts that use automation. Avoid bulk messaging, and consider a secondary number.
+Your data stays on your own device, but 𝐔𝐀𝟎𝟕 is an unofficial client and WhatsApp can restrict accounts that use automation. Avoid bulk messaging, and consider a secondary number.
 
 **Does it work with WhatsApp Business?**
 Yes, through Linked Devices on both WhatsApp Messenger and WhatsApp Business.
@@ -69,7 +69,7 @@ Node.js 22.13 or newer (`node -v` to check). The one-click launchers do not need
 Use digits only with the country code, and enter the code under Linked Devices > Link with phone number within about five minutes. If it still fails, stop the bot, remove the old session folder inside `instances/`, and start again for a fresh code. More: [Troubleshooting](./whatsapp-bot-troubleshooting.md).
 
 **I only have 256 MB of RAM. Is there a smaller version?**
-Yes: [Al-Jin Lite](./lite-and-hosting.md).
+Yes: [𝐔𝐀𝟎𝟕 Lite](./lite-and-hosting.md).
 
 **Does it need the WhatsApp Business API?**
-No. Al-Jin uses the standard WhatsApp multi-device protocol.
+No. 𝐔𝐀𝟎𝟕 uses the standard WhatsApp multi-device protocol.

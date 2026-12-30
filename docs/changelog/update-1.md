@@ -1,4 +1,4 @@
-# Al-Jin micro update — manual-deploy fixes + bigger downloads
+# 𝐔𝐀𝟎𝟕 micro update — manual-deploy fixes + bigger downloads
 
 ## How to apply
 Copy these files over the same paths in your project (keep the folder structure), then run:

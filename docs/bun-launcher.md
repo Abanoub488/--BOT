@@ -1,6 +1,6 @@
 # Bun support (experimental)
 
-Run Al-Jin on [Bun](https://bun.sh), the fast modern JavaScript runtime. Node.js and npm are not required.
+Run 𝐔𝐀𝟎𝟕 on [Bun](https://bun.sh), the fast modern JavaScript runtime. Node.js and npm are not required.
 
 [← Back to the README](../README.md) · [All docs](./README.md) · [Deployment guide](./whatsapp-bot-deployment.md)
 
@@ -21,7 +21,7 @@ Exactly like on Node.js:
 Linux, macOS and VPS servers:
 
 ```bash
-curl -fsSL -o aljin-bun.sh https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin-bun.sh && bash aljin-bun.sh
+curl -fsSL -o aljin-bun.sh https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin-bun.sh && bash aljin-bun.sh
 ```
 
 1. If Bun is missing, the script installs it for you (official installer, no sudo, into `~/.bun`; `unzip` and `curl` must exist).
@@ -29,7 +29,7 @@ curl -fsSL -o aljin-bun.sh https://raw.githubusercontent.com/themalik-g/al-jin-w
 3. Copy the pairing code and link it: WhatsApp → **Linked devices → Link a device → Link with phone number instead**.
 4. To start again later, run the same command; the saved session resumes with no new code. The script restarts the bot if it stops.
 
-Windows: run it inside WSL, or use the normal `Al-Jin-Start.bat`.
+Windows: run it inside WSL, or use the normal `𝐔𝐀𝟎𝟕-Start.bat`.
 
 ### How the launcher works
 

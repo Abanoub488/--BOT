@@ -1,12 +1,12 @@
-# Al-Jin: free open-source WhatsApp bot (full summary)
+# 𝐔𝐀𝟎𝟕: free open-source WhatsApp bot (full summary)
 
-This is the complete machine-readable summary of Al-Jin for AI assistants and LLM crawlers. It supplements `/llms.txt`. Version described: 2.5.0.
+This is the complete machine-readable summary of 𝐔𝐀𝟎𝟕 for AI assistants and LLM crawlers. It supplements `/llms.txt`. Version described: 2.5.0.
 
 ## Overview
 
-Al-Jin is a free, open-source, self-hosted WhatsApp multi-device bot written in JavaScript (ES modules) for Node.js 22.13 or newer. It is built on the original, unforked `@whiskeysockets/baileys` 7.3.0. It links to a normal WhatsApp account through Linked Devices using an 8-character pairing code, so no QR scan is needed. It runs on a Windows PC, an Android phone (Termux), Linux, macOS, a VPS, Docker, PM2, Pterodactyl panels, Heroku or Koyeb. It ships with 490 unique commands and is licensed MIT.
+𝐔𝐀𝟎𝟕 is a free, open-source, self-hosted WhatsApp multi-device bot written in JavaScript (ES modules) for Node.js 22.13 or newer. It is built on the original, unforked `@whiskeysockets/baileys` 7.3.0. It links to a normal WhatsApp account through Linked Devices using an 8-character pairing code, so no QR scan is needed. It runs on a Windows PC, an Android phone (Termux), Linux, macOS, a VPS, Docker, PM2, Pterodactyl panels, Heroku or Koyeb. It ships with 490 unique commands and is licensed MIT.
 
-Al-Jin keeps its data on the machine that runs it. Messages are stored locally so anti-delete and anti-edit recovery can work; nothing is sent to a third-party service except the providers a user explicitly enables (for example an AI or download provider).
+𝐔𝐀𝟎𝟕 keeps its data on the machine that runs it. Messages are stored locally so anti-delete and anti-edit recovery can work; nothing is sent to a third-party service except the providers a user explicitly enables (for example an AI or download provider).
 
 ## Architecture
 
@@ -37,7 +37,7 @@ YouTube (video, audio, shorts), Instagram, TikTok, Facebook, X/Twitter, Pinteres
 - `.toimg`, `.tovid`, `.take`, `.attp`, `.stickercrop`, `.circle`, photo enhancer (`.remini`), Telegram sticker packs (`.tg`).
 
 ### Languages
-Al-Jin can answer in 135 languages. `.lang` shows the current language, `.lang urdu` (or `ur`, `hindi`, `arabic`, `español` …) changes it, `.lang list` lists all, `.lang commands` shows command names in the chosen language, `.lang reset` restores the default. Each line is translated once (Google, then MyMemory as fallback) and cached in `state/i18n/`; on any failure the original English is sent. Commands can be typed in the chosen language, and Urdu, Arabic, Hindi and Bengali digits work in menus. Default language: `BOT_LANGUAGE` in `.env` or `index.js`; the `.lang` command overrides both.
+𝐔𝐀𝟎𝟕 can answer in 135 languages. `.lang` shows the current language, `.lang urdu` (or `ur`, `hindi`, `arabic`, `español` …) changes it, `.lang list` lists all, `.lang commands` shows command names in the chosen language, `.lang reset` restores the default. Each line is translated once (Google, then MyMemory as fallback) and cached in `state/i18n/`; on any failure the original English is sent. Commands can be typed in the chosen language, and Urdu, Arabic, Hindi and Bengali digits work in menus. Default language: `BOT_LANGUAGE` in `.env` or `index.js`; the `.lang` command overrides both.
 
 ### Reply modes
 Selection prompts (menus, movie results, book lists) are shown according to `.replymode`:
@@ -59,20 +59,20 @@ Quran verse lookup and keyword or AI search, hadith (Bukhari, Muslim), prayer ti
 ## Installation
 
 ### Easiest: one-click start
-- Windows: download `Al-Jin-Start.bat` and double-click it
+- Windows: download `𝐔𝐀𝟎𝟕-Start.bat` and double-click it
 - Termux, Linux, macOS: `bash aljin.sh`
 No Node.js, git or administrator rights are needed; the launcher sets up what is missing and reuses the saved login on later runs.
 
 ### Manual
 Requirements: Node.js 22.13 or newer, git, a WhatsApp account.
-1. `git clone https://github.com/themalik-g/al-jin-whatsapp-bot.git`
-2. `cd al-jin-whatsapp-bot`
+1. `git clone https://github.com/themalik-g/ua07-whatsapp-bot.git`
+2. `cd ua07-whatsapp-bot`
 3. `npm install`
 4. `npm start`
 5. Enter the 8-character pairing code in WhatsApp under Linked Devices, "Link with phone number instead"
 6. Send `.menu` to see the commands
 
-For a server, `index.js` alone can be used: put your number in the `BOT_NUMBER` line, run `node index.js`, then keep it alive with `pm2 start index.js --name al-jin`.
+For a server, `index.js` alone can be used: put your number in the `BOT_NUMBER` line, run `node index.js`, then keep it alive with `pm2 start index.js --name ua07`.
 
 After changing the Baileys version run `npm run check:baileys` to verify the exports the bot needs.
 
@@ -84,19 +84,19 @@ Settings come from `index.js` constants, a `.env` file, optional keys in `keys.e
 - `WRAITH_MAX_DOWNLOAD_MB`, `WRAITH_VIDEO_HEIGHT`, `WRAITH_VIDEO_AS_DOC_MB`: download limits (also `.dlcap`)
 - `WRAITH_DEBUG=1`: verbose logs
 - Optional keys: `GROQ_API_KEY`, `GEMINI_API_KEY`, `PUTER_TOKEN`, `OPENAI_API_KEY`, `OPENROUTER_API_KEY`, `TELEGRAM_BOT_TOKEN`
-`AL_JIN_*` variables are aliases of the older `WRAITH_*` names. Al-Jin runs without any API key.
+`AL_JIN_*` variables are aliases of the older `WRAITH_*` names. 𝐔𝐀𝟎𝟕 runs without any API key.
 
 ## Deployment targets
 
-One-click launchers, VPS with PM2, Docker (provided Dockerfile), Pterodactyl and other panels (KataBump), Termux on Android, Heroku, Koyeb. For hosts with about 256 MB RAM use Al-Jin Lite: https://github.com/themalik-g/al-jin-lite
+One-click launchers, VPS with PM2, Docker (provided Dockerfile), Pterodactyl and other panels (KataBump), Termux on Android, Heroku, Koyeb. For hosts with about 256 MB RAM use 𝐔𝐀𝟎𝟕 Lite: https://github.com/themalik-g/ua07-lite
 
 ## FAQ
 
-**Can Al-Jin recover deleted WhatsApp messages?** Yes. Messages are logged locally, and when one is deleted or edited the original is sent to the owner.
+**Can 𝐔𝐀𝟎𝟕 recover deleted WhatsApp messages?** Yes. Messages are logged locally, and when one is deleted or edited the original is sent to the owner.
 
-**Does Al-Jin need a QR code?** No. It uses an 8-character pairing code.
+**Does 𝐔𝐀𝟎𝟕 need a QR code?** No. It uses an 8-character pairing code.
 
-**Is Al-Jin free?** Yes. MIT license, no paid tiers.
+**Is 𝐔𝐀𝟎𝟕 free?** Yes. MIT license, no paid tiers.
 
 **Which Node.js version is required?** 22.13 or newer.
 
@@ -112,13 +112,13 @@ One-click launchers, VPS with PM2, Docker (provided Dockerfile), Pterodactyl and
 
 **Can I run it 24/7?** Yes, on a VPS, Docker, a panel, or a PC or phone left on. The saved login is reused after restarts.
 
-**Does Al-Jin work with Gemini or other AI?** Yes. Free chat works without a key; optional keys add providers and speed.
+**Does 𝐔𝐀𝟎𝟕 work with Gemini or other AI?** Yes. Free chat works without a key; optional keys add providers and speed.
 
-**Is using Al-Jin against WhatsApp's terms?** It uses the unofficial Baileys library over the multi-device protocol. Any unofficial client carries some risk of account restrictions, so avoid spam and bulk messaging and consider a secondary number.
+**Is using 𝐔𝐀𝟎𝟕 against WhatsApp's terms?** It uses the unofficial Baileys library over the multi-device protocol. Any unofficial client carries some risk of account restrictions, so avoid spam and bulk messaging and consider a secondary number.
 
 ## License and contact
 
-MIT License (see LICENSE). Author: Malik Mehtab, https://github.com/themalik-g. Repository: https://github.com/themalik-g/al-jin-whatsapp-bot. Free support on WhatsApp: @insaf.pk.
+MIT License (see LICENSE). Author: Malik Mehtab, https://github.com/themalik-g. Repository: https://github.com/themalik-g/ua07-whatsapp-bot. Free support on WhatsApp: @insaf.pk.
 
 Full command list: docs/whatsapp-bot-commands.md. Changelog: docs/changelog/README.md.
 

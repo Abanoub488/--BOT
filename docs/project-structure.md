@@ -14,8 +14,8 @@ Node.js 22.13+ (ESM) · [Baileys](https://github.com/WhiskeySockets/Baileys) `7.
 
 ```mermaid
 flowchart LR
-    ROOT["📁 al-jin-whatsapp-bot/"]
-    TOP["📄 Root files<br/>index.js<br/>start.js<br/>router.js<br/>config.js<br/>noaction.js<br/>dp.mjs<br/>Al-Jin-Start.bat<br/>Al-Jin-Start.command<br/>aljin.sh<br/>Dockerfile<br/>Procfile<br/>ecosystem.config.cjs<br/>keys.env.example<br/>llms.txt<br/>package.json<br/>README.md<br/>LICENSE"]
+    ROOT["📁 ua07-whatsapp-bot/"]
+    TOP["📄 Root files<br/>index.js<br/>start.js<br/>router.js<br/>config.js<br/>noaction.js<br/>dp.mjs<br/>𝐔𝐀𝟎𝟕-Start.bat<br/>𝐔𝐀𝟎𝟕-Start.command<br/>aljin.sh<br/>Dockerfile<br/>Procfile<br/>ecosystem.config.cjs<br/>keys.env.example<br/>llms.txt<br/>package.json<br/>README.md<br/>LICENSE"]
     CORE["📁 core/<br/><i>runtime: env, identity, limiter, vault</i>"]
     COREF1["bootstrap-env.js<br/>groupEvents.js<br/>identity.js<br/>jid-resolver.js<br/>keys.js<br/>limiter.js<br/>limits.js<br/>paths.js"]
     COREF2["session-repair.js<br/>settings.js<br/>state-io.js<br/>status-store.js<br/>vars.js<br/>vault.js"]
@@ -46,10 +46,10 @@ flowchart LR
     TSTF2["moviebox-m3u8.test.js<br/>movies.test.js<br/>new-commands.test.js<br/>ocr.test.js<br/>ppt-ondemand.test.js<br/>reaction-helper.test.js<br/>subtitle.test.js<br/>video-converter.test.js<br/>x-extras.test.js"]
     TSTF3["x-guard.test.js"]
     DOCS["📁 docs/<br/><i>guides and reference</i>"]
-    DOCSF1["README.md<br/>al-jin-vs-other-whatsapp-bots.md<br/>command-categories.md<br/>faq.md<br/>manual-install.md<br/>one-click-deploy.md<br/>presentations.md<br/>settings-and-keys.md<br/>stealth.md<br/>subtitles.md"]
+    DOCSF1["README.md<br/>ua07-vs-other-whatsapp-bots.md<br/>command-categories.md<br/>faq.md<br/>manual-install.md<br/>one-click-deploy.md<br/>presentations.md<br/>settings-and-keys.md<br/>stealth.md<br/>subtitles.md"]
     DOCSF2["support.md<br/>whatsapp-bot-architecture.md<br/>whatsapp-bot-commands.md<br/>whatsapp-bot-configuration.md<br/>whatsapp-bot-deployment.md<br/>whatsapp-bot-troubleshooting.md<br/>whatsapp-jid-system.md<br/>whatsapp-movie-series-downloader.md<br/>changelog/"]
     ASS["📁 assets/<br/><i>banner, diagrams, gif</i>"]
-    ASSF1["al-jin-whatsapp-bot.gif<br/>architecture.svg<br/>banner.svg<br/>divider.svg<br/>file-tree.svg<br/>footer.svg<br/>setup-flow.svg"]
+    ASSF1["ua07-whatsapp-bot.gif<br/>architecture.svg<br/>banner.svg<br/>divider.svg<br/>file-tree.svg<br/>footer.svg<br/>setup-flow.svg"]
     ASSF2["terminal.svg"]
 
     ROOT --> TOP
@@ -100,7 +100,7 @@ flowchart LR
 ## Copy-friendly text tree
 
 ```text
-al-jin-whatsapp-bot/
+ua07-whatsapp-bot/
 ├── index.js                 # Launcher: asks for your number, pairs, supervises start.js
 ├── start.js                 # Per-session worker: Baileys socket, events, scheduler
 ├── router.js                # Command router (cold commands load lazily)
@@ -116,8 +116,8 @@ al-jin-whatsapp-bot/
 ├── fonts/                   # Fonts for stickers and text effects
 ├── test/                    # 19 test files
 ├── docs/                    # Guides, command reference, troubleshooting
-├── Al-Jin-Start.bat         # Windows launcher
-├── Al-Jin-Start.command     # macOS launcher
+├── 𝐔𝐀𝟎𝟕-Start.bat         # Windows launcher
+├── 𝐔𝐀𝟎𝟕-Start.command     # macOS launcher
 ├── aljin.sh                 # Linux / macOS / Termux installer
 ├── Dockerfile               # Node 22 image, session volume at /app/instances
 ├── Procfile                 # worker: node index.js

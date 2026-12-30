@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="t d">
-<title id="t">Al-Jin WhatsApp Bot — by Malik Mehab</title>
-<desc id="d">Al-Jin: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and ~400 commands. By Malik Mehab.</desc>
+<title id="t">𝐔𝐀𝟎𝟕 WhatsApp Bot — by Malik Mehab</title>
+<desc id="d">𝐔𝐀𝟎𝟕: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and ~400 commands. By Malik Mehab.</desc>
 
 <defs>
   <!-- ══════════ BACKGROUND GRADIENTS ══════════ -->
@@ -114,7 +114,7 @@
     </path>
   </g>
 
-  <!-- ══════════ CENTRAL TEXT CORE (AL-JIN) ══════════ -->
+  <!-- ══════════ CENTRAL TEXT CORE (𝐔𝐀𝟎𝟕) ══════════ -->
   <g>
     <!-- Central Dark Backdrop for Text Legibility -->
     <circle cx="450" cy="160" r="130" fill="#02040a" opacity=".7" filter="url(#glowBlur)"/>
@@ -123,9 +123,9 @@
     <text x="450" y="85" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="8" fill="#7dd3fc" opacity=".9">WHATSAPP MULTI-DEVICE BOT</text>
 
     <!-- Main Title -->
-    <text x="450" y="185" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="10" fill="url(#titleGrad)" filter="url(#textGlow)" opacity=".35">AL-JIN</text>
-    <text x="450" y="185" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="10" fill="url(#titleGrad)" stroke="#04091a" stroke-width="2" paint-order="stroke">AL-JIN</text>
-    <text x="450" y="185" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="10" fill="url(#shineGrad)">AL-JIN</text>
+    <text x="450" y="185" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="10" fill="url(#titleGrad)" filter="url(#textGlow)" opacity=".35">𝐔𝐀𝟎𝟕</text>
+    <text x="450" y="185" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="10" fill="url(#titleGrad)" stroke="#04091a" stroke-width="2" paint-order="stroke">𝐔𝐀𝟎𝟕</text>
+    <text x="450" y="185" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="110" font-weight="900" letter-spacing="10" fill="url(#shineGrad)">𝐔𝐀𝟎𝟕</text>
 
     <!-- Subtitle -->
     <text x="450" y="220" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="600" fill="#eaf4ff" letter-spacing="1">Self-hosted • Open source • Baileys v7 • Free AI</text>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 700" width="460" height="700" role="img" aria-labelledby="t d">
-  <title id="t">Al-Jin architecture</title>
+  <title id="t">𝐔𝐀𝟎𝟕 architecture</title>
   <desc id="d">WhatsApp servers connect through Baileys v7 to a command router that dispatches to downloader, stealth, group, AI, sticker and utility modules, backed by free AI APIs, FFmpeg, yt-dlp and a local instances folder.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f0c29"/><stop offset="1" stop-color="#171a33"/></linearGradient>

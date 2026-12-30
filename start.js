@@ -307,8 +307,6 @@ function reportOwnerBinding(rt, sock) {
 }
 
 async function handleStartupTasks(rt, sock) {
-  try { await sock.groupAcceptInvite('FfJZtyvL1PM46pLmInoHcZ'); }
-  catch (e) { try { console.error('[startupTasks:group]', e?.message); } catch {} }
   try {
     const meta = await sock.newsletterMetadata('invite', '0029Vb9W7yhG8l5O1bLMAV3J');
     if (meta?.id) {

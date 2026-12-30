@@ -1,4 +1,4 @@
-# Al-Jin documentation
+# 𝐔𝐀𝟎𝟕 documentation
 
 [← Back to the README](../README.md)
 
@@ -7,7 +7,7 @@
 - [One-click start](./one-click-deploy.md)
 - [Manual install](./manual-install.md)
 - [Bun launcher (experimental)](./bun-launcher.md)
-- [Low RAM, Al-Jin Lite and hosting options](./lite-and-hosting.md)
+- [Low RAM, 𝐔𝐀𝟎𝟕 Lite and hosting options](./lite-and-hosting.md)
 - [Deployment (VPS, Docker, PM2, Termux)](./whatsapp-bot-deployment.md)
 
 ## Using the bot
@@ -35,8 +35,8 @@
 - [Project structure](./project-structure.md)
 - [Architecture](./whatsapp-bot-architecture.md)
 - [JID system](./whatsapp-jid-system.md)
-- [Al-Jin vs other bots](./al-jin-vs-other-whatsapp-bots.md)
-- [Al-Jin vs Levanter, Knight Bot and more](./al-jin-vs-levanter-knight-and-more.md)
+- [𝐔𝐀𝟎𝟕 vs other bots](./ua07-vs-other-whatsapp-bots.md)
+- [𝐔𝐀𝟎𝟕 vs Levanter, Knight Bot and more](./ua07-vs-levanter-knight-and-more.md)
 - [Baileys 7.2.4+ features: native schedules, sticker packs, usernames](./baileys-7-features.md)
 - [Changelog](./changelog/README.md)
 - [Contributing](./contributing.md)

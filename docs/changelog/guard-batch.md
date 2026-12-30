@@ -1,4 +1,4 @@
-# Al-Jin — Cody-inspired batch 1 (no new dependencies)
+# 𝐔𝐀𝟎𝟕 — Cody-inspired batch 1 (no new dependencies)
 
 ## New files
 - `modules/x-guard.js`   — muteuser / unmuteuser / mutelist / mutesticker / unmutesticker / antiforward / dnd,

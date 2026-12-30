@@ -13,16 +13,16 @@ Most people should use [One-Click Start](./one-click-deploy.md). Use this sectio
 **Requirements:** Node.js 22.13+ (22 LTS recommended), `git`, a WhatsApp account to link, and optionally PM2 for 24/7 uptime.
 
 ```bash
-git clone https://github.com/themalik-g/al-jin-whatsapp-bot.git
-cd al-jin-whatsapp-bot
+git clone https://github.com/themalik-g/ua07-whatsapp-bot.git
+cd ua07-whatsapp-bot
 npm install
 npm start
 ```
 
-On first run Al-Jin prints an 8-character pairing code. Enter it in WhatsApp → **Linked Devices → Link with phone number instead**. Then send `.menu` to see every command.
+On first run 𝐔𝐀𝟎𝟕 prints an 8-character pairing code. Enter it in WhatsApp → **Linked Devices → Link with phone number instead**. Then send `.menu` to see every command.
 
-Short version for a server: put `index.js` in an empty folder, write your number in the `BOT_NUMBER` line, run `node index.js`, enter the pairing code, then `pm2 start index.js --name al-jin`. Full guide for VPS, Termux, Docker, Heroku and Koyeb: [Deployment Guide](./whatsapp-bot-deployment.md).
+Short version for a server: put `index.js` in an empty folder, write your number in the `BOT_NUMBER` line, run `node index.js`, enter the pairing code, then `pm2 start index.js --name ua07`. Full guide for VPS, Termux, Docker, Heroku and Koyeb: [Deployment Guide](./whatsapp-bot-deployment.md).
 
-To restart after a reboot (manual install): `cd al-jin-whatsapp-bot && npm start` (or `pm2 resurrect` / `pm2 restart al-jin` if you use PM2). The saved WhatsApp login is reused, so no new code is needed.
+To restart after a reboot (manual install): `cd ua07-whatsapp-bot && npm start` (or `pm2 resurrect` / `pm2 restart ua07` if you use PM2). The saved WhatsApp login is reused, so no new code is needed.
 
 To add another number from inside WhatsApp, send `.addsession <phone_number>`.

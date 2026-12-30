@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────
-#  Al-Jin · one-click start for Termux (Android), Linux and macOS
+#  𝐔𝐀𝟎𝟕 · one-click start for Termux (Android), Linux and macOS
 #  Run it:   bash aljin.sh          (from the folder where you saved it)
 #  - No git, no sudo, no root needed. If Node.js 22.13+ is missing, a private copy is
 #    downloaded into the "runtime" folder (Termux installs it with pkg instead).
@@ -8,22 +8,22 @@
 #  - Later runs: resumes the saved session. Restarts the bot if it stops. Ctrl+C to quit.
 # ─────────────────────────────────────────────
 cd "$(dirname "$0")" || exit 1
-RAW="https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/index.js"
+RAW="https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/index.js"
 # Session ID from the Jin pairing site (leave empty to link with your number instead)
 ALJIN_SESSION_ID=""
 ALJIN_SESSION_API=""
 [ -z "${SESSION_ID:-}" ] && SESSION_ID="$ALJIN_SESSION_ID"
 [ -z "${SESSION_API:-}" ] && SESSION_API="$ALJIN_SESSION_API"
 [ -n "${SESSION_ID:-}" ] && export SESSION_ID SESSION_API
-say() { printf '\n\033[1;35m[Al-Jin]\033[0m %s\n' "$*"; }
+say() { printf '\n\033[1;35m[𝐔𝐀𝟎𝟕]\033[0m %s\n' "$*"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 node_ok() { have node && node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||(a===22&&b>=13)?0:1)' >/dev/null 2>&1; }
 fetch() { # fetch URL OUTFILE
   if have curl; then curl -fsSL "$1" -o "$2"; elif have wget; then wget -q "$1" -O "$2"; else return 127; fi
 }
 
-# Standalone script in a busy folder (home, Downloads)? Work in its own "Al-Jin" folder.
-if [ ! -f index.js ] && [ ! -f start.js ]; then mkdir -p Al-Jin && cd Al-Jin || exit 1; fi
+# Standalone script in a busy folder (home, Downloads)? Work in its own "𝐔𝐀𝟎𝟕" folder.
+if [ ! -f index.js ] && [ ! -f start.js ]; then mkdir -p 𝐔𝐀𝟎𝟕 && cd 𝐔𝐀𝟎𝟕 || exit 1; fi
 
 export NODE_NO_WARNINGS=1
 export MALLOC_ARENA_MAX="${MALLOC_ARENA_MAX:-2}"
@@ -91,7 +91,7 @@ have termux-wake-lock && termux-wake-lock
 FAILS=0
 while :; do
   if linked || [ ! -s "$NUMFILE" ]; then ARGS=(); else ARGS=("--phone=$(cat "$NUMFILE")"); fi
-  say "Starting Al-Jin… (Ctrl+C to stop)"
+  say "Starting 𝐔𝐀𝟎𝟕… (Ctrl+C to stop)"
   START=$(date +%s)
   node index.js "${ARGS[@]}"
   code=$?

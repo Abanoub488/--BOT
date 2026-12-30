@@ -1,7 +1,7 @@
-Al-Jin one-click start fix
+𝐔𝐀𝟎𝟕 one-click start fix
 ==========================
 Replace these 2 files in your project (same names, same folder):
-  Al-Jin-Start.bat
+  𝐔𝐀𝟎𝟕-Start.bat
   index.js
 
 If you already ran the old .bat in a folder like C:\Users\<you>, just put the new
@@ -15,6 +15,6 @@ What was wrong
 3. index.js ran "npm install" in a way that does not work on Windows (npm is npm.cmd).
    Fixed.
 4. The MODULE_TYPELESS_PACKAGE_JSON warning is silenced, and a standalone launcher now runs
-   in its own "Al-Jin" folder with a package.json instead of cluttering your user folder.
+   in its own "𝐔𝐀𝟎𝟕" folder with a package.json instead of cluttering your user folder.
 5. The restart loop stops after 3 quick failures and keeps the error on screen
    instead of restarting forever.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="t d">
-<title id="t">Al-Jin WhatsApp Bot — by Malik Mehab</title>
-<desc id="d">Al-Jin: self-hosted, open-source WhatsApp Multi-Device bot on Baileys v7 with free AI and ~400 commands. A galaxy of features orbits the WhatsApp logo while a jinn rises from a magic lamp and casts magic.</desc>
+<title id="t">𝐔𝐀𝟎𝟕 WhatsApp Bot — by Malik Mehab</title>
+<desc id="d">𝐔𝐀𝟎𝟕: self-hosted, open-source WhatsApp Multi-Device bot on Baileys v7 with free AI and ~400 commands. A galaxy of features orbits the WhatsApp logo while a jinn rises from a magic lamp and casts magic.</desc>
 <defs>
 <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="440"><stop offset="0" stop-color="#03040d"/><stop offset=".4" stop-color="#080a26"/><stop offset=".75" stop-color="#0c1038"/><stop offset="1" stop-color="#051a2e"/></linearGradient>
 <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#22d3ee"/><stop offset=".25" stop-color="#818cf8"/><stop offset=".5" stop-color="#c084fc"/><stop offset=".75" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="600 0" dur="9s" repeatCount="indefinite"/></linearGradient>
@@ -617,9 +617,9 @@
 <!-- ═══ TITLE ═══ -->
 <line x1="150" y1="30" x2="262" y2="30" stroke="#22d3ee" stroke-opacity=".5"/><line x1="638" y1="30" x2="750" y2="30" stroke="#22d3ee" stroke-opacity=".5"/>
 <text x="450" y="34" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="700" letter-spacing="6" fill="#7dd3fc">WHATSAPP · MULTI-DEVICE · BOT</text>
-<text x="450" y="104" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="66" font-weight="800" letter-spacing="9" fill="url(#tg)" opacity=".5" filter="url(#blur)">AL-JIN</text>
-<text x="450" y="104" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="66" font-weight="800" letter-spacing="9" fill="url(#tg)" stroke="#04091a" stroke-width="1.4" paint-order="stroke">AL-JIN</text>
-<text x="450" y="104" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="66" font-weight="800" letter-spacing="9" fill="url(#shine)">AL-JIN</text>
+<text x="450" y="104" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="66" font-weight="800" letter-spacing="9" fill="url(#tg)" opacity=".5" filter="url(#blur)">𝐔𝐀𝟎𝟕</text>
+<text x="450" y="104" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="66" font-weight="800" letter-spacing="9" fill="url(#tg)" stroke="#04091a" stroke-width="1.4" paint-order="stroke">𝐔𝐀𝟎𝟕</text>
+<text x="450" y="104" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="66" font-weight="800" letter-spacing="9" fill="url(#shine)">𝐔𝐀𝟎𝟕</text>
 <text x="450" y="132" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="15" font-weight="600" fill="#eaf4ff">Self-hosted  •  Open source  •  Baileys v7  •  Free AI</text>
 <rect x="140" y="392" width="132" height="28" rx="14" fill="#22d3ee" fill-opacity=".1" stroke="#22d3ee" stroke-opacity=".45"/><circle cx="155" cy="406" r="2.4" fill="#22d3ee"><animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/></circle><text x="212.0" y="410.5" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="700" fill="#cffafe">~400 Commands</text>
 <rect x="284" y="392" width="86" height="28" rx="14" fill="#a855f7" fill-opacity=".1" stroke="#a855f7" stroke-opacity=".45"/><circle cx="299" cy="406" r="2.4" fill="#a855f7"><animate attributeName="opacity" values=".3;1;.3" dur="3s" repeatCount="indefinite"/></circle><text x="333.0" y="410.5" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif" font-size="12.5" font-weight="700" fill="#f3e8ff">Free AI</text>

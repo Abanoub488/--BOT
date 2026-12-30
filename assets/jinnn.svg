@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="t d">
-<title id="t">Al-Jin WhatsApp Bot — by Malik Mehab</title>
-<desc id="d">Al-Jin: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and ~400 commands. By Malik Mehab.</desc>
+<title id="t">𝐔𝐀𝟎𝟕 WhatsApp Bot — by Malik Mehab</title>
+<desc id="d">𝐔𝐀𝟎𝟕: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and ~400 commands. By Malik Mehab.</desc>
 
 <defs>
   <!-- ── Background Gradients ─────────────────────────── -->
@@ -224,9 +224,9 @@
   <text x="450" y="58" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" font-weight="700" letter-spacing="8" fill="#7dd3fc">WHATSAPP MULTI-DEVICE BOT</text>
 
   <!-- Main Title -->
-  <text x="450" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="12" fill="url(#titleGrad)" filter="url(#textGlow)" opacity=".4">AL-JIN</text>
-  <text x="450" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="12" fill="url(#titleGrad)" stroke="#04091a" stroke-width="2" paint-order="stroke">AL-JIN</text>
-  <text x="450" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="12" fill="url(#shineGrad)">AL-JIN</text>
+  <text x="450" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="12" fill="url(#titleGrad)" filter="url(#textGlow)" opacity=".4">𝐔𝐀𝟎𝟕</text>
+  <text x="450" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="12" fill="url(#titleGrad)" stroke="#04091a" stroke-width="2" paint-order="stroke">𝐔𝐀𝟎𝟕</text>
+  <text x="450" y="172" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="130" font-weight="900" letter-spacing="12" fill="url(#shineGrad)">𝐔𝐀𝟎𝟕</text>
 
   <!-- Divider -->
   <rect x="280" y="198" width="340" height="2" rx="1" fill="#ffffff" fill-opacity=".15"/>

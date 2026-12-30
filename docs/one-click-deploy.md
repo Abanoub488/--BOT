@@ -1,12 +1,12 @@
-# One-Click Start — Run Al-Jin on Windows, Android (Termux), Linux or macOS
+# One-Click Start — Run 𝐔𝐀𝟎𝟕 on Windows, Android (Termux), Linux or macOS
 
 **You do not need to know anything about programming.** You download one small file, open it, type your WhatsApp number, and enter a code in WhatsApp. The file does everything else: it sets up what the bot needs, downloads the bot, starts it, and starts it again if it stops.
 
 | Where you run it | The file | How to start it |
 |---|---|---|
-| Windows laptop or PC | [`Al-Jin-Start.bat`](https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/Al-Jin-Start.bat) | double-click |
-| Android phone (Termux) | [`aljin.sh`](https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin.sh) | paste one line (below) |
-| Linux, macOS | [`aljin.sh`](https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin.sh) | `bash aljin.sh` |
+| Windows laptop or PC | [`𝐔𝐀𝟎𝟕-Start.bat`](https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/𝐔𝐀𝟎𝟕-Start.bat) | double-click |
+| Android phone (Termux) | [`aljin.sh`](https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin.sh) | paste one line (below) |
+| Linux, macOS | [`aljin.sh`](https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin.sh) | `bash aljin.sh` |
 
 You need: an internet connection, WhatsApp on your phone, and about 1 GB of free space. **You do not need to install Node.js, npm or git first**, and you do not need administrator rights.
 
@@ -14,8 +14,8 @@ You need: an internet connection, WhatsApp on your phone, and about 1 GB of free
 
 ## Windows (step by step)
 
-1. **Make a folder** for the bot, for example `Al-Jin-Bot` on your Desktop. (Recommended: the bot's files and your WhatsApp login will live next to the file you download.)
-2. **Download `Al-Jin-Start.bat`** into that folder: open [this link](https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/Al-Jin-Start.bat), right-click the page → **Save as…** (or right-click the link above → *Save link as*). Check the name is exactly `Al-Jin-Start.bat` and not `Al-Jin-Start.bat.txt`.
+1. **Make a folder** for the bot, for example `𝐔𝐀𝟎𝟕-Bot` on your Desktop. (Recommended: the bot's files and your WhatsApp login will live next to the file you download.)
+2. **Download `𝐔𝐀𝟎𝟕-Start.bat`** into that folder: open [this link](https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/𝐔𝐀𝟎𝟕-Start.bat), right-click the page → **Save as…** (or right-click the link above → *Save link as*). Check the name is exactly `𝐔𝐀𝟎𝟕-Start.bat` and not `𝐔𝐀𝟎𝟕-Start.bat.txt`.
 3. **If your browser says the file "can't be downloaded safely"**, that is only because it is a script file. Open the browser's download list and click **Keep** (in Edge: `…` → **Keep** → **Keep anyway**).
 4. **Double-click the file.**
    - If a blue box says **"Windows protected your PC"**, click **More info → Run anyway**.
@@ -29,11 +29,11 @@ You need: an internet connection, WhatsApp on your phone, and about 1 GB of free
 
 ### If you close the window, restart the PC, or the power goes off
 
-Just **double-click `Al-Jin-Start.bat` again** (the same file, in the same folder). It remembers your number and your WhatsApp login, so there is **no code to enter again** and nothing to download again.
+Just **double-click `𝐔𝐀𝟎𝟕-Start.bat` again** (the same file, in the same folder). It remembers your number and your WhatsApp login, so there is **no code to enter again** and nothing to download again.
 
 **Start automatically when you sign in to Windows (optional):**
 
-1. Right-click `Al-Jin-Start.bat` → **Show more options** → **Create shortcut**.
+1. Right-click `𝐔𝐀𝟎𝟕-Start.bat` → **Show more options** → **Create shortcut**.
 2. Press **Windows key + R**, type `shell:startup`, press Enter.
 3. Move the shortcut into the folder that opens.
 
@@ -47,7 +47,7 @@ Also set Windows **Settings → System → Power → Screen and sleep** to **Nev
 2. Open Termux, paste this **one line**, press Enter:
 
 ```bash
-apt update && apt full-upgrade -y && apt install -y --reinstall openssl libcurl curl ffmpeg && export npm_config_platform=linux npm_config_arch=arm64 && rm -rf ~/Al-Jin/wraith/node_modules ~/Al-Jin/wraith/package-lock.json && curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin.sh && (cd ~/Al-Jin/wraith && npm install --ignore-scripts 2>/dev/null; cat > node_modules/ffprobe-static/index.js <<'EOF'
+apt update && apt full-upgrade -y && apt install -y --reinstall openssl libcurl curl ffmpeg && export npm_config_platform=linux npm_config_arch=arm64 && rm -rf ~/𝐔𝐀𝟎𝟕/wraith/node_modules ~/𝐔𝐀𝟎𝟕/wraith/package-lock.json && curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin.sh && (cd ~/𝐔𝐀𝟎𝟕/wraith && npm install --ignore-scripts 2>/dev/null; cat > node_modules/ffprobe-static/index.js <<'EOF'
 module.exports = { path: '/data/data/com.termux/files/usr/bin/ffprobe', version: 'termux-system' };
 EOF
 ln -sf $PREFIX/bin/ffmpeg node_modules/ffmpeg-static/ffmpeg 2>/dev/null) ; cd ~ && bash aljin.sh
@@ -79,7 +79,7 @@ chmod +x ~/.termux/boot/aljin
 ## Linux and macOS
 
 ```bash
-curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin.sh
+curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin.sh
 bash aljin.sh
 ```
 
@@ -94,7 +94,7 @@ If Node.js 22.13 or newer is missing, a private copy is downloaded into a `runti
 ## What the script does
 
 1. **Node.js:** uses yours if it is version 20 or newer; otherwise downloads a private copy (Windows, Linux, macOS) or installs it with `pkg` (Termux). The download is checked against the official checksum.
-2. **Launcher:** downloads `index.js` if it is not next to the script. If the script is alone in a busy folder, it works in its own `Al-Jin` subfolder.
+2. **Launcher:** downloads `index.js` if it is not next to the script. If the script is alone in a busy folder, it works in its own `𝐔𝐀𝟎𝟕` subfolder.
 3. **Number:** asks once and saves it in `.aljin-number`.
 4. **Bot:** the launcher downloads the bot (with `git` if you have it, otherwise as a plain archive), installs its packages, and shows the pairing code.
 5. **Keeps it running:** if the bot stops (a crash or an owner `.update`), it starts again after 5 seconds. If it fails 3 times in a row within seconds, it stops and leaves the error on screen instead of looping forever.
@@ -103,13 +103,13 @@ If Node.js 22.13 or newer is missing, a private copy is downloaded into a `runti
 
 | File or folder | What it is |
 |---|---|
-| `Al-Jin/` | Created next to the script when it was saved alone. Everything below lives inside it. |
+| `𝐔𝐀𝟎𝟕/` | Created next to the script when it was saved alone. Everything below lives inside it. |
 | `runtime/` | The private Node.js copy (only if your computer had none). Safe to delete; it comes back by itself. |
 | `wraith/` | The bot itself. |
 | `instances/` or `wraith/instances/` | **Your WhatsApp login.** Back it up and never share it. Deleting it logs the bot out. |
 | `.aljin-number` | Your number, so you are asked only once. |
 
-If you move the script to another folder, move the `Al-Jin` folder with it, or the bot starts from scratch and asks for a new code.
+If you move the script to another folder, move the `𝐔𝐀𝟎𝟕` folder with it, or the bot starts from scratch and asks for a new code.
 
 ## Good to know
 

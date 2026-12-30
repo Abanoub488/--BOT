@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 440" width="900" height="440" role="img" aria-labelledby="t d">
-<title id="t">Al-Jin WhatsApp Bot</title>
-<desc id="d">Al-Jin: a jinn rises from the spout of a magic lamp, casting magic toward the WhatsApp logo while feature badges orbit around it.</desc>
+<title id="t">𝐔𝐀𝟎𝟕 WhatsApp Bot</title>
+<desc id="d">𝐔𝐀𝟎𝟕: a jinn rises from the spout of a magic lamp, casting magic toward the WhatsApp logo while feature badges orbit around it.</desc>
 <defs>
 <linearGradient id="bg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="440"><stop offset="0" stop-color="#03040d"/><stop offset=".4" stop-color="#080a26"/><stop offset=".75" stop-color="#0c1038"/><stop offset="1" stop-color="#051a2e"/></linearGradient>
 <linearGradient id="tg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="600" y2="0" spreadMethod="repeat"><stop offset="0" stop-color="#22d3ee"/><stop offset=".25" stop-color="#818cf8"/><stop offset=".5" stop-color="#c084fc"/><stop offset=".75" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/><animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="600 0" dur="9s" repeatCount="indefinite"/></linearGradient>
@@ -194,10 +194,10 @@
 </g>
 <!-- ═══ SMOKE PUFF AT SPOUT TIP (simplified) ═══ -->
 <ellipse cx="758" cy="385" rx="30" ry="14" fill="url(#spoutSmoke)" opacity=".8" filter="url(#smokeBlur)"/>
-<!-- ═══ AL-JIN TITLE ═══ -->
-<text x="450" y="130" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'sans-serif'" font-size="96" font-weight="800" letter-spacing="14" fill="url(#tg)" opacity=".5" filter="url(#blur)">AL-JIN</text>
-<text x="450" y="130" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'sans-serif'" font-size="96" font-weight="800" letter-spacing="14" fill="url(#tg)" stroke="#04091a" stroke-width="1.6">AL-JIN</text>
-<text x="450" y="130" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'sans-serif'" font-size="96" font-weight="800" letter-spacing="14" fill="url(#shine)">AL-JIN</text>
+<!-- ═══ 𝐔𝐀𝟎𝟕 TITLE ═══ -->
+<text x="450" y="130" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'sans-serif'" font-size="96" font-weight="800" letter-spacing="14" fill="url(#tg)" opacity=".5" filter="url(#blur)">𝐔𝐀𝟎𝟕</text>
+<text x="450" y="130" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'sans-serif'" font-size="96" font-weight="800" letter-spacing="14" fill="url(#tg)" stroke="#04091a" stroke-width="1.6">𝐔𝐀𝟎𝟕</text>
+<text x="450" y="130" text-anchor="middle" font-family="'Segoe UI','Helvetica Neue',Arial,'sans-serif'" font-size="96" font-weight="800" letter-spacing="14" fill="url(#shine)">𝐔𝐀𝟎𝟕</text>
 </g>
 <rect x="2" y="2" width="896" height="436" rx="26" fill="none" stroke="url(#edge)" stroke-width="2.2"/>
 </svg>

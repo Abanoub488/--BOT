@@ -1,4 +1,4 @@
-# Al-Jin Lite and hosting options
+# 𝐔𝐀𝟎𝟕 Lite and hosting options
 
 Not every host can run the full bot. This page covers the lighter alternatives.
 
@@ -15,9 +15,9 @@ Not every host can run the full bot. This page covers the lighter alternatives.
 
 Heavy jobs run one at a time and downloads are streamed to disk and deleted after sending. On small servers **disk space**, not RAM, is the usual limit; check it with `.disk`.
 
-## Al-Jin Lite
+## 𝐔𝐀𝟎𝟕 Lite
 
-[Al-Jin Lite](https://github.com/themalik-g/al-jin-lite) is a lighter edition for hosts with as little as **256 MB of RAM**, such as free plans on Katabump and similar services. Use it if you do not want to run your own server.
+[𝐔𝐀𝟎𝟕 Lite](https://github.com/themalik-g/ua07-lite) is a lighter edition for hosts with as little as **256 MB of RAM**, such as free plans on Katabump and similar services. Use it if you do not want to run your own server.
 
 ## Managed hosting
 

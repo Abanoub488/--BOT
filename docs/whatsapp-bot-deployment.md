@@ -1,6 +1,6 @@
-# Deployment Guide — Host the Al-Jin WhatsApp Bot on a VPS, Termux, Docker, Heroku, Koyeb and More
+# Deployment Guide — Host the 𝐔𝐀𝟎𝟕 WhatsApp Bot on a VPS, Termux, Docker, Heroku, Koyeb and More
 
-This guide shows how to run **Al-Jin** 24/7 on every common hosting option. Pick one section; you do not need the others.
+This guide shows how to run **𝐔𝐀𝟎𝟕** 24/7 on every common hosting option. Pick one section; you do not need the others.
 
 > ## ⭐ Start with One-Click
 > **Beginners: do not use the manual sections below.** On a Windows PC, an Android phone (Termux), Linux or macOS, the [One-Click Start](./one-click-deploy.md) needs no skills: download one file, open it, type your number, enter the code in WhatsApp. It needs no Node.js, npm, git or administrator rights installed beforehand, and to restart after the window is closed or the PC was off you simply open the same file again.
@@ -30,11 +30,11 @@ For a Windows PC, an Android phone, Linux or macOS, this replaces everything in 
 
 | Where | What to do |
 |---|---|
-| **Windows** | Download [`Al-Jin-Start.bat`](https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/Al-Jin-Start.bat) into a new folder, click **Keep** if the browser asks, double-click it (**More info → Run anyway** if Windows warns), type your number, enter the code in WhatsApp. |
-| **Android (Termux)** | In Termux paste: `pkg install -y curl && curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin.sh && bash aljin.sh` |
-| **Linux / macOS** | `curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/aljin.sh && bash aljin.sh` |
+| **Windows** | Download [`𝐔𝐀𝟎𝟕-Start.bat`](https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/𝐔𝐀𝟎𝟕-Start.bat) into a new folder, click **Keep** if the browser asks, double-click it (**More info → Run anyway** if Windows warns), type your number, enter the code in WhatsApp. |
+| **Android (Termux)** | In Termux paste: `pkg install -y curl && curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin.sh && bash aljin.sh` |
+| **Linux / macOS** | `curl -fsSL -o aljin.sh https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/aljin.sh && bash aljin.sh` |
 
-**To start it again** after closing the window, a reboot or a power cut: open the same file again (`Al-Jin-Start.bat`, or `bash aljin.sh`). No new code is needed. Full steps, auto-start on boot and troubleshooting: [One-Click Start](./one-click-deploy.md).
+**To start it again** after closing the window, a reboot or a power cut: open the same file again (`𝐔𝐀𝟎𝟕-Start.bat`, or `bash aljin.sh`). No new code is needed. Full steps, auto-start on boot and troubleshooting: [One-Click Start](./one-click-deploy.md).
 
 The bot is online only while the window is open and the device is awake. For an always-on bot, continue with the manual sections below (VPS is best).
 
@@ -42,7 +42,7 @@ The bot is online only while the window is open and the device is awake. For an 
 
 ## 1. Which host should I choose?
 
-Al-Jin keeps its WhatsApp login (the *session*) in files on disk, in the `instances/` folder. **A host that wipes its disk on restart will log the bot out every time it restarts.** That is the most important thing to check.
+𝐔𝐀𝟎𝟕 keeps its WhatsApp login (the *session*) in files on disk, in the `instances/` folder. **A host that wipes its disk on restart will log the bot out every time it restarts.** That is the most important thing to check.
 
 | Host | Always on | Keeps the session | Cost (check current pricing) | Verdict |
 |---|---|---|---|---|
@@ -139,19 +139,19 @@ Choose **one** way.
 
 **Way A — upload the file you downloaded**
 
-1. Download `index.js` from the repository: open <https://github.com/themalik-g/al-jin-whatsapp-bot/blob/main/index.js> and use the **Download raw file** button.
+1. Download `index.js` from the repository: open <https://github.com/themalik-g/ua07-whatsapp-bot/blob/main/index.js> and use the **Download raw file** button.
 2. Upload it with any SFTP tool (FileZilla, WinSCP) or with `scp`:
 
 ```bash
-ssh root@YOUR_SERVER_IP "mkdir -p ~/al-jin"
-scp index.js root@YOUR_SERVER_IP:~/al-jin/index.js
+ssh root@YOUR_SERVER_IP "mkdir -p ~/ua07"
+scp index.js root@YOUR_SERVER_IP:~/ua07/index.js
 ```
 
 **Way B — download it directly on the server**
 
 ```bash
-mkdir -p ~/al-jin && cd ~/al-jin
-curl -L -o index.js https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/index.js
+mkdir -p ~/ua07 && cd ~/ua07
+curl -L -o index.js https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/index.js
 ```
 
 ### Step 3 — Make sure the file is named exactly `index.js`
@@ -159,7 +159,7 @@ curl -L -o index.js https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp
 Browsers add a number when a file with that name already exists, so your download may be called `index (1).js`, `index(2).js`, or on Windows even `index.js.txt`. The server only understands `index.js`. Check and fix it:
 
 ```bash
-cd ~/al-jin
+cd ~/ua07
 ls
 ```
 
@@ -182,19 +182,19 @@ Find the line `const BOT_NUMBER = '';`, type your number between the quotes (for
 ### Step 5 — First start (pairing)
 
 ```bash
-cd ~/al-jin
+cd ~/ua07
 node index.js
 ```
 
 Wait while it downloads the bot and installs the dependencies (a few minutes the first time). When the pairing code appears, enter it in WhatsApp as described in [section 2](#2-before-you-start-all-hosts). When you receive the bot's message, press **Ctrl+C** to stop it.
 
-> If your Node version is older than 20.19 and you see `Cannot use import statement outside a module`, install Node 22 as shown in Step 1. If you cannot upgrade, run `echo '{"type":"module"}' > package.json` in the `al-jin` folder and try again.
+> If your Node version is older than 20.19 and you see `Cannot use import statement outside a module`, install Node 22 as shown in Step 1. If you cannot upgrade, run `echo '{"type":"module"}' > package.json` in the `ua07` folder and try again.
 
 ### Step 6 — Keep it running 24/7 with PM2
 
 ```bash
-cd ~/al-jin
-pm2 start index.js --name al-jin
+cd ~/ua07
+pm2 start index.js --name ua07
 pm2 save
 pm2 startup
 ```
@@ -204,21 +204,21 @@ pm2 startup
 ### Everyday commands
 
 ```bash
-pm2 logs al-jin          # live logs
-pm2 restart al-jin       # restart
-pm2 stop al-jin          # stop
+pm2 logs ua07          # live logs
+pm2 restart ua07       # restart
+pm2 stop ua07          # stop
 pm2 monit                # CPU and RAM
 ```
 
-To update the bot, send `.update` from the owner number in WhatsApp (or `cd ~/al-jin/wraith && git pull`, then `pm2 restart al-jin`).
+To update the bot, send `.update` from the owner number in WhatsApp (or `cd ~/ua07/wraith && git pull`, then `pm2 restart ua07`).
 
 To add another WhatsApp number, send `.addsession <number>` in WhatsApp, or run `node index.js --add` in the terminal.
 
 ### Cloning the whole repository instead (alternative)
 
 ```bash
-git clone https://github.com/themalik-g/al-jin-whatsapp-bot.git
-cd al-jin-whatsapp-bot
+git clone https://github.com/themalik-g/ua07-whatsapp-bot.git
+cd ua07-whatsapp-bot
 nano index.js            # set BOT_NUMBER
 node index.js            # first start and pairing
 pm2 start ecosystem.config.cjs
@@ -259,8 +259,8 @@ If `node -v` prints a version lower than 20, run `pkg install -y nodejs` instead
 ### Step 3 — Get `index.js`
 
 ```bash
-mkdir -p ~/al-jin && cd ~/al-jin
-curl -L -o index.js https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/index.js
+mkdir -p ~/ua07 && cd ~/ua07
+curl -L -o index.js https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/index.js
 ls
 ```
 
@@ -296,7 +296,7 @@ To leave the bot running: press **Ctrl+B**, release, then press **D**. To come b
 ### Start it again after a reboot
 
 ```bash
-cd ~/al-jin
+cd ~/ua07
 tmux new -s aljin
 node index.js
 ```
@@ -308,7 +308,7 @@ The bot is still linked, so it starts without asking for a code.
 - The bot uses the `ffmpeg` you installed with `pkg`. Stickers, subtitles and audio tools need it.
 - The movie downloader needs the `ffmpeg` you installed with `pkg`: the copy that npm downloads cannot run on Android. Keep a few hundred MB of free storage for the film being sent (check with `.disk`).
 - Commands that download YouTube or other video sites use a `yt-dlp` program. On some phones the program that npm downloads cannot run under Termux. If those commands fail, run `pkg install python yt-dlp` and ask in the issues section; every other feature is unaffected. This guide has not been tested on every phone and architecture.
-- If `npm install` stops with an error about `ffmpeg-static`, go into the downloaded folder and run `npm install --ignore-scripts`, then `node scripts/apply-baileys-patch.js`, then start the bot again with `node ~/al-jin/index.js`.
+- If `npm install` stops with an error about `ffmpeg-static`, go into the downloaded folder and run `npm install --ignore-scripts`, then `node scripts/apply-baileys-patch.js`, then start the bot again with `node ~/ua07/index.js`.
 
 ---
 
@@ -318,7 +318,7 @@ Works on Pterodactyl and similar Node.js panels (bot-hosting, Bisecthosting, Spa
 
 1. Create a server with a **Node.js 22.13 or newer** egg (choose 22 if offered). Give it at least 512 MB of RAM, preferably 1 GB, and a few GB of disk.
 2. Open the **File Manager** of the server.
-3. Upload `index.js` (download it from <https://github.com/themalik-g/al-jin-whatsapp-bot/blob/main/index.js> with **Download raw file**).
+3. Upload `index.js` (download it from <https://github.com/themalik-g/ua07-whatsapp-bot/blob/main/index.js> with **Download raw file**).
 4. **Check the name.** If the file shows up as `index (1).js` or has a number added, rename it to exactly `index.js` and delete older copies.
 5. Open `index.js`, set `const BOT_NUMBER = '923001234567';` (your number, digits only), and save.
 6. In **Startup**, make the main file `index.js` (the startup command is `node index.js`). Leave any "auto update" and "additional packages" fields empty.
@@ -345,24 +345,24 @@ Use this on a VPS or a home server that already has Docker. The session is store
 ### Build and run
 
 ```bash
-git clone https://github.com/themalik-g/al-jin-whatsapp-bot.git
-cd al-jin-whatsapp-bot
-docker build -t al-jin .
+git clone https://github.com/themalik-g/ua07-whatsapp-bot.git
+cd ua07-whatsapp-bot
+docker build -t ua07 .
 
 # first run: give your number so the pairing code is printed in the logs
-docker run -d --name al-jin \
+docker run -d --name ua07 \
   -v "$(pwd)/instances:/app/instances" \
   --restart unless-stopped \
-  al-jin node index.js --phone=923001234567
+  ua07 node index.js --phone=923001234567
 
-docker logs -f al-jin        # shows the pairing code
+docker logs -f ua07        # shows the pairing code
 ```
 
 After the bot is linked you can recreate the container without the number, because the session is in the volume:
 
 ```bash
-docker rm -f al-jin
-docker run -d --name al-jin -v "$(pwd)/instances:/app/instances" --restart unless-stopped al-jin
+docker rm -f ua07
+docker run -d --name ua07 -v "$(pwd)/instances:/app/instances" --restart unless-stopped ua07
 ```
 
 ### Movie downloads in Docker
@@ -379,9 +379,9 @@ The container's temporary folder must have free space for the film being sent; m
 
 ```yaml
 services:
-  al-jin:
+  ua07:
     build: .
-    container_name: al-jin
+    container_name: ua07
     restart: unless-stopped
     command: node index.js --phone=923001234567   # remove after the first link
     volumes:
@@ -397,7 +397,7 @@ docker compose logs -f
 
 ## 7. Heroku
 
-**Heroku is not recommended for Al-Jin.** Heroku has no free tier, and every dyno has an ephemeral filesystem: all files are deleted whenever the dyno restarts, and Heroku restarts every dyno at least once a day. The WhatsApp session is lost with it, so the bot logs out and needs a new pairing code every day. Use a VPS, a panel or Termux for a bot that must run unattended.
+**Heroku is not recommended for 𝐔𝐀𝟎𝟕.** Heroku has no free tier, and every dyno has an ephemeral filesystem: all files are deleted whenever the dyno restarts, and Heroku restarts every dyno at least once a day. The WhatsApp session is lost with it, so the bot logs out and needs a new pairing code every day. Use a VPS, a panel or Termux for a bot that must run unattended.
 
 If you still want to try it (for a short test), use a **worker** dyno, not a web dyno, because the bot does not open a web port:
 
@@ -423,7 +423,7 @@ An **Eco** dyno costs about 5 USD a month (shared hours) and a **Basic** dyno ab
 
 ## 8. Koyeb
 
-Koyeb's free instance does **not** fit Al-Jin: it is a web service that is put to sleep after an hour without traffic, and it cannot be a worker or use a volume. A WhatsApp bot must run all the time and keep its session files, so Koyeb needs a **paid worker service with a volume**. Check <https://www.koyeb.com/pricing> and <https://www.koyeb.com/docs/reference/volumes> for the current rules; at the time of writing, volumes are a public-preview feature that works with paid instances and a single instance only.
+Koyeb's free instance does **not** fit 𝐔𝐀𝟎𝟕: it is a web service that is put to sleep after an hour without traffic, and it cannot be a worker or use a volume. A WhatsApp bot must run all the time and keep its session files, so Koyeb needs a **paid worker service with a volume**. Check <https://www.koyeb.com/pricing> and <https://www.koyeb.com/docs/reference/volumes> for the current rules; at the time of writing, volumes are a public-preview feature that works with paid instances and a single instance only.
 
 1. Fork the repository to a **private** GitHub account.
 2. In Koyeb, **Create Service → GitHub** and select your fork.
@@ -493,13 +493,13 @@ Then run `fly deploy` and watch `fly logs` for the pairing code. Keep one machin
 
 Everything the bot needs (login, settings, owner, history) is inside the `instances` folder:
 
-- Folder layout when you used the standalone `index.js`: `~/al-jin/wraith/instances/`
+- Folder layout when you used the standalone `index.js`: `~/ua07/wraith/instances/`
 - Folder layout when you cloned the whole repository: `./instances/`
 
 **Backup:**
 
 ```bash
-tar czf al-jin-backup-$(date +%F).tar.gz instances/
+tar czf ua07-backup-$(date +%F).tar.gz instances/
 ```
 
 **Restore or move to a new host:** install the tools (section 2), place `index.js` (or the repository), extract the backup so that `instances/` is in the same place, and start the bot. It resumes without asking for a code. Do not run the same session on two hosts at once: WhatsApp will disconnect one of them.
@@ -523,7 +523,7 @@ tar czf al-jin-backup-$(date +%F).tar.gz instances/
 | No pairing code appears | Wait one to two minutes during the first install. Check the console or logs. The number must be the WhatsApp account you want to link. |
 | Code is rejected or expired | Restart the bot for a new code and enter it within five minutes. |
 | Bot asks for a code after every restart | The `instances` folder is not saved (Heroku, no volume, a container without `-v`). Add a persistent volume. |
-| Bot is linked but silent | Send `.alive`. If nothing comes back, check `pm2 logs al-jin` or the panel console, and confirm `.mode` allows your number. |
+| Bot is linked but silent | Send `.alive`. If nothing comes back, check `pm2 logs ua07` or the panel console, and confirm `.mode` allows your number. |
 | "Waiting for this message" on the bot's own phone | Send `.fixkeys` as owner. See [Troubleshooting](./whatsapp-bot-troubleshooting.md). |
 | Movie quality list shows ⛔ and "0.0 MB of server disk is free" | The disk (or `/tmp`) is full. Send `.disk` to see the free space and move the temp folder (`.disk tmp auto`). Free some space, then try a lower quality. |
 | Movie download crashes the server | The disk filled up. Lower the limit with `.dlcap 300mb`, free space, and check `.disk`. |

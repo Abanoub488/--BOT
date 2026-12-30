@@ -1,4 +1,4 @@
-# Al-Jin — fixed build (𝐀𝐥-𝐉𝐢𝐧)
+# 𝐔𝐀𝟎𝟕 — fixed build (𝐔𝐀𝟎𝟕)
 
 ## Files in this archive (replace these in your project)
 - config.js                    → botName + timezone options

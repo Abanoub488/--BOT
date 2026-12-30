@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" role="img" aria-labelledby="t">
-  <title id="t">Al-Jin terminal demo</title>
+  <title id="t">𝐔𝐀𝟎𝟕 terminal demo</title>
   <defs>
     <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#302b63"/><stop offset="1" stop-color="#24243e"/></linearGradient>
     <style>
@@ -25,7 +25,7 @@
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.50;.93;1" dur="12s" repeatCount="indefinite"/></text>
     <text x="26" y="206" class="w" opacity="0"><tspan class="c">you</tspan> › .menu
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.62;.66;.93;1" dur="12s" repeatCount="indefinite"/></text>
-    <text x="26" y="236" class="w" opacity="0"><tspan class="g">Al-Jin</tspan> › 300+ commands ready 🚀
+    <text x="26" y="236" class="w" opacity="0"><tspan class="g">𝐔𝐀𝟎𝟕</tspan> › 300+ commands ready 🚀
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.76;.80;.93;1" dur="12s" repeatCount="indefinite"/></text>
     <rect x="26" y="262" width="10" height="18" class="c cur"/>
   </g>

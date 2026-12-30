@@ -1,6 +1,6 @@
 # Stealth mode (default)
 
-Al-Jin stays invisible unless you choose otherwise.
+𝐔𝐀𝟎𝟕 stays invisible unless you choose otherwise.
 
 | Behaviour | Default | Turn it on |
 |---|---|---|

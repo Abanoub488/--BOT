@@ -1,4 +1,4 @@
-# Al-Jin micro update 2 — Twitter fix, aliases, undefined-name sweep
+# 𝐔𝐀𝟎𝟕 micro update 2 — Twitter fix, aliases, undefined-name sweep
 
 ## Fixed
 - `.tw` / `.twitter` / `.pinterest` / `.threads` / `.reddit` / `.dl` error paths: "edit is not defined".

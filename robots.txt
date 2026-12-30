@@ -1,4 +1,4 @@
-# robots.txt for Al-Jin
+# robots.txt for 𝐔𝐀𝟎𝟕
 User-agent: *
 Allow: /
 

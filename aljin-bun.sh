@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ─────────────────────────────────────────────
-#  Al-Jin · Bun launcher (EXPERIMENTAL) for Linux, macOS and VPS servers
+#  𝐔𝐀𝟎𝟕 · Bun launcher (EXPERIMENTAL) for Linux, macOS and VPS servers
 #  Run it:   bash aljin-bun.sh          (from the folder where you saved it)
 #  - Runs the whole bot on Bun (https://bun.sh) instead of Node.js.
 #  - No sudo needed. If Bun is missing, the official installer puts it in ~/.bun.
@@ -9,15 +9,15 @@
 #  - Node.js is NOT required. Prefer the default launcher (aljin.sh) if anything misbehaves.
 # ─────────────────────────────────────────────
 cd "$(dirname "$0")" || exit 1
-RAW="https://raw.githubusercontent.com/themalik-g/al-jin-whatsapp-bot/main/index.js"
-say() { printf '\n\033[1;35m[Al-Jin·Bun]\033[0m %s\n' "$*"; }
+RAW="https://raw.githubusercontent.com/themalik-g/ua07-whatsapp-bot/main/index.js"
+say() { printf '\n\033[1;35m[𝐔𝐀𝟎𝟕·Bun]\033[0m %s\n' "$*"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 fetch() { # fetch URL OUTFILE
   if have curl; then curl -fsSL "$1" -o "$2"; elif have wget; then wget -q "$1" -O "$2"; else return 127; fi
 }
 
-# Standalone script in a busy folder (home, Downloads)? Work in its own "Al-Jin" folder.
-if [ ! -f index.js ] && [ ! -f start.js ]; then mkdir -p Al-Jin && cd Al-Jin || exit 1; fi
+# Standalone script in a busy folder (home, Downloads)? Work in its own "𝐔𝐀𝟎𝟕" folder.
+if [ ! -f index.js ] && [ ! -f start.js ]; then mkdir -p 𝐔𝐀𝟎𝟕 && cd 𝐔𝐀𝟎𝟕 || exit 1; fi
 
 # 1) Bun ─────────────────────────────────────
 export BUN_INSTALL="${BUN_INSTALL:-$HOME/.bun}"
@@ -85,7 +85,7 @@ fi
 FAILS=0
 while :; do
   if linked || [ ! -s "$NUMFILE" ]; then ARGS=(); else ARGS=("--phone=$(cat "$NUMFILE")"); fi
-  say "Starting Al-Jin on Bun… (Ctrl+C to stop)"
+  say "Starting 𝐔𝐀𝟎𝟕 on Bun… (Ctrl+C to stop)"
   START=$(date +%s)
   bun index.js "${ARGS[@]}"
   code=$?

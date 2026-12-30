@@ -5,7 +5,7 @@
 ```javascript
 export const CONFIG = {
     owner: "923257853673",              // WhatsApp phone number, digits only
-    codename: "Al-Jin",                 // Shown in startup banner
+    codename: "𝐔𝐀𝟎𝟕",                 // Shown in startup banner
     memoryTTL: 60 * 60 * 1000,          // Ledger message retention (1 hour)
     reconnectDelay: 3000,               // Auto-reconnect delay (ms)
     keepAliveInterval: 30_000           // Presence heartbeat interval (ms)
@@ -53,7 +53,7 @@ Key settings:
 
 ## Optional API keys (`keys.env` or `.setvar`)
 
-Al-Jin runs without any key. Each key only makes a feature faster or unlocks an optional provider. Set them from WhatsApp as owner: `.setvar <KEY> <value>`; read with `.getvar <KEY>`.
+𝐔𝐀𝟎𝟕 runs without any key. Each key only makes a feature faster or unlocks an optional provider. Set them from WhatsApp as owner: `.setvar <KEY> <value>`; read with `.getvar <KEY>`.
 
 | Key | Used by |
 |---|---|

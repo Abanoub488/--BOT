@@ -1,11 +1,11 @@
 // ─────────────────────────────────────────────
-//  Al-Jin · PM2 ecosystem config
+//  𝐔𝐀𝟎𝟕 · PM2 ecosystem config
 //  Usage: pm2 start ecosystem.config.cjs
 // ─────────────────────────────────────────────
 module.exports = {
     apps: [
         {
-            name: 'al-jin',
+            name: 'ua07',
             script: 'index.js',
             cwd: __dirname,
             interpreter: 'node',

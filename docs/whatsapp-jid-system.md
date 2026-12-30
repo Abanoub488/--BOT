@@ -40,7 +40,7 @@ WhatsApp's API gives you:
 
 ---
 
-## How Al-Jin Resolves LIDs Anyway
+## How 𝐔𝐀𝟎𝟕 Resolves LIDs Anyway
 
 Even though the API doesn't offer a reverse lookup, PN JIDs leak through **five different channels**:
 
@@ -124,7 +124,7 @@ This reveals PNs even for fresh LIDs that have no cache and no `participantAlt`.
 
 ---
 
-## What Al-Jin Does with LIDs
+## What 𝐔𝐀𝟎𝟕 Does with LIDs
 
 | Operation | Uses |
 |---|---|

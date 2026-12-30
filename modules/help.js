@@ -154,7 +154,7 @@ async function sendMenu(sock, chat, text, msg, mentions = []) {
       if (thumbBuf) {
         const sent = await sendLinkCard(sock, chat, {
           text, mentions, quoted, thumbBuf,
-          url: CHANNEL_LINK, title: '𝗔𝗟-𝗝𝗜𝗡', description: '𝐔𝐀𝟎𝟕 Official Channel',
+          url: CHANNEL_LINK, title: '𝐔𝐀𝟎𝟕', description: '𝐔𝐀𝟎𝟕 Official Channel',
         });
         if (sent) return sent;
       }
@@ -173,7 +173,7 @@ async function sendMenu(sock, chat, text, msg, mentions = []) {
     const sent = await sendLinkCard(sock, chat, {
       text, mentions, quoted,
       url: imenuCardUrl(),
-      title: getSetting('imenuCardTitle') || '𝗔𝗟-𝗝𝗜𝗡',
+      title: getSetting('imenuCardTitle') || '𝐔𝐀𝟎𝟕',
       description: `Modules: ${modules} | Mode: ${String(ownerMode).toUpperCase()}`,
     });
     if (sent) return sent;
@@ -187,7 +187,7 @@ async function sendMenu(sock, chat, text, msg, mentions = []) {
       if (thumbBuf) {
         const sent = await sendLinkCard(sock, chat, {
           text, mentions, quoted, thumbBuf,
-          url: CHANNEL_LINK, title: '𝗔𝗟-𝗝𝗜𝗡', description: '𝐔𝐀𝟎𝟕 Official Channel',
+          url: CHANNEL_LINK, title: '𝐔𝐀𝟎𝟕', description: '𝐔𝐀𝟎𝟕 Official Channel',
         });
         if (sent) return sent;
       }
@@ -957,7 +957,7 @@ export async function imenuCommand(sock, chat, msg, args) {
       setSetting('imenuCardUrl', url);
     }
     setSetting('imenu', 'card');                      // .imenu card always makes the menu a card
-    return sock.sendMessage(chat, { text: `✅ Menu is now shown as a *CARD*.\n\nTitle: ${getSetting('imenuCardTitle') || '𝗔𝗟-𝗝𝗜𝗡 (default)'}\nLink: ${imenuCardUrl()}\n\nChange: \`${prefix}imenu card <url>\` · \`${prefix}imenu cardtitle <text>\`\nBack to normal: \`${prefix}imenu on|off|preview\`` }, { quoted: msg });
+    return sock.sendMessage(chat, { text: `✅ Menu is now shown as a *CARD*.\n\nTitle: ${getSetting('imenuCardTitle') || '𝐔𝐀𝟎𝟕 (default)'}\nLink: ${imenuCardUrl()}\n\nChange: \`${prefix}imenu card <url>\` · \`${prefix}imenu cardtitle <text>\`\nBack to normal: \`${prefix}imenu on|off|preview\`` }, { quoted: msg });
   }
   if (arg === 'quote') {
     const v = String(args?.[1] || '').toLowerCase();

@@ -1,6 +1,6 @@
 # Free Movie & Series Downloader for WhatsApp
 
-Al-Jin can search, download and send **movies and TV series** directly in WhatsApp. Results come from the **Moviebox catalogue** (through `moviebox-js-sdk`). When Moviebox has few or weak matches, the **Internet Archive** (archive.org) adds public-domain and freely licensed titles. The result message always shows the source.
+𝐔𝐀𝟎𝟕 can search, download and send **movies and TV series** directly in WhatsApp. Results come from the **Moviebox catalogue** (through `moviebox-js-sdk`). When Moviebox has few or weak matches, the **Internet Archive** (archive.org) adds public-domain and freely licensed titles. The result message always shows the source.
 
 > Only download content you have the right to download. Copyright rules differ by country and you are responsible for how you use the bot.
 

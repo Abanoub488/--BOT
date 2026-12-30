@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" role="img" aria-labelledby="t d">
-<title id="t">Al-Jin WhatsApp Bot</title>
-<desc id="d">Al-Jin: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and 300+ commands.</desc>
+<title id="t">𝐔𝐀𝟎𝟕 WhatsApp Bot</title>
+<desc id="d">𝐔𝐀𝟎𝟕: self-hosted, open-source WhatsApp Multi-Device bot built on Node.js and Baileys v7, with free AI and 300+ commands.</desc>
 
 <defs>
   <!-- ── Background ─────────────────────────────────────── -->
@@ -192,17 +192,17 @@
   <text x="450" y="170" text-anchor="middle"
         font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif"
         font-size="118" font-weight="800" letter-spacing="10"
-        fill="url(#tg)" opacity=".55" filter="url(#blur)">AL-JIN</text>
+        fill="url(#tg)" opacity=".55" filter="url(#blur)">𝐔𝐀𝟎𝟕</text>
 
   <text x="450" y="170" text-anchor="middle"
         font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif"
         font-size="118" font-weight="800" letter-spacing="10"
-        fill="url(#tg)" stroke="#04091a" stroke-width="1.4" paint-order="stroke">AL-JIN</text>
+        fill="url(#tg)" stroke="#04091a" stroke-width="1.4" paint-order="stroke">𝐔𝐀𝟎𝟕</text>
 
   <text x="450" y="170" text-anchor="middle"
         font-family="'Segoe UI','Helvetica Neue',Arial,'DejaVu Sans',sans-serif"
         font-size="118" font-weight="800" letter-spacing="10"
-        fill="url(#shine)">AL-JIN</text>
+        fill="url(#shine)">𝐔𝐀𝟎𝟕</text>
 
   <!-- ══ DIVIDER + SWEEP ══ -->
   <g clip-path="url(#barClip)">
