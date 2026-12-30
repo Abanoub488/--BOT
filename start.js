@@ -443,7 +443,37 @@ async function ignite(rt) {
 
     const origOn = sock.ev.on.bind(sock.ev);
     sock.ev.on = (event, fn) => origOn(event, bindToSession(session, fn));
-    const on = (event, fn) => sock.ev.on(event, fn);
+    // Learn the owner's own channel from any message forwarded out of it,
+    // so the "Forwarded from" label can point at it without asking WhatsApp
+    // for metadata (which fails on some versions).
+    const captureChannel = (update) => {
+      try {
+        for (const msg of update?.messages || []) {
+          let m = msg?.message || {};
+          for (let i = 0; i < 6 && m; i++) {
+            const k = ['ephemeralMessage','viewOnceMessage','viewOnceMessageV2','viewOnceMessageV3','documentWithCaptionMessage','deviceSentMessage','editedMessage'].find((w) => m[w]?.message);
+            if (!k) break;
+            m = m[k].message;
+          }
+          const info = m?.contextInfo?.forwardedNewsletterMessageInfo;
+          const jid = info?.newsletterJid;
+          if (!jid || !String(jid).endsWith('@newsletter')) continue;
+          if (String(jid).startsWith('120363409689492071')) continue;
+          const file = path.join(rt.session.dataDir, 'state', 'channel.json');
+          let cur = null;
+          try { cur = JSON.parse(fs.readFileSync(file, 'utf-8')); } catch {}
+          if (cur && cur.jid === jid) return;
+          fs.mkdirSync(path.dirname(file), { recursive: true });
+          fs.writeFileSync(file, JSON.stringify({ jid, name: info.newsletterName || '𝐔𝐀𝟎𝟕' }, null, 2));
+          console.log('[channel] owner channel captured:', jid, info.newsletterName || '');
+          return;
+        }
+      } catch {}
+    };
+    const on = (event, fn) => sock.ev.on(event, (payload) => {
+      if (event === 'messages.upsert') captureChannel(payload);
+      return fn(payload);
+    });
 
     const _origRelay = sock.relayMessage.bind(sock);
     sock.relayMessage = async (jid, message, opts = {}) => {
