@@ -20,9 +20,9 @@ Anti-delete · anti-edit detection · view-once auto-send to DM · custom pairin
 <br/>
 
 [![Watch the video tutorial](https://img.shields.io/badge/YouTube-Watch_the_tutorial-ff0000?style=for-the-badge&logo=youtube&logoColor=white&labelColor=1b2140)](https://youtu.be/YeDNuSNzdPU?si=4I74g09q88bdbr87)
-[![Follow the WhatsApp channel](https://img.shields.io/badge/WhatsApp_Channel-Latest_updates-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://whatsapp.com/channel/0029VbDSqdOFy72BrpK1I40c)
+[![Follow the WhatsApp channel](https://img.shields.io/badge/WhatsApp_Channel-Latest_updates-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://whatsapp.com/channel/0029Vb9W7yhG8l5O1bLMAV3J)
 
-[![Message the developer on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕)
+[![Message the developer on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/201004655424?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕)
 [![Documentation](https://img.shields.io/badge/Browse-Documentation-a78bfa?style=for-the-badge&logo=gitbook&logoColor=white&labelColor=1b2140)](docs/README.md)
 [![Light version](https://img.shields.io/badge/Low_RAM-Al--Jin_Lite-00f0ff?style=for-the-badge&logo=github&logoColor=white&labelColor=1b2140)](https://github.com/themalik-g/ua07-lite)
 
@@ -110,7 +110,7 @@ Both read the files that run the commands ([`router.js`](router.js), [`modules/x
 [![𝐔𝐀𝟎𝟕 WhatsApp Bot video tutorial](https://img.youtube.com/vi/YeDNuSNzdPU/hqdefault.jpg)](https://youtu.be/YeDNuSNzdPU?si=4I74g09q88bdbr87)
 
 - ▶️ **Tutorial:** [watch on YouTube](https://youtu.be/YeDNuSNzdPU?si=4I74g09q88bdbr87)
-- 📢 **Latest updates:** [follow the 𝐔𝐀𝟎𝟕 WhatsApp channel](https://whatsapp.com/channel/0029VbDSqdOFy72BrpK1I40c)
+- 📢 **Latest updates:** [follow the 𝐔𝐀𝟎𝟕 WhatsApp channel](https://whatsapp.com/channel/0029Vb9W7yhG8l5O1bLMAV3J)
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
 
@@ -342,7 +342,7 @@ Details: [Lite and hosting options](docs/lite-and-hosting.md) · [Settings and k
 
 Stuck while deploying? Message the developer on WhatsApp. Support is free and needs no premium plan. If you cannot pay for a server because of payment-method restrictions or similar, managed hosting is available from the owner on request. It is a courtesy, not a business.
 
-[![Message @insaf.pk on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕)
+[![Message @insaf.pk on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/201004655424?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕)
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
 
@@ -578,7 +578,7 @@ More answers: [FAQ](docs/faq.md) · [Troubleshooting](docs/whatsapp-bot-troubles
 - **WhatsApp:** message **@insaf.pk** with a screenshot of the error. Free, no premium needed.
 - **GitHub:** [report a bug](https://github.com/themalik-g/ua07-whatsapp-bot/issues/new?labels=bug) or [request a feature](https://github.com/themalik-g/ua07-whatsapp-bot/issues/new?labels=enhancement).
 
-[![Message @insaf.pk on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕)
+[![Message @insaf.pk on WhatsApp](https://img.shields.io/badge/WhatsApp-Message_@insaf.pk-25d366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=1b2140)](https://wa.me/201004655424?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕)
 
 <div align="center"><img src="assets/divider.svg" width="100%" alt=""/></div>
 

@@ -1,6 +1,6 @@
 # Support
 
-**WhatsApp support:** message **@insaf.pk** on WhatsApp, or [open a chat directly](https://wa.me/923257853673?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕). Support is free; no premium plan is needed.
+**WhatsApp support:** message **@insaf.pk** on WhatsApp, or [open a chat directly](https://wa.me/201004655424?text=Hi%2C%20I%20need%20help%20with%20𝐔𝐀𝟎𝟕). Support is free; no premium plan is needed.
 
 ## Before you write
 
@@ -20,4 +20,4 @@
 ## Tutorial and updates
 
 - [Video tutorial on YouTube](https://youtu.be/YeDNuSNzdPU?si=4I74g09q88bdbr87)
-- [WhatsApp channel for latest updates](https://whatsapp.com/channel/0029VbDSqdOFy72BrpK1I40c)
+- [WhatsApp channel for latest updates](https://whatsapp.com/channel/0029Vb9W7yhG8l5O1bLMAV3J)

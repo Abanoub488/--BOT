@@ -4,7 +4,7 @@
 
 ```javascript
 export const CONFIG = {
-    owner: "923257853673",              // WhatsApp phone number, digits only
+    owner: "201004655424",              // WhatsApp phone number, digits only
     codename: "𝐔𝐀𝟎𝟕",                 // Shown in startup banner
     memoryTTL: 60 * 60 * 1000,          // Ledger message retention (1 hour)
     reconnectDelay: 3000,               // Auto-reconnect delay (ms)
