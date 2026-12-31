@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import { isOwner } from '../core/identity.js';
-import { scheduleSelfRestart } from '../core/self-restart.js';
+import { scheduleSelfRestart, restartInProcess } from '../core/self-restart.js';
 import { sendWithCta } from '../lib/buttons.js';
 import { autoHealStatus } from '../core/autoheal.js';
 import {
@@ -424,9 +424,16 @@ export async function restartCommand(sock, chat, msg) {
         return sock.sendMessage(chat, { text: '⛔ Owner only.' }, { quoted: msg });
     }
     await sock.sendMessage(chat, { text: '🔄 *Restarting 𝐔𝐀𝟎𝟕 server…*' }, { quoted: msg });
-    setTimeout(() => {
+    setTimeout(async () => {
         // plain install: come back by ourselves; under a panel/pm2 that stays their job
-        scheduleSelfRestart();
-        process.exit(0);
+        const restart = await scheduleSelfRestart().catch((e) => ({ ok: false, how: 'spawn', detail: e?.message || String(e) }));
+        if (restart.ok || restart.how === 'skipped') { process.exit(0); return; }
+        // last resort: no new code to load, so restart the sessions inside this process
+        const inProcess = await restartInProcess().catch(() => false);
+        await sock.sendMessage(chat, {
+            text: inProcess
+                ? '✅ اتعاد التشغيل جوه نفس العملية — كل الجلسات رجعت.'
+                : `⚠️ مش قادر أرجع نفسي (${String(restart.detail || '').slice(0, 160)}).\nشغّل البوت بإيدك.`,
+        }, { quoted: msg }).catch(() => {});
     }, 1000);
 }

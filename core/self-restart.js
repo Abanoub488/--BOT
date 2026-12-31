@@ -3,21 +3,25 @@
 //  Bring the bot back by itself after .update / .restart on a plain install
 //  (Termux, a VPS, a plain terminal) where nothing else restarts the process.
 //
-//  How: before exiting we start a tiny detached node helper (no shell — Termux has
-//  no /bin at all) that waits for this PID to disappear, then starts the same
-//  command again — same node/bun binary, same flags, same arguments (--number …),
-//  same folder, same environment. It writes to the same terminal, so the console
-//  keeps working exactly like the first start.
+//  How: the process spawns the bot's own entry script again — the same node
+//  binary, the same script, the same arguments (--number …), the same folder and
+//  environment, no shell, no helper file, no -e, no node flags. The replacement
+//  waits (UA07_WAIT_FOR_PID, see start.js) until this process is really gone, so
+//  two sessions never connect at the same time.
+//
+//  Nothing is exited until the replacement is actually running: if the spawn
+//  fails or the new process dies immediately, the bot stays up and says so
+//  instead of going down for good. `.restart` then falls back to restarting the
+//  sessions inside the running process.
 //
 //  Where something else already supervises the process (pm2, Pterodactyl, docker,
-//  systemd) nothing is spawned: a second instance would fight over the same
-//  session. `.autorestart off` turns it off by hand as well.
+//  systemd, kubernetes) nothing is spawned: a second instance would fight over
+//  the same session. `.autorestart off` turns it off by hand as well.
 // ─────────────────────────────────────────────
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { getSetting, setSetting } from './settings.js';
-import { inState } from './paths.js';
 
 /** the thing that will restart us, if any */
 export function supervisorName() {
@@ -44,82 +48,148 @@ export function restartPlan() {
   return { mode: 'self' };
 }
 
-// the detached helper: waits for the bot's PID to disappear, then starts it again
-const HELPER_SRC = `'use strict';
-const { spawn } = require('node:child_process');
-const cfg = JSON.parse(process.env.UA07_RELAUNCH || '{}');
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
-(async () => {
-  for (let i = 0; i < 240 && cfg.pid && alive(cfg.pid); i++) await sleep(500);
-  await sleep(1000);
-  const env = { ...process.env, UA07_SELF_RESTART: '1' };
-  delete env.UA07_RELAUNCH;
-  const args = cfg.argv || [];
-  console.log('[self-restart] starting again:', cfg.execPath, args.join(' '));
+/** is this an executable file? */
+function isExecutable(p) {
   try {
-    const child = spawn(cfg.execPath, args, { cwd: cfg.cwd || process.cwd(), env, detached: true, stdio: 'inherit' });
-    child.on('error', (e) => console.error('[self-restart] relaunch failed:', (e && e.message) || e));
-    child.on('exit', (code, sig) => { if (code && code !== 0) console.error('[self-restart] the bot exited right after the restart, code', code, sig || ''); });
-    child.unref();
-  } catch (e) {
-    console.error('[self-restart] relaunch failed:', (e && e.message) || e);
-  }
-  process.exit(0);
-})();
-`;
+    const st = fs.statSync(p);
+    return st.isFile() && (st.mode & 0o111) !== 0;
+  } catch { return false; }
+}
+
+/** does the name look like a JavaScript runtime, and not like a loader/linker? */
+function looksLikeRuntime(p) {
+  const base = path.basename(String(p || '')).toLowerCase();
+  return /^(node|nodejs|bun)(\.exe)?$/.test(base);
+}
 
 /**
- * Start the detached relaunch helper. Returns true when it was started.
- * Safe to call right before process.exit(): the helper only runs once this
- * process is gone.
+ * The real node binary.
+ * On Android/Termux `process.execPath` can be the dynamic linker
+ * (/apex/com.android.runtime/bin/linker64), not node — exec'ing that with our
+ * arguments fails with "expected absolute path". So: UA07_NODE first, then PATH,
+ * then $PREFIX/bin (Termux), and only then this process's own binary.
  */
-export function scheduleSelfRestart() {
+export function resolveNodeBinary() {
+  const override = process.env.UA07_NODE;
+  if (override && isExecutable(override)) return override;
+
+  const npmNode = process.env.npm_node_execpath;
+  if (npmNode && isExecutable(npmNode) && looksLikeRuntime(npmNode)) return npmNode;
+
+  const dirs = [];
+  const add = (d) => { if (d && !dirs.includes(d)) dirs.push(d); };
+  if (process.env.PREFIX) add(path.join(process.env.PREFIX, 'bin'));      // Termux
+  for (const d of String(process.env.PATH || '').split(path.delimiter)) add(d);
+  add('/data/data/com.termux/files/usr/bin');                            // Termux default
+  add('/usr/local/bin');
+  add('/usr/bin');
+
+  const names = process.versions.bun ? ['bun', 'node', 'nodejs'] : ['node', 'nodejs', 'bun'];
+  for (const dir of dirs) {
+    for (const name of names) {
+      const candidate = path.join(dir, name);
+      if (isExecutable(candidate) && looksLikeRuntime(candidate)) return candidate;
+    }
+  }
+
+  // last resort: our own binary, but never a linker
+  if (looksLikeRuntime(process.execPath) && isExecutable(process.execPath)) return process.execPath;
+  return null;
+}
+
+/** exactly what would be run to bring the bot back */
+export function relaunchCommand() {
+  const entry = process.argv[1] ? path.resolve(process.argv[1]) : null;
+  if (!entry) return null;
+  const execPath = resolveNodeBinary();
+  if (!execPath) return null;
+  return { execPath, entry, args: process.argv.slice(2) };
+}
+
+/** the environment handed to a replacement: nothing that can hook or misdirect exec */
+export function childEnv(extra = {}) {
+  const env = { ...process.env, ...extra };
+  delete env.LD_PRELOAD;
+  delete env.LD_LIBRARY_PATH;
+  return env;
+}
+
+/**
+ * Start the replacement. Resolves only once it is known to be running, so the
+ * caller can decide whether it is safe to exit.
+ *   { ok: true, pid }                     → the replacement is alive, exit now
+ *   { ok: false, how, detail }            → nothing was started, stay up
+ */
+export async function scheduleSelfRestart({ watchMs = 1500 } = {}) {
   const plan = restartPlan();
-  if (plan.mode !== 'self') return false;
+  if (plan.mode !== 'self') return { ok: false, how: 'skipped', detail: plan.mode };
 
-  const execPath = process.execPath;
-  // Only the script and its own arguments. The node flags npm adds (--disable-warning=…)
-  // are not replayed: newer node versions reject them in that position, and the bot does
-  // not need them to run.
-  const argv = process.argv.slice(1);
-  if (!argv.length) return false;
-  const target = argv;
+  const spec = relaunchCommand();
+  if (!spec) return { ok: false, how: 'none', detail: 'could not resolve the node binary or the entry script' };
 
-  // an older version left a helper file in the state folder; drop it so nothing
-  // stale can ever be picked up again
-  try { fs.rmSync(inState('self-restart-helper.cjs'), { force: true }); } catch {}
+  const argv = [spec.entry, ...spec.args];
+  console.log('[self-restart] spawning:', spec.execPath, argv.join(' '));
 
-  // The helper is handed to node as an inline script: no shell, no file on disk,
-  // nothing that could ever be executed on its own (a text file exec'd directly
-  // is what produced "bad ELF magic" on Termux).
-  const child = spawn(execPath, ['-e', HELPER_SRC], {
-    cwd: process.cwd(),
-    env: {
-      ...process.env,
-      UA07_SELF_RESTART: '1',
-      UA07_RELAUNCH: JSON.stringify({ pid: process.pid, execPath, argv: target, cwd: process.cwd() }),
-    },
-    detached: true,
-    stdio: 'inherit',
+  let child;
+  try {
+    child = spawn(spec.execPath, argv, {
+      cwd: process.cwd(),
+      env: childEnv({ UA07_SELF_RESTART: '1', UA07_WAIT_FOR_PID: String(process.pid) }),
+      detached: true,
+      stdio: 'inherit',
+    });
+  } catch (e) {
+    console.error('[self-restart] spawn failed:', e?.message || e);
+    return { ok: false, how: 'spawn', detail: e?.message || String(e) };
+  }
+
+  // a failed spawn is an async 'error' event, and a rejected command line makes the
+  // child exit at once — watch both before deciding that it is safe to exit
+  const early = await new Promise((resolve) => {
+    let settled = false;
+    const done = (v) => { if (!settled) { settled = true; resolve(v); } };
+    child.once('error', (e) => done({ error: e }));
+    child.once('exit', (code, sig) => done({ exit: code, sig }));
+    setTimeout(() => done(null), watchMs);
   });
 
-  // a failed spawn is an async 'error' event, not a throw
-  let failed = false;
-  child.on('error', (e) => {
-    failed = true;
-    console.error('[self-restart] could not start the helper:', e?.message || e);
-    console.error('[self-restart] node:', execPath, '| script:', JSON.stringify(argv));
-  });
+  if (early?.error) {
+    console.error('[self-restart] could not start the replacement:', early.error?.message || early.error);
+    return { ok: false, how: 'spawn', detail: early.error?.message || String(early.error) };
+  }
+  if (early && early.exit !== undefined) {
+    console.error('[self-restart] the replacement exited straight away, code', early.exit, early.sig || '');
+    return { ok: false, how: 'exit', detail: `the new process exited with code ${early.exit}` };
+  }
+
   child.unref();
-  if (!failed) console.log('[self-restart] relaunch helper started (pid', child.pid, ')');
-  return !failed;
+  console.log('[self-restart] the replacement is running (pid', child.pid, ')');
+  return { ok: true, how: 'spawn', pid: child.pid };
+}
+
+/**
+ * Last resort for `.restart` (no new code to load): start the sessions again
+ * inside this very process. The code is not reloaded, but the bot keeps serving.
+ */
+export async function restartInProcess() {
+  const host = globalThis.__aljinHost;
+  if (!host?.listSessions || !host?.stopSession || !host?.startSession) return false;
+  const sessions = host.listSessions() || [];
+  if (!sessions.length) return false;
+  console.log('[self-restart] restarting inside the running process:', sessions.map((s) => s.id).join(', '));
+  for (const s of sessions) {
+    try { await host.stopSession(s.id); } catch (e) { console.error('[self-restart] stop', s.id, e?.message || e); }
+  }
+  for (const s of sessions) {
+    try { await host.startSession(s.id, s.number || null); } catch (e) { console.error('[self-restart] start', s.id, e?.message || e); }
+  }
+  return true;
 }
 
 /** one line the user can read in the chat before the process goes down */
 export function restartNotice() {
   const plan = restartPlan();
-  if (plan.mode === 'self') return 'restarting now — the bot comes back on its own in a few seconds…';
+  if (plan.mode === 'self') return 'restarting now — the bot starts itself again in a few seconds…';
   if (plan.mode === 'supervisor') return `restarting now — ${plan.supervisor} brings it back…`;
   if (plan.mode === 'off') return 'restarting now — auto-restart is off, so start it again by hand (`.autorestart on` turns it back on).';
   return 'restarting now — start it again by hand on this system.';

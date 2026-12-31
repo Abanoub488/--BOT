@@ -187,8 +187,17 @@ export async function updateCommand(sock, chat, msg) {
         setTimeout(async () => {
             // write creds + retry store first, so the restart never begins from stale session data
             try { await Promise.race([globalThis.__aljinFlush?.(), new Promise(r => setTimeout(r, 1500))]); } catch {}
-            // plain install (Termux, VPS, a terminal): nothing else restarts us, so do it ourselves
-            scheduleSelfRestart();
+            // plain install (Termux, VPS, a terminal): nothing else restarts us, so do it ourselves.
+            // The process only exits once the replacement is actually running.
+            const restart = await scheduleSelfRestart().catch((e) => ({ ok: false, how: 'spawn', detail: e?.message || String(e) }));
+            if (!restart.ok && restart.how !== 'skipped') {
+                _busy = false;
+                await sock.sendMessage(chat, {
+                    text: `⚠️ *الكود اتحدّث* بس مش قادر أشغّل نسخة جديدة (${String(restart.detail || '').slice(0, 200)}).\n\n` +
+                          `البوت شغال عادي على الكود القديم. عشان تاخد التحديث شغّله بإيدك: Ctrl+C ثم نفس أمر التشغيل.`,
+                }, { quoted: msg }).catch(() => {});
+                return;   // never leave him with a dead bot
+            }
             try { process.exit(1); }
             catch {
                 try { process.kill(process.pid, 'SIGTERM'); }

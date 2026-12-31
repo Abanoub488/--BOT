@@ -22,6 +22,20 @@ for (const k of Object.keys(process.env)) {
 }
 
 import './core/bootstrap-env.js'; // MUST stay first: pins the main data folder for every launch method
+
+// ── self-restart handover ───────────────────────────────────────────────────
+// A replacement started by .update / .restart waits here until the process it
+// replaces is really gone, so two sessions never connect at the same time.
+if (process.env.UA07_WAIT_FOR_PID) {
+  const oldPid = Number(process.env.UA07_WAIT_FOR_PID);
+  delete process.env.UA07_WAIT_FOR_PID;
+  if (oldPid > 0 && oldPid !== process.pid) {
+    const stillAlive = (p) => { try { process.kill(p, 0); return true; } catch { return false; } };
+    for (let i = 0; i < 240 && stillAlive(oldPid); i++) {
+      await new Promise((r) => setTimeout(r, 250));
+    }
+  }
+}
 import { DEVICE_BROWSER, checkIdentityDrift } from './core/wa-identity.js';
 import { attachViewOnceFanoutHook, hasViewOnceWrapper, findViewOnceMedia } from './lib/viewonce.js';
 import './core/limiter.js';        // CPU/RAM governor — must load before any module that spawns processes
