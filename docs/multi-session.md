@@ -18,10 +18,10 @@ All WhatsApp sessions run inside **one** Node.js process (`start.js`), started b
 
 ## Commands
 
-* `.addnumber <number>` — **the owner's own way to add a number**. It starts a new session for
+* `.addsession <number>` — **the owner's own way to add a number**. It starts a new session for
   that number and sends the pairing code to the owner's own chat, never to the chat the command
-  was typed in. `.addnumber list` shows the numbers this bot runs, `.addnumber del <session>`
-  removes one. Nobody else sees it: it is not in their menus, `.details addnumber` answers as if
+  was typed in. `.addsession list` shows the numbers this bot runs, `.addsession del <session>`
+  removes one. Nobody else sees it: it is not in their menus, `.details addsession` answers as if
   the command did not exist, and typing it does nothing at all.
 * `.addsession <number>` / `.setsession` — start another session inside the running process.
 * `.delsession <id>` — stops the socket, logs the device out of WhatsApp, stops its timers, frees its memory

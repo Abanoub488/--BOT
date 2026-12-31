@@ -1,14 +1,14 @@
 // ─────────────────────────────────────────────
-//  𝐔𝐀𝟎𝟕 · modules/x-addnumber.js
-//  .addnumber — add another WhatsApp number to this bot. The owner's own option:
+//  𝐔𝐀𝟎𝟕 · modules/x-addsession.js
+//  .addsession — add another WhatsApp number to this bot. The owner's own option:
 //  nobody else sees it in the menus and nobody else can run it.
 //
-//  .addnumber                 the numbers this bot runs, and how to add one
-//  .addnumber list            the same list
-//  .addnumber <number>        start a new session for that number; the pairing
+//  .addsession                the numbers this bot runs, and how to add one
+//  .addsession list           the same list
+//  .addsession <number>       start a new session for that number; the pairing
 //                             code is sent to your own chat, never to the chat
 //                             you typed the command in
-//  .addnumber del <session>   remove a session (same as .delsession)
+//  .addsession del <session>  remove a session (same as .delsession)
 //
 //  Everything is gated on the owner. A non-owner gets no answer at all — not
 //  even "owner only" — so the command never shows up as something to try.
@@ -57,7 +57,7 @@ function nextSessionId() {
   return `sess${n}`;
 }
 
-export async function addnumberCommand(sock, chat, msg, args = []) {
+export async function addsessionCommand(sock, chat, msg, args = []) {
   const from = msg.key?.participant || msg.key?.remoteJid;
   // not the owner: no answer, no hint that this command exists
   if (!msg.key?.fromMe && !isOwner(from)) return;
@@ -70,9 +70,9 @@ export async function addnumberCommand(sock, chat, msg, args = []) {
   const usage = [
     `📱 *إضافة رقم للبوت*`,
     '',
-    `*.addnumber <الرقم>* (أو *.addsession*) — يضيف رقم جديد بكود ربط`,
-    `*.addnumber list* — الأرقام اللي البوت شغال بيها`,
-    `*.addnumber del <الاسم>* — يشيل رقم`,
+    `*.addsession <الرقم>* — يضيف رقم جديد بكود ربط`,
+    `*.addsession list* — الأرقام اللي البوت شغال بيها`,
+    `*.addsession del <الاسم>* — يشيل رقم`,
     '',
     'الأمر ده ليك انت بس — مش بيظهر لحد تاني و لا بيشتغل معاه.',
   ].join('\n');
@@ -84,7 +84,7 @@ export async function addnumberCommand(sock, chat, msg, args = []) {
       '',
       pretty(sessionList()),
       '',
-      `ضيف رقم: *${p}addnumber 2010xxxxxxxx*`,
+      `ضيف رقم: *${p}addsession 2010xxxxxxxx*`,
     ].join('\n'));
   }
 
@@ -137,10 +137,10 @@ export async function addnumberCommand(sock, chat, msg, args = []) {
     const sendCode = bindToSession(currentSession(), async (code) => { await deliver(code); });
     await host().startSession(id, number, {
       onPairCode: (code) => sendCode(code).catch((e) => {
-        console.error('[addnumber] sending the code failed:', e?.message);
+        console.error('[addsession] sending the code failed:', e?.message);
       }),
       onPairFail: (err) => {
-        say(`❌ مقدرتش أجيب كود ربط لـ +${number}: ${err?.message || err}\n\nجرّب تاني، و لو فضلت: \`.addnumber del ${id}\` و بعدها ضيفه من جديد.`);
+        say(`❌ مقدرتش أجيب كود ربط لـ +${number}: ${err?.message || err}\n\nجرّب تاني، و لو فضلت: \`.addsession del ${id}\` و بعدها ضيفه من جديد.`);
       },
     });
     await say([
