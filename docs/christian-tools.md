@@ -7,14 +7,30 @@ set built on the Arabic Bible, the Coptic Synaxarium and the Agpeya.
 
 ## Religion mode
 
+Religion is a filter with three states and a switch per command, not one big button.
+
 | Command | What it does |
 |---|---|
-| `.religion` | Shows the mode of this session |
-| `.religion christian` | Christian mode: the Christian commands work, the Islamic ones answer with a short polite note |
-| `.religion muslim` | Islamic mode (the default): the reverse |
+| `.religion` | The current state, every command of that side, and whether it is on (✅) or off (⛔) |
+| `.religion christian` | Christian side: the Christian commands are the ones that exist here |
+| `.religion muslim` | Islamic side |
+| `.religion off` | No religion: every religious command answers with a short note, and `.details` lists none of them |
+| `.religion on <command>` · `.religion off <command>` | Switch one command: `.religion on verse`, `.religion off quran` |
+| `.religion on all` · `.religion off all` | Switch every command of the current side |
+| `.verse on` · `.verse off` | The same switch from the command itself, and it works for every command in the table below |
 
-The mode is stored with the bot's other settings (`core/settings.js`), so it persists
-per session. A session that never runs `.religion` stays **muslim**, exactly as before.
+**Nothing is on by itself.** A session starts on the **muslim** side, exactly as before,
+but every religious command starts switched off and answers with a one-line note telling
+you how to turn it on (`.quran on`). Choosing a side only decides which commands exist
+for that session; each one is yours to enable.
+
+The other side is not just switched off, it is hidden: in Christian mode `.details` and
+`.details all` have no Islamic entries, in Islamic mode they have no Christian ones, and
+in off mode they have neither. `.help christian` and `.help islamic` follow the same rule.
+
+The state is stored with the bot's other settings (`core/settings.js`) — the mode and one
+`on`/`off` per command — so it persists per session. `.book` keeps its old job: a name
+that is not a book of the Bible still goes to the normal book search, whatever the mode.
 
 ## Christian commands (Christian mode)
 

@@ -79,94 +79,239 @@ const normalizeAr = (v) => String(v)
   .toLowerCase();
 
 // ── religion mode ───────────────────────────────────────────────────────────
-export function getReligion() {
-  return getSetting('religion') === 'christian' ? 'christian' : 'muslim';
-}
-
-const RELIGION_WORDS = {
+// Three states: muslim (the default side), christian, off. A mode only decides
+// which side is visible; each religious command is switched on separately, and
+// nothing is on until the user turns it on.
+const MODE_WORDS = {
   christian: ['christian', 'christianity', 'مسيحي', 'مسيحى', 'نصراني', 'مسيحيه', 'مسيحية'],
   muslim: ['muslim', 'islam', 'مسلم', 'إسلام', 'اسلام', 'مسلمة'],
+  off: ['off', 'none', 'ايقاف', 'إيقاف', 'وقف', 'قفل', 'مقفول', 'بدون', 'الغاء', 'إلغاء', 'اطفي', 'أطفي', 'لاطفي'],
+};
+const ON_WORDS = ['on', 'تشغيل', 'فعل', 'شغل', 'شغال', 'اتشغل'];
+const OFF_WORDS = ['off', 'ايقاف', 'إيقاف', 'وقف', 'قفل', 'اطفي', 'أطفي', 'اقفل'];
+
+// every religious command: which side it belongs to, what to call it, and the
+// verbs that reach it (aliases included, so a toggle works from any of them)
+const RELIGION_COMMANDS = {
+  verse: { side: 'christian', label: 'آية اليوم', verbs: ['verse', 'اية', 'آية'] },
+  psalm: { side: 'christian', label: 'المزمور', verbs: ['psalm', 'مزمور'] },
+  saint: { side: 'christian', label: 'القديس', verbs: ['saint', 'قديس'] },
+  prayer: { side: 'christian', label: 'الصلاة', verbs: ['prayer', 'صلاة'] },
+  coptic: { side: 'christian', label: 'التاريخ القبطي', verbs: ['coptic', 'قبطي'] },
+  psalms: { side: 'christian', label: 'سفر المزامير', verbs: ['psalms', 'مزامير'] },
+  gospel: { side: 'christian', label: 'الأناجيل الأربعة', verbs: ['gospel', 'انجيل', 'إنجيل'] },
+  bible: { side: 'christian', label: 'أسفار الكتاب المقدس', verbs: ['bible', 'سفر'] },
+  deutero: { side: 'christian', label: 'الأسفار القانونية الثانية', verbs: ['deutero', 'قانونيه', 'قانونية'] },
+  feasts: { side: 'christian', label: 'الأعياد', verbs: ['feasts', 'اعياد', 'أعياد', 'feast', 'عيد'] },
+  quran: { side: 'islamic', label: 'القرآن (آية · سورة · مصحف)', verbs: ['quran', 'قرآن', 'mushaf', 'مصحف'] },
+  sora: { side: 'islamic', label: 'سورة PDF', verbs: ['sora'] },
+  para: { side: 'islamic', label: 'جزء PDF', verbs: ['para'] },
+  bukhari: { side: 'islamic', label: 'صحيح البخاري', verbs: ['bukhari'] },
+  muslim: { side: 'islamic', label: 'صحيح مسلم', verbs: ['muslim'] },
+  prayertimes: { side: 'islamic', label: 'مواقيت الصلاة', verbs: ['prayertimes', 'pts'] },
+  quransearch: { side: 'islamic', label: 'بحث القرآن', verbs: ['quransearch', 'qs', 'searchquran'] },
+  hadeessearch: { side: 'islamic', label: 'بحث الحديث', verbs: ['hadeessearch', 'hs'] },
+  islamsearch: { side: 'islamic', label: 'بحث إسلامي', verbs: ['islamsearch', 'is'] },
 };
 
-function religionLabel(mode) {
-  return mode === 'christian' ? 'مسيحي' : 'مسلم';
+const VERB_TO_ID = new Map();
+for (const [id, cmd] of Object.entries(RELIGION_COMMANDS)) {
+  for (const verb of cmd.verbs) VERB_TO_ID.set(verb, id);
 }
 
-function religionHelp(mode) {
-  return mode === 'christian'
-    ? '.verse · .psalm · .saint · .prayer · .coptic · .psalms · .gospel · .book · .deutero · .feasts'
-    : '.quran · .prayertimes · .bukhari · .muslim';
+/** christian | muslim | off — unset or unknown stays muslim, as the bot always was. */
+export function getReligion() {
+  const v = getSetting('religion');
+  return v === 'christian' || v === 'off' ? v : 'muslim';
 }
 
-export async function religionCommand(sock, chat, msg, args = []) {
-  const current = getReligion();
-  const want = String(args[0] || '').trim().toLowerCase().replace(/[\u064B-\u0652]/g, '');
-  if (!want) {
-    const text = [
-      '🕊️ *الوضع الديني*',
-      '',
-      `الوضع الحالي: *${religionLabel(current)}*`,
-      `الأوامر المتاحة: ${religionHelp(current)}`,
-      '',
-      'للتغيير: *.religion christian* أو *.religion muslim*',
-    ].join('\n');
-    return send(sock, chat, msg, text);
-  }
-
-  const target = RELIGION_WORDS.christian.includes(want) ? 'christian'
-    : RELIGION_WORDS.muslim.includes(want) ? 'muslim' : null;
-
-  if (!target) {
-    return send(sock, chat, msg, [
-      '❓ قيمة غير معروفة.',
-      '',
-      'استخدم: *.religion christian* أو *.religion muslim*',
-      `الوضع الحالي: *${religionLabel(current)}*`,
-    ].join('\n'));
-  }
-
-  setSetting('religion', target);
-  const text = [
-    `✅ تم تحويل الوضع إلى *${religionLabel(target)}*.`,
-    '',
-    `الأوامر المتاحة: ${religionHelp(target)}`,
-    target === 'christian'
-      ? 'الأوامر الإسلامية متوقفة الآن في هذه الجلسة.'
-      : 'الأوامر المسيحية متوقفة الآن في هذه الجلسة.',
-  ].join('\n');
-  return send(sock, chat, msg, text);
-}
-
-/** Reply text when the other side's commands are asked for; null when the verb is fine. */
-export function religionGate(verb, rest = []) {
-  const mode = getReligion();
+/** Which religious command a verb reaches, if any. */
+export function religionCommandId(verb, rest = []) {
   const v = String(verb || '').toLowerCase();
-  const islamic = ISLAMIC_VERBS.has(v) || (v === 'search' && String(rest[0] || '').toLowerCase() === 'quran');
+  if (v === 'search' && String(rest[0] || '').toLowerCase() === 'quran') return 'quransearch';
+  return VERB_TO_ID.get(v) || null;
+}
 
-  if (mode === 'christian' && islamic) {
-    return [
+const enabledMap = () => {
+  const m = getSetting('religionOn');
+  return m && typeof m === 'object' ? m : {};
+};
+
+export function isReligionCommandOn(id) {
+  return enabledMap()[id] === true;
+}
+
+function setReligionCommand(id, on) {
+  const map = { ...enabledMap() };
+  if (on) map[id] = true; else delete map[id];
+  setSetting('religionOn', map);
+}
+
+const sideOf = (mode) => (mode === 'christian' ? 'christian' : 'islamic');
+
+/** true when the mode hides this command's side from the menus and .details. */
+export function religionHidden(verb, rest = []) {
+  const id = religionCommandId(verb, rest);
+  if (!id) return false;
+  const mode = getReligion();
+  if (mode === 'off') return true;
+  return RELIGION_COMMANDS[id].side !== sideOf(mode);
+}
+
+const OFF_NOTICE = [
+  '🕊️ *الوضع الديني متوقف*',
+  '',
+  'مفيش أوامر دينية شغالة دلوقتي.',
+  'للمسيحي: *.religion christian*',
+  'للإسلامي: *.religion muslim*',
+].join('\n');
+
+function otherSideNotice(mode) {
+  return mode === 'christian'
+    ? [
       '🕊️ الأوامر الإسلامية متوقفة في الوضع المسيحي.',
       '',
-      'جرّب: .verse · .psalm · .saint · .prayer',
-      'للعودة: .religion muslim',
-    ].join('\n');
-  }
-  if (mode === 'muslim' && CHRISTIAN_VERBS.has(v)) {
-    return [
+      'جرّب: .verse · .psalm · .saint',
+      'للتغيير: .religion muslim',
+    ].join('\n')
+    : [
       '☪️ الأوامر المسيحية متوقفة في الوضع الإسلامي.',
       '',
-      'جرّب: .quran · .prayertimes · .bukhari',
-      'للتشغيل: .religion christian',
+      'جرّب: .quran · .prayertimes',
+      'للتغيير: .religion christian',
     ].join('\n');
-  }
+}
+
+const disabledNotice = (id) => [
+  `⛔ *${RELIGION_COMMANDS[id].label}* متوقف.`,
+  '',
+  `شغّله بـ *.${RELIGION_COMMANDS[id].verbs[0]} on* أو *.religion on ${id}*.`,
+].join('\n');
+
+/** The reason a command cannot run, or null when it may. */
+function blockedNotice(id) {
+  const mode = getReligion();
+  if (mode === 'off') return OFF_NOTICE;
+  if (RELIGION_COMMANDS[id].side !== sideOf(mode)) return otherSideNotice(mode);
+  if (!isReligionCommandOn(id)) return disabledNotice(id);
   return null;
 }
 
-/** Guard used inside the Christian commands themselves (a direct call, not through the router). */
-function wrongMode(sock, chat, msg) {
-  if (getReligion() === 'christian') return false;
-  send(sock, chat, msg, religionGate('verse')).catch(() => {});
-  return true;
+const modeFromWord = (word) => {
+  for (const [mode, words] of Object.entries(MODE_WORDS)) if (words.includes(word)) return mode;
+  return null;
+};
+const toggleFromWord = (word) => (ON_WORDS.includes(word) ? true : OFF_WORDS.includes(word) ? false : null);
+
+function statusText() {
+  const mode = getReligion();
+  if (mode === 'off') {
+    return [
+      '🕊️ *الوضع الديني*',
+      '',
+      'الحالي: *متوقف* — مفيش أوامر دينية شغالة.',
+      '',
+      '*.religion christian* — الأوامر المسيحية',
+      '*.religion muslim* — الأوامر الإسلامية',
+    ].join('\n');
+  }
+  const side = sideOf(mode);
+  const rows = Object.entries(RELIGION_COMMANDS)
+    .filter(([, c]) => c.side === side)
+    .map(([id, c]) => `${isReligionCommandOn(id) ? '✅' : '⛔'} .${c.verbs[0]} — ${c.label}`);
+  const on = rows.filter((r) => r.startsWith('✅')).length;
+  return [
+    `🕊️ *الوضع الديني — ${mode === 'christian' ? 'مسيحي' : 'إسلامي'}*`,
+    '',
+    ...rows,
+    '',
+    `الشغال: *${on}* من *${rows.length}*`,
+    `تشغيل الكل: *.religion on all* · إيقاف الكل: *.religion off all*`,
+    `التغيير: *.religion ${mode === 'christian' ? 'muslim' : 'christian'}* أو *.religion off*`,
+  ].join('\n');
+}
+
+export async function religionCommand(sock, chat, msg, args = []) {
+  const words = (args || []).filter((w) => w !== '');
+  if (!words.length) return send(sock, chat, msg, statusText());
+
+  const first = normalizeAr(words[0]);
+
+  // one word → the mode itself
+  if (words.length === 1) {
+    const mode = modeFromWord(first);
+    if (!mode) {
+      return send(sock, chat, msg, [
+        '🕊️ *الوضع الديني*',
+        '',
+        '*.religion christian* — أوامر مسيحية',
+        '*.religion muslim* — أوامر إسلامية',
+        '*.religion off* — إيقاف الديني كله',
+        '*.religion on <اسم>* — تشغيل أمر واحد',
+      ].join('\n'));
+    }
+    setSetting('religion', mode);
+    if (mode === 'off') {
+      return send(sock, chat, msg, '⛔ *الوضع الديني اتوقف* — مفيش أوامر دينية هتشتغل.\nللعودة: *.religion christian* أو *.religion muslim*.');
+    }
+    return send(sock, chat, msg, `${statusText()}\n\nمفيش أمر شغال لسه — فعّل اللي انت عايزه.`);
+  }
+
+  // two words → switch one command on or off
+  const want = toggleFromWord(first);
+  if (want === null) {
+    return send(sock, chat, msg, '⚠️ استخدم *.religion on <اسم>* أو *.religion off <اسم>*.');
+  }
+  const mode = getReligion();
+  if (mode === 'off') return send(sock, chat, msg, OFF_NOTICE);
+
+  const target = normalizeAr(words[1]);
+  if (target === 'all') {
+    const side = sideOf(mode);
+    const map = { ...enabledMap() };
+    const ids = Object.entries(RELIGION_COMMANDS).filter(([, c]) => c.side === side).map(([id]) => id);
+    for (const id of ids) { if (want) map[id] = true; else delete map[id]; }
+    setSetting('religionOn', map);
+    return send(sock, chat, msg, want
+      ? `✅ كل أوامر الناحية دي اتفعّلت (${ids.length}).`
+      : `⛔ كل أوامر الناحية دي اتوقفت (${ids.length}).`);
+  }
+
+  const id = VERB_TO_ID.get(target);
+  if (!id) {
+    return send(sock, chat, msg, `⚠️ مفيش أمر ديني بالاسم *${words[1]}*.\n*.religion* يعرض الأوامر.`);
+  }
+  if (RELIGION_COMMANDS[id].side !== sideOf(mode)) {
+    return send(sock, chat, msg, `⚠️ *${RELIGION_COMMANDS[id].label}* مش في الناحية المختارة (${mode === 'christian' ? 'مسيحي' : 'إسلامي'}).`);
+  }
+  setReligionCommand(id, want);
+  return send(sock, chat, msg, want
+    ? `✅ *${RELIGION_COMMANDS[id].label}* اتفعّل.`
+    : `⛔ *${RELIGION_COMMANDS[id].label}* اتوقف.`);
+}
+
+/**
+ * Router hook, called with every command verb before dispatch:
+ * handles ".verse on|off" style toggles and returns the notice to send when the
+ * command may not run, or null when it may.
+ */
+export function religionGate(verb, rest = []) {
+  const id = religionCommandId(verb, rest);
+  if (!id) return null;
+
+  const mode = getReligion();
+  const wantsToggle = rest.length === 1 ? toggleFromWord(normalizeAr(rest[0])) : null;
+
+  if (wantsToggle !== null) {
+    if (mode === 'off') return OFF_NOTICE;
+    if (RELIGION_COMMANDS[id].side !== sideOf(mode)) return otherSideNotice(mode);
+    setReligionCommand(id, wantsToggle);
+    return wantsToggle
+      ? `✅ *${RELIGION_COMMANDS[id].label}* اتفعّل.`
+      : `⛔ *${RELIGION_COMMANDS[id].label}* اتوقف.`;
+  }
+
+  return blockedNotice(id);
 }
 
 // ── daily rotation: seeded shuffle per cycle, no repeats inside a cycle ─────
@@ -415,7 +560,8 @@ async function sendBook(sock, chat, msg, book) {
 
 /** .deutero / .قانونية — the deuterocanonical set: a list, or one book by name. */
 export async function deuteroCommand(sock, chat, msg, args = []) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('deutero');
+  if (blocked) return send(sock, chat, msg, blocked);
   const joined = (args || []).join(' ').trim();
   if (joined) {
     const book = findBook(joined);
@@ -460,14 +606,16 @@ export async function bibleBookCommand(sock, chat, msg, args = []) {
 
   const book = findBook(joined);
   if (!book) return false;
-  if (wrongMode(sock, chat, msg)) return true;
+  const blocked = blockedNotice('bible');
+  if (blocked) { send(sock, chat, msg, blocked).catch(() => {}); return true; }
   await sendBook(sock, chat, msg, book);
   return true;
 }
 
 /** .bible / .سفر — the same thing under a name that is always the Bible. */
 export async function bibleCommand(sock, chat, msg, args = []) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('bible');
+  if (blocked) return send(sock, chat, msg, blocked);
   const joined = (args || []).join(' ').trim();
   if (!joined) return send(sock, chat, msg, bookListText('.'));
   const book = findBook(joined);
@@ -644,7 +792,8 @@ function findFeast(name) {
 }
 
 export async function feastsCommand(sock, chat, msg, args = []) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('feasts');
+  if (blocked) return send(sock, chat, msg, blocked);
   const year = new Date().getFullYear();
   const list = feastsOfYear(year);
   const text = [
@@ -659,7 +808,8 @@ export async function feastsCommand(sock, chat, msg, args = []) {
 }
 
 export async function feastCommand(sock, chat, msg, args = []) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('feasts');
+  if (blocked) return send(sock, chat, msg, blocked);
   const joined = (args || []).join(' ').trim();
   const generic = ['', 'عيد', 'الاعياد', 'اعياد', 'feast', 'feasts'];
   if (generic.includes(normalizeAr(joined))) return feastsCommand(sock, chat, msg, []);
@@ -693,7 +843,8 @@ export async function feastCommand(sock, chat, msg, args = []) {
 
 // ── commands ───────────────────────────────────────────────────────────────
 export async function verseCommand(sock, chat, msg, args = []) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('verse');
+  if (blocked) return send(sock, chat, msg, blocked);
   const joined = (args || []).join(' ').trim();
   if (joined) return verseByRef(sock, chat, msg, joined);
   const { item } = dailyPick(data('verses').verses, 'verse');
@@ -709,7 +860,8 @@ export async function verseCommand(sock, chat, msg, args = []) {
 }
 
 export async function psalmCommand(sock, chat, msg, args = []) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('psalm');
+  if (blocked) return send(sock, chat, msg, blocked);
   const psalms = psalmVerses();
   const raw = asciiDigits(String(args[0] || '').trim());
 
@@ -745,7 +897,8 @@ export async function psalmCommand(sock, chat, msg, args = []) {
 }
 
 export async function saintCommand(sock, chat, msg) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('saint');
+  if (blocked) return send(sock, chat, msg, blocked);
   const cop = copticDate();
   const key = `${cop.day} ${cop.monthEn}`;
   const entries = data('saints').days[key] || [];
@@ -770,7 +923,8 @@ export async function saintCommand(sock, chat, msg) {
 }
 
 export async function prayerCommand(sock, chat, msg) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('prayer');
+  if (blocked) return send(sock, chat, msg, blocked);
   const { item } = dailyPick(data('prayers').prayers, 'prayer');
   const text = [
     `🙏 *${item.title}*`,
@@ -783,7 +937,8 @@ export async function prayerCommand(sock, chat, msg) {
 }
 
 export async function copticCommand(sock, chat, msg) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('coptic');
+  if (blocked) return send(sock, chat, msg, blocked);
   const now = new Date();
   const cop = copticDate(now);
   const text = [
@@ -796,12 +951,14 @@ export async function copticCommand(sock, chat, msg) {
 }
 
 export async function psalmsCommand(sock, chat, msg) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('psalms');
+  if (blocked) return send(sock, chat, msg, blocked);
   return sendBook(sock, chat, msg, bookByNumber(19));
 }
 
 export async function gospelCommand(sock, chat, msg) {
-  if (wrongMode(sock, chat, msg)) return;
+  const blocked = blockedNotice('gospel');
+  if (blocked) return send(sock, chat, msg, blocked);
   const gospels = books().filter((b) => b.number >= 40 && b.number <= 43);
   const lines = ['الأناجيل الأربعة', 'الكتاب المقدس — ترجمة فان دايك', ''];
   for (const book of gospels) {

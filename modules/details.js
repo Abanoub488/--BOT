@@ -6,6 +6,7 @@
 import { sendWithCta } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { X_DETAILS } from './x-details.js';
+import { religionHidden } from './x-christian.js';
 
 const BASE_COMMAND_DETAILS = {
   // ── CORE ──
@@ -1041,6 +1042,7 @@ export async function detailsCommand(sock, chat, msg, args) {
 
     const processedKeys = new Set();
     for (const [cmd, data] of Object.entries(COMMAND_DETAILS)) {
+      if (religionHidden(cmd)) continue;          // the other side stays hidden in this religion mode
       if (processedKeys.has(data.title)) continue;
       processedKeys.add(data.title);
 
@@ -1062,6 +1064,15 @@ export async function detailsCommand(sock, chat, msg, args) {
   }
 
   const detailKey = query.replace(/^[\.\/]/, '');
+  if (religionHidden(detailKey)) {
+    return sendWithCta(sock, chat, [
+      `🕊️ *${query}* مش متاح في الوضع الديني الحالي.`,
+      '',
+      `*.religion christian* — الأوامر المسيحية`,
+      `*.religion muslim* — الأوامر الإسلامية`,
+      `*.religion* — الوضع الحالي وأوامره`,
+    ].join('\n'), { quoted: msg });
+  }
   const data = COMMAND_DETAILS[detailKey];
 
   if (!data) {

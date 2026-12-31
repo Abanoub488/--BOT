@@ -7,6 +7,7 @@ import { getPrefix, getSetting, setSetting, getReplyMode } from '../core/setting
 import { newsletterContext, sendWithCta, sendInteractive, createSingleSelect, createCtaUrl } from '../lib/buttons.js';
 import { businessStatusQuote } from '../lib/fakequote.js';
 import { X_MENU } from './x-details.js';
+import { getReligion } from './x-christian.js';
 import { THEME_COMMANDS, THEME_OFF } from '../lib/theme-commands.js';
 import { readJson } from '../core/state-io.js';
 import { CONFIG } from '../config.js';
@@ -730,9 +731,18 @@ function applyPrefix(cmd, prefix) {
   return cmd.startsWith('.') ? prefix + cmd.slice(1) : cmd;
 }
 
+/** The religious categories follow the religion mode: only the chosen side is shown. */
+function religionAllowsCategory(id) {
+  const mode = getReligion();
+  if (id === 'islamic') return mode === 'muslim';
+  if (id === 'christian') return mode === 'christian';
+  return true;
+}
+
 function visibleRegistry(isOwnerUser) {
-  if (isOwnerUser) return REGISTRY;
-  return REGISTRY
+  const base = REGISTRY.filter((g) => religionAllowsCategory(g.id));
+  if (isOwnerUser) return base;
+  return base
     .map((g) => ({
       ...g,
       commands: g.commands.filter((x) => !x.ownerOnly),
@@ -837,7 +847,7 @@ function findGroup(name) {
   const wanted = String(name || '').toLowerCase().replace(/[^a-z]/g, '');
   if (!wanted) return null;
   return (
-    REGISTRY.find((g) => {
+    REGISTRY.filter((g) => religionAllowsCategory(g.id)).find((g) => {
       const ids = [g.id, ...(g.aliases || [])];
       if (ids.some((x) => x.toLowerCase() === wanted)) return true;
       const cleanedTitle = g.title.replace(/[^a-z]/gi, '').toLowerCase();

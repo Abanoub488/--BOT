@@ -157,7 +157,7 @@ Many WhatsApp bots need a custom Baileys fork or extra plugins for the good part
 | **🎬 Dedicated movie and series engine** | Seasons, episodes, paging and quality choice ([details](docs/whatsapp-movie-series-downloader.md)). |
 | **🕌 Quran and Islamic search** | Verse lookup, AI and keyword search, hadith, plus full **Surah** and **Juz/Para** PDF downloads ([details](docs/islamic-tools.md)). |
 | **🤖 AI Commands** | `.ai <what you want>` in plain Arabic and the bot builds a real command for you, with its own name, that you can switch on and off. Nothing the AI writes runs as code — every command is one of three safe shapes ([details](docs/ai-commands.md)). |
-| **✝️ Religion mode and Christian tools** | `.religion christian` turns on verse of the day and verse by reference, psalm of the day, saint of the day (Coptic Synaxarium), prayers, the Coptic date, and any of the 66 books of the Bible as a download, plus the deuterocanonical books (الأسفار القانونية الثانية). Islamic commands answer with a short note while it is on; the default stays muslim ([details](docs/christian-tools.md)). |
+| **✝️ Religion mode and Christian tools** | Religion is a filter: `.religion christian` or `.religion muslim` picks a side, `.religion off` turns religion off entirely, and every command (verse of the day and by reference, psalm of the day, saint of the day from the Coptic Synaxarium, prayers, the Coptic date, the 66 books of the Bible as downloads, the deuterocanonical books, the feasts) is switched on one by one — nothing is on by itself. The other side is hidden from `.details` and the help menus ([details](docs/christian-tools.md)). |
 | **⏰ Full scheduling** | Schedule text or media to groups, channels and private chats. |
 | **👥 Complete group management** | Moderation, anti-link, anti-spam, warnings, welcome messages, bulk tools. |
 | **🔑 Custom pairing codes** | Readable codes like `ALMEHTAB` with automatic fallback to a random code (`WRAITH_PAIR_CODES` for your own list). |
@@ -364,7 +364,7 @@ Stuck while deploying? Message the developer on WhatsApp. Support is free and ne
 | Downloaders | YouTube, Instagram, TikTok, Facebook, X, Pinterest, Threads, Reddit, GitHub, MediaFire | [Features](docs/features.md#universal-downloader) |
 | Movies, series, books | `.movie` `.series` `.continue` `.book` | [Movies](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) |
 | Islamic tools | `.quran` (verse, surah document, list) `.mushaf` `.sora` `.para` `.islamsearch` `.bukhari` `.muslim` `.prayertimes` | [Islamic tools](docs/islamic-tools.md) |
-| Religion mode and Christian tools | `.religion` `.verse` `.psalm` `.saint` `.prayer` `.coptic` `.psalms` `.gospel` `.book <سفر>` `.deutero` `.feasts` | [Christian tools](docs/christian-tools.md) |
+| Religion mode and Christian tools | `.religion` (`.religion christian\|muslim\|off`, `.religion on\|off <command>`) `.verse` `.psalm` `.saint` `.prayer` `.coptic` `.psalms` `.gospel` `.book <سفر>` `.deutero` `.feasts` | [Christian tools](docs/christian-tools.md) |
 | AI Commands | `.ai <what you want>` `.ai list` `.ai on/off <name>` `.ai del <name>` | [AI Commands](docs/ai-commands.md) |
 | Scheduling | `.schedule` for groups, channels and chats, including group open/close | [Features](docs/features.md#scheduling) |
 | Group admin | `.kick` `.promote` `.tagall` `.antilink` `.antispam` `.warn` `.gshield` | [Features](docs/features.md#group-management) |
