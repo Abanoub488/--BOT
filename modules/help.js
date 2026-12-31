@@ -735,16 +735,16 @@ function applyPrefix(cmd, prefix) {
   return cmd.startsWith('.') ? prefix + cmd.slice(1) : cmd;
 }
 
-/** The religious categories follow the religion mode: only the chosen side is shown. */
-function religionAllowsCategory(id) {
-  const mode = getReligion();
+/** The religious categories follow this person's side: only their side is shown. */
+function religionAllowsCategory(id, sender = '') {
+  const mode = getReligion(sender);
   if (id === 'islamic') return mode === 'muslim';
   if (id === 'christian') return mode === 'christian';
   return true;
 }
 
-function visibleRegistry(isOwnerUser) {
-  const base = REGISTRY.filter((g) => religionAllowsCategory(g.id));
+function visibleRegistry(isOwnerUser, sender = '') {
+  const base = REGISTRY.filter((g) => religionAllowsCategory(g.id, sender));
   if (isOwnerUser) return base;
   return base
     .map((g) => ({
@@ -784,7 +784,7 @@ function renderHeaderBox(prefix, isOwnerUser, senderJid = '') {
   const guideCmd = applyPrefix('.ᴄᴏᴍᴍᴀɴᴅ ꜰᴏʀ ɢᴜɪᴅᴇ', prefix);
   const { time, day, date } = clockParts();
   const who = String(senderJid || '').split('@')[0].split(':')[0] || 'user';
-  const total = visibleRegistry(isOwnerUser).reduce((n, g) => n + (isOwnerUser ? g.commands : g.commands.filter((x) => !x.ownerOnly)).length, 0);
+  const total = visibleRegistry(isOwnerUser, senderJid).reduce((n, g) => n + (isOwnerUser ? g.commands : g.commands.filter((x) => !x.ownerOnly)).length, 0);
   return [
     '      【 🤖 𝐔𝐀𝟎𝟕 🤖 】',
     '┌─────────────────┈⚝',
@@ -836,7 +836,7 @@ function renderCategoryBox(group, prefix, isOwnerUser) {
 
 function renderAllPlainText(prefix, isOwnerUser, senderJid = '') {
   const header = renderHeaderBox(prefix, isOwnerUser, senderJid);
-  const groups = visibleRegistry(isOwnerUser);
+  const groups = visibleRegistry(isOwnerUser, senderJid);
   const categoryBoxes = [];
 
   for (const group of groups) {
@@ -847,11 +847,11 @@ function renderAllPlainText(prefix, isOwnerUser, senderJid = '') {
   return [header, ...categoryBoxes].join('\n');
 }
 
-function findGroup(name) {
+function findGroup(name, sender = '') {
   const wanted = String(name || '').toLowerCase().replace(/[^a-z]/g, '');
   if (!wanted) return null;
   return (
-    REGISTRY.filter((g) => religionAllowsCategory(g.id)).find((g) => {
+    REGISTRY.filter((g) => religionAllowsCategory(g.id, sender)).find((g) => {
       const ids = [g.id, ...(g.aliases || [])];
       if (ids.some((x) => x.toLowerCase() === wanted)) return true;
       const cleanedTitle = g.title.replace(/[^a-z]/gi, '').toLowerCase();
@@ -866,8 +866,8 @@ function findGroup(name) {
 const titleCase = (s) => String(s || '').toLowerCase().replace(/(^|[\s(&/-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 const cmdName = (cmd, prefix) => applyPrefix(String(cmd || '').trim().split(/\s+/)[0] || '', prefix).replace(prefix, '');
 
-function listRows(prefix, isOwnerUser) {
-  const groups = visibleRegistry(isOwnerUser);
+function listRows(prefix, isOwnerUser, sender = '') {
+  const groups = visibleRegistry(isOwnerUser, sender);
   const visible = (g) => (isOwnerUser ? g.commands : g.commands.filter((x) => !x.ownerOnly));
   const total = groups.reduce((n, g) => n + visible(g).length, 0);
   const rows = [{ title: 'All', description: `${total} commands`, id: 'help all', highlight_label: 'SHOW ALL MENU' }];
@@ -892,7 +892,7 @@ function listRows(prefix, isOwnerUser) {
 }
 
 async function sendListMenu(sock, chat, msg, prefix, isOwnerUser, senderJid = '', mentions = []) {
-  const rows = listRows(prefix, isOwnerUser);
+  const rows = listRows(prefix, isOwnerUser, senderJid);
   if (rows.length < 2) return null;
   const quoted = msg;   // a fake status quote can stop a button menu from showing
   const body = `${renderHeaderBox(prefix, isOwnerUser, senderJid)}\n\n👇 Tap *Select menu* and pick a category.`;
@@ -928,10 +928,10 @@ export async function helpCommand(sock, chat, msg, args) {
       return await sendMenu(sock, chat, applyRenames(text), msg, mentions);
     }
 
-    const group = findGroup(target);
+    const group = findGroup(target, from);
 
     if (!group) {
-      const avail = visibleRegistry(isOwnerUser)
+      const avail = visibleRegistry(isOwnerUser, from)
         .map((g) => `• ${g.id}`)
         .join(' · ');
       return await sendWithCta(

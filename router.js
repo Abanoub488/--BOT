@@ -710,7 +710,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
       try {
         // religion mode: the other side's commands answer with a short note (modules/x-christian.js)
         try {
-          const gate = await religionGate(verb, rest);
+          const gate = await religionGate(verb, rest, msgSender);
           if (gate) { await sock.sendMessage(chat, { text: await renamedText(gate) }, { quoted: msg }); continue; }
         } catch (e) { console.error('[router] religion gate', e.message); }
 

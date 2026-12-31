@@ -19,17 +19,22 @@ Religion is a filter with three states and a switch per command, not one big but
 | `.religion on all` · `.religion off all` | Switch every command of the current side |
 | `.verse on` · `.verse off` | The same switch from the command itself, and it works for every command in the table below |
 
-**Nothing is on by itself.** A session starts on the **muslim** side, exactly as before,
+**It is yours, not the bot's.** Each person picks their own side and their own switches.
+Two people in the same group can be on different sides at the same time: one sees the
+Christian commands, the other the Islamic ones, and neither can change or even see the
+other's choice. The owner is not special here — every user controls their own.
+
+**Nothing is on by itself.** Everyone starts on the **muslim** side, exactly as before,
 but every religious command starts switched off and answers with a one-line note telling
 you how to turn it on (`.quran on`). Choosing a side only decides which commands exist
-for that session; each one is yours to enable.
+for you; each one is yours to enable.
 
-The other side is not just switched off, it is hidden: in Christian mode `.details` and
-`.details all` have no Islamic entries, in Islamic mode they have no Christian ones, and
-in off mode they have neither. `.help christian` and `.help islamic` follow the same rule.
+The other side is not just switched off, it is hidden from you: in Christian mode your
+`.details` and `.details all` have no Islamic entries, in Islamic mode no Christian ones,
+and in off mode neither. `.help christian` and `.help islamic` follow the same rule.
 
-The state is stored with the bot's other settings (`core/settings.js`) — the mode and one
-`on`/`off` per command — so it persists per session. `.book` keeps its old job: a name
+Your state is stored per sender with the bot's other settings (`core/settings.js`), so it
+follows you across groups and survives a restart — and never touches anyone else. `.book` keeps its old job: a name
 that is not a book of the Bible still goes to the normal book search, whatever the mode.
 
 ## Christian commands (Christian mode)

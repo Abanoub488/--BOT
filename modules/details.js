@@ -1048,7 +1048,7 @@ export async function detailsCommand(sock, chat, msg, args) {
 
     const processedKeys = new Set();
     for (const [cmd, data] of Object.entries(COMMAND_DETAILS)) {
-      if (religionHidden(cmd)) continue;          // the other side stays hidden in this religion mode
+      if (religionHidden(cmd, [], viewer)) continue;   // that viewer's side only
       if (hiddenForViewer(data)) continue;        // owner-only entries stay invisible to everyone else
       if (processedKeys.has(data.title)) continue;
       processedKeys.add(data.title);
@@ -1073,7 +1073,7 @@ export async function detailsCommand(sock, chat, msg, args) {
   // a command renamed with .rename answers to its new name here too
   const asked = query.replace(/^[\.\/]/, '');
   const detailKey = renamedVerb(asked) || asked;
-  if (religionHidden(detailKey)) {
+  if (religionHidden(detailKey, [], viewer)) {
     return sendWithCta(sock, chat, [
       `🕊️ *${query}* مش متاح في الوضع الديني الحالي.`,
       '',
