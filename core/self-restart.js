@@ -106,11 +106,18 @@ export function relaunchCommand() {
   return { execPath, entry, args: process.argv.slice(2) };
 }
 
-/** the environment handed to a replacement: nothing that can hook or misdirect exec */
+/**
+ * The environment handed to a replacement: the one this process has, plus a few
+ * flags. Nothing is scrubbed — on Termux LD_PRELOAD (termux-exec) and
+ * LD_LIBRARY_PATH are what make exec work at all, and dropping them broke every
+ * spawn in the new process (git, npm). Keys are only added, never blanked.
+ */
 export function childEnv(extra = {}) {
-  const env = { ...process.env, ...extra };
-  delete env.LD_PRELOAD;
-  delete env.LD_LIBRARY_PATH;
+  const env = { ...process.env };
+  for (const [k, v] of Object.entries(extra)) {
+    if (v === undefined || v === null) delete env[k];
+    else env[k] = v;
+  }
   return env;
 }
 
