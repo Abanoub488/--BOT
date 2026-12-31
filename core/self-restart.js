@@ -3,10 +3,11 @@
 //  Bring the bot back by itself after .update / .restart on a plain install
 //  (Termux, a VPS, a plain terminal) where nothing else restarts the process.
 //
-//  How: before exiting we start a tiny detached shell that waits for this PID to
-//  disappear, then execs the same command again — same node/bun binary, same
-//  arguments (--number …), same folder, same environment. It writes to the same
-//  terminal, so the console keeps working exactly like the first start.
+//  How: before exiting we start a tiny detached node helper (no shell — Termux has
+//  no /bin at all) that waits for this PID to disappear, then starts the same
+//  command again — same node/bun binary, same flags, same arguments (--number …),
+//  same folder, same environment. It writes to the same terminal, so the console
+//  keeps working exactly like the first start.
 //
 //  Where something else already supervises the process (pm2, Pterodactyl, docker,
 //  systemd) nothing is spawned: a second instance would fight over the same
@@ -14,7 +15,9 @@
 // ─────────────────────────────────────────────
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 import { getSetting, setSetting } from './settings.js';
+import { inState } from './paths.js';
 
 /** the thing that will restart us, if any */
 export function supervisorName() {
@@ -41,6 +44,31 @@ export function restartPlan() {
   return { mode: 'self' };
 }
 
+// the detached helper: waits for the bot's PID to disappear, then starts it again
+const HELPER_SRC = `'use strict';
+const { spawn } = require('node:child_process');
+const cfg = JSON.parse(process.env.UA07_RELAUNCH || '{}');
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+(async () => {
+  for (let i = 0; i < 240 && cfg.pid && alive(cfg.pid); i++) await sleep(500);
+  await sleep(1000);
+  const env = { ...process.env, UA07_SELF_RESTART: '1' };
+  delete env.UA07_RELAUNCH;
+  const args = cfg.argv || [];
+  console.log('[self-restart] starting again:', cfg.execPath, args.join(' '));
+  try {
+    const child = spawn(cfg.execPath, args, { cwd: cfg.cwd || process.cwd(), env, detached: true, stdio: 'inherit' });
+    child.on('error', (e) => console.error('[self-restart] relaunch failed:', (e && e.message) || e));
+    child.on('exit', (code, sig) => { if (code && code !== 0) console.error('[self-restart] the bot exited right after the restart, code', code, sig || ''); });
+    child.unref();
+  } catch (e) {
+    console.error('[self-restart] relaunch failed:', (e && e.message) || e);
+  }
+  process.exit(0);
+})();
+`;
+
 /**
  * Start the detached relaunch helper. Returns true when it was started.
  * Safe to call right before process.exit(): the helper only runs once this
@@ -51,34 +79,46 @@ export function scheduleSelfRestart() {
   if (plan.mode !== 'self') return false;
 
   const execPath = process.execPath;
+  // Only the script and its own arguments. The node flags npm adds (--disable-warning=…)
+  // are not replayed: newer node versions reject them in that position, and the bot does
+  // not need them to run.
   const argv = process.argv.slice(1);
   if (!argv.length) return false;
-  // node flags npm passed in (--preserve-symlinks, --disable-warning=…) come back with it
-  const nodeFlags = Array.isArray(process.execArgv) ? process.execArgv : [];
+  const target = argv;
 
-  // sh: wait for this pid to go away (max 60s), then replace itself with the bot
-  const script = [
-    'n=0',
-    'while kill -0 "$1" 2>/dev/null; do sleep 0.5; n=$((n+1)); [ "$n" -ge 120 ] && break; done',
-    'sleep 1',
-    'shift',
-    'exec "$@"',
-  ].join('; ');
-
+  // The helper is plain node, not a shell: Termux has no /bin/sh at all (its
+  // shell lives in $PREFIX/bin), so anything that assumes /bin would silently
+  // leave the bot down.
+  let helperPath;
   try {
-    const child = spawn('/bin/sh', ['-c', script, 'ua07-restart', String(process.pid), execPath, ...nodeFlags, ...argv], {
-      cwd: process.cwd(),
-      env: { ...process.env, UA07_SELF_RESTART: '1' },
-      detached: true,
-      stdio: 'inherit',
-    });
-    child.unref();
-    console.log('[self-restart] relaunch helper started (pid', child.pid, ')');
-    return true;
+    helperPath = inState('self-restart-helper.cjs');
+    fs.mkdirSync(path.dirname(helperPath), { recursive: true });
+    fs.writeFileSync(helperPath, HELPER_SRC, 'utf8');
   } catch (e) {
-    console.error('[self-restart] could not start the helper:', e?.message || e);
+    console.error('[self-restart] could not write the helper:', e?.message || e);
     return false;
   }
+
+  const child = spawn(execPath, [helperPath], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      UA07_SELF_RESTART: '1',
+      UA07_RELAUNCH: JSON.stringify({ pid: process.pid, execPath, argv: target, cwd: process.cwd() }),
+    },
+    detached: true,
+    stdio: 'inherit',
+  });
+
+  // a failed spawn is an async 'error' event, not a throw
+  let failed = false;
+  child.on('error', (e) => {
+    failed = true;
+    console.error('[self-restart] could not start the helper:', e?.message || e);
+  });
+  child.unref();
+  if (!failed) console.log('[self-restart] relaunch helper started (pid', child.pid, ')');
+  return !failed;
 }
 
 /** one line the user can read in the chat before the process goes down */
