@@ -395,6 +395,11 @@ const BASE_COMMAND_DETAILS = {
     description: 'One feast by name, in Arabic or English: its date this year, its Coptic date and how many days are left (or gone).',
     usage: ['.feast القيامة', '.feast الشعانين', '.feast nativity', '.عيد الغطاس'],
   },
+  deutero: {
+    title: '📚 Deuterocanonical Books (الأسفار القانونية الثانية)',
+    description: 'The deuterocanonical books the Coptic Church reads next to the 66: Tobit, Judith, the additions to Esther, Wisdom, Sirach, Baruch, the three additions to Daniel (the song of the three, Susanna, Bel and the Dragon), 1-2 Maccabees and Psalm 151. Arabic text from St-Takla.org, bundled offline. No name lists them; a name sends that book. They also answer .book <name>, marked as الأسفار القانونية الثانية in the caption.',
+    usage: ['.deutero', '.deutero طوبيا', '.book يهوديت', '.قانونية سيراخ'],
+  },
   bible: {
     title: '📚 Any Book of the Bible',
     description: 'Sends any of the 66 books as a text document: give the Arabic or English name or an abbreviation. With no name (or an unknown one) it lists the books. The same lookup answers .book <name> when the name is a book of the Bible.',
@@ -1011,6 +1016,8 @@ const COMMAND_DETAILS = {
   مصحف: BASE_COMMAND_DETAILS.mushaf,
   سفر: BASE_COMMAND_DETAILS.bible,
   أعياد: BASE_COMMAND_DETAILS.feasts,
+  قانونيه: BASE_COMMAND_DETAILS.deutero,
+  قانونية: BASE_COMMAND_DETAILS.deutero,
   اعياد: BASE_COMMAND_DETAILS.feasts,
   عيد: BASE_COMMAND_DETAILS.feast,
   آية: BASE_COMMAND_DETAILS.verse,

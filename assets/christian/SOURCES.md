@@ -11,6 +11,7 @@ a source is missing a book, a psalm, a day or a prayer.
 | `verses.json` | 118 well-known verses, full text plus reference | same Van Dyck text |
 | `saints.json` | Coptic Synaxarium: the commemorations of every Coptic day (366 entries, 857 commemorations) | **Coptic Orthodox Synaxarium (Arabic)** — <https://copticchurch.net/synaxarium/ar/>, mirrored as JSON by <https://github.com/abanobmikaeel/coptic.io> (`packages/data/src/ar/synaxarium/canonical.json`) |
 | `prayers.json` | Seven prayers of the Morning Hour of the Coptic **Agpeya** | **St-Takla.org** — <https://st-takla.org/Agpeya/Agbeya_01_Prime_.html> |
+| `deutero.json` | The deuterocanonical books (الأسفار القانونية الثانية), Arabic, chapter and verse | **St-Takla.org** — one page per book, index at <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__0-index_.html> |
 
 The Quran text used by the Islamic-side downloads lives in `assets/quran/quran.json`
 and comes from the same script: **Tanzil Uthmani text** —
@@ -18,12 +19,31 @@ and comes from the same script: **Tanzil Uthmani text** —
 
 ## Canon
 
-The text is the **66-book Protestant canon** (39 Old Testament + 27 New Testament),
-because that is exactly what the Van Dyck translation contains. The deuterocanonical
-books the Coptic Orthodox Church also reads (Tobit, Judith, Wisdom, Sirach, Baruch,
-1–2 Maccabees, the additions to Daniel and Esther, Psalm 151 …) are **not** part of
-this text and are therefore **not** shipped. Adding them needs a different, citable
-Arabic source.
+`bible.json` is the **66-book canon** (39 Old Testament + 27 New Testament), because
+that is exactly what the Van Dyck translation contains. The deuterocanonical books
+the Coptic Orthodox Church reads next to it live in **`deutero.json`**, from a
+different source (St-Takla.org), and are always marked as
+الأسفار القانونية الثانية in the bot's output — never mixed into the 66.
+
+| Book | What it is | Source page |
+|---|---|---|
+| طوبيا | سفر طوبيا (طوبيت) | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__1-Tobit_.html> |
+| يهوديت | سفر يهوديت | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__2-Judith_.html> |
+| تتمة أستير | تتمة سفر أستير (الإصحاحات 10-16) | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__3-Esther_.html> |
+| الحكمة | سفر الحكمة (حكمة سليمان) | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__4-Wisdon-of-Solomon_.html> |
+| يشوع بن سيراخ | سفر يشوع بن سيراخ | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__5-Wisdon-of-Joshua-Son-of-Sirach_.html> |
+| باروخ | سفر نبوة باروخ (ومعه رسالة إرميا) | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__6-Baruch_.html> |
+| تسبحة الثلاثة فتية | تتمة دانيال — الإصحاح الثالث | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__7-Daniel_.html> |
+| قصة سوسنة | تتمة دانيال — الإصحاح الثالث عشر | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__7-Daniel_.html> |
+| بيل والتنين | تتمة دانيال — الإصحاح الرابع عشر | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__7-Daniel_.html> |
+| المكابيين الأول | سفر المكابيين الأول | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__8-First-of-Maccabees_.html> |
+| المكابيين الثاني | سفر المكابيين الثاني | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__9-Second-of-Maccabees_.html> |
+| المزمور 151 | المزمور المائة والحادي والخمسون | <https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya_10-Psalm151-El-Mazmoor-151_.html> |
+
+The Daniel additions are split into the three pieces the church reads (the song of
+the three young men, Susanna, Bel and the Dragon); Esther's additions keep the
+chapter numbers the source page uses (10–16). Versification follows the St-Takla
+text, so verse counts can differ from English editions.
 
 ## Notes
 

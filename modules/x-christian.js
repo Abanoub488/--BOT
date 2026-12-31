@@ -12,6 +12,8 @@
 //  .gospel    / .انجيل             the four Gospels as a text document
 //  .book <name> / .bible <name>    any of the 66 books as a text document,
 //                                  a list of the books with no name
+//  .deutero / .قانونية             the deuterocanonical books (الأسفار القانونية الثانية),
+//                                  also reachable as .book طوبيا and friends
 //  .feasts    / .أعياد              the Coptic Orthodox feasts of this year,
 //                                  dates computed (Orthodox Easter + Coptic calendar)
 //  .feast <name> / .عيد <اسم>       one feast
@@ -48,7 +50,7 @@ const ISLAMIC_VERBS = new Set([
 const CHRISTIAN_VERBS = new Set([
   'verse', 'اية', 'psalm', 'مزمور', 'saint', 'قديس', 'prayer', 'صلاة',
   'coptic', 'قبطي', 'psalms', 'مزامير', 'gospel', 'انجيل', 'إنجيل', 'bible', 'سفر',
-  'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
+  'feasts', 'اعياد', 'أعياد', 'feast', 'عيد', 'deutero', 'قانونيه', 'قانونية',
 ]);
 
 // ── data (lazy, cached; the files are read once per process) ────────────────
@@ -92,7 +94,7 @@ function religionLabel(mode) {
 
 function religionHelp(mode) {
   return mode === 'christian'
-    ? '.verse · .psalm · .saint · .prayer · .coptic · .psalms · .gospel · .book · .feasts'
+    ? '.verse · .psalm · .saint · .prayer · .coptic · .psalms · .gospel · .book · .deutero · .feasts'
     : '.quran · .prayertimes · .bukhari · .muslim';
 }
 
@@ -252,7 +254,23 @@ function gregorianText(date = new Date()) {
 
 // ── the Bible: books, documents, lookups ───────────────────────────────────
 const books = () => data('bible').books;
-const bookByNumber = (nr) => books().find((b) => b.number === nr);
+
+// the deuterocanonical books live in the same lookup but are numbered from 100
+const DEUTERO_BASE = 100;
+const isDeutero = (book) => Boolean(book && book.number >= DEUTERO_BASE);
+
+let deuteroCache = null;
+function deutero() {
+  if (!deuteroCache) {
+    deuteroCache = data('deutero').books.map((book, i) => ({ ...book, number: DEUTERO_BASE + i }));
+  }
+  return deuteroCache;
+}
+
+function bookByNumber(nr) {
+  if (nr >= DEUTERO_BASE) return deutero()[nr - DEUTERO_BASE] || null;
+  return books().find((b) => b.number === nr) || null;
+}
 
 let psalmCache = null;
 function psalmVerses() {
@@ -308,6 +326,11 @@ const BOOK_ALIASES = {
   '2tim': 55, titus: 56, philemon: 57, hebrews: 58, heb: 58, james: 59, jas: 59,
   '1peter': 60, '1pet': 60, '2peter': 61, '2pet': 61, '1john': 62, '2john': 63,
   '3john': 64, jude: 65, revelation: 66, rev: 66,
+  // deuterocanonical books (numbered from 100, see DEUTERO_BASE)
+  طوبيت: 100, يهوديت: 101, تتمهاستير: 102, استيرالقانونيه: 102, حكمه: 103,
+  سيراخ: 104, ابنسيراخ: 104, باروخ: 105, مكابيين1: 109, '1مكابيين': 109,
+  مكابيين2: 110, '2مكابيين': 110, سوسنه: 107, الثلاثهفتيه: 106, نشيدالثلاثه: 106,
+  بيل: 108, التنين: 108, بيلوالتنين: 108, مز151: 111, '151': 111,
 };
 
 let bookIndexCache = null;
@@ -325,6 +348,12 @@ function bookIndex() {
     put(book.name, book.number);
     put(book.name.replace(/^(\d)\s*/, '$1'), book.number);
   }
+  deutero().forEach((book, i) => {
+    const nr = DEUTERO_BASE + i;
+    put(book.name, nr);
+    put(book.id, nr);
+    if (book.sub) put(book.sub, nr);
+  });
   for (const [alias, nr] of Object.entries(BOOK_ALIASES)) put(alias, nr);
   bookIndexCache = map;
   return map;
@@ -354,27 +383,63 @@ function bookListText(prefix = '.', notice = '') {
     '*العهد الجديد*',
     nt.map((b) => `${b.number}. ${b.name}`).join('\n'),
     '',
-    `للتحميل: *${prefix}book تكوين* أو *${prefix}book يوحنا*`,
+    '*الأسفار القانونية الثانية*',
+    deutero().map((b) => `• ${b.name}`).join('\n'),
+    '',
+    `للتحميل: *${prefix}book تكوين* أو *${prefix}book يوحنا* أو *${prefix}book طوبيا*`,
   ].filter((l) => l !== '').join('\n');
 }
 
 function bookDocument(book) {
-  const lines = [book.name, 'الكتاب المقدس — ترجمة فان دايك', ''];
+  const deut = isDeutero(book);
+  const lines = [book.name, deut ? 'الأسفار القانونية الثانية — موقع الأنبا تكلا' : 'الكتاب المقدس — ترجمة فان دايك', ''];
   for (const chapter of book.chapters) {
-    lines.push(`الإصحاح ${chapter.chapter}`, '');
+    if (book.chapters.length > 1) lines.push(`الإصحاح ${chapter.chapter}`, '');
     chapter.verses.forEach((verse, i) => lines.push(`${i + 1}. ${verse}`));
     lines.push('');
   }
+  if (deut && book.url) lines.push(`المصدر: ${book.url}`);
   return Buffer.from(`\uFEFF${lines.join('\r\n')}`, 'utf8');
 }
 
 async function sendBook(sock, chat, msg, book) {
+  const deut = isDeutero(book);
+  const source = deut ? 'الأسفار القانونية الثانية — موقع الأنبا تكلا' : 'الكتاب المقدس — ترجمة فان دايك';
   return sock.sendMessage(chat, {
     document: bookDocument(book),
     mimetype: 'text/plain',
-    fileName: `${book.name} - فان دايك.txt`,
-    caption: `📜 *${book.name}*\n_الكتاب المقدس — ترجمة فان دايك_`,
+    fileName: `${book.name}${deut ? ' - الأسفار القانونية الثانية' : ' - فان دايك'}.txt`,
+    caption: `📜 *${book.name}*${deut ? '\n_من الأسفار القانونية الثانية_' : ''}\n_${source}_`,
   }, { quoted: msg });
+}
+
+/** .deutero / .قانونية — the deuterocanonical set: a list, or one book by name. */
+export async function deuteroCommand(sock, chat, msg, args = []) {
+  if (wrongMode(sock, chat, msg)) return;
+  const joined = (args || []).join(' ').trim();
+  if (joined) {
+    const book = findBook(joined);
+    if (book && isDeutero(book)) return sendBook(sock, chat, msg, book);
+    const canonical = book && !isDeutero(book);
+    return send(sock, chat, msg, [
+      canonical
+        ? `⚠️ *${book.name}* من الأسفار القانونية (الستة والستين)، مش من القانونية الثانية.`
+        : `⚠️ لا يوجد سفر قانوني ثانٍ بهذا الاسم: *${joined}*`,
+      '',
+      '*الأسفار القانونية الثانية:*',
+      deutero().map((b) => `• ${b.name} — ${b.sub}`).join('\n'),
+      '',
+      'للتحميل: *.deutero طوبيا*',
+    ].join('\n'));
+  }
+  return send(sock, chat, msg, [
+    '📚 *الأسفار القانونية الثانية*',
+    '_نص موقع الأنبا تكلا هيمانوت_',
+    '',
+    deutero().map((b) => `• *${b.name}* — ${b.sub}`).join('\n'),
+    '',
+    'للتحميل: *.book طوبيا* أو *.deutero يهوديت*',
+  ].join('\n'));
 }
 
 /**

@@ -29,6 +29,7 @@ per session. A session that never runs `.religion` stays **muslim**, exactly as 
 | `.psalms` (`.مزامير`) | The whole Book of Psalms as a text document |
 | `.gospel` (`.انجيل`) | The four Gospels as a text document |
 | `.book تكوين` (`.bible`) | Any of the 66 books as a text document; no name (or an unknown one) lists the books |
+| `.deutero` (`.قانونية`) | The deuterocanonical books (طوبيا، يهوديت، الحكمة، سيراخ، باروخ، المكابيين، تتمة أستير ودانيال، المزمور 151); a name sends that book. They also answer `.book طوبيا` |
 
 `.book` keeps its old job: a name that is not a book of the Bible still goes to the
 normal book search. `.bible` is the version that is always the Bible.
@@ -53,6 +54,8 @@ All content is bundled in the repo, so none of these commands needs the network:
 - Prayers: **Coptic Agpeya, Morning Hour** — `st-takla.org/Agpeya/Agbeya_01_Prime_.html`
 - Quran: **Tanzil Uthmani text** — `api.alquran.cloud/v1/quran/quran-uthmani`
 
-The deuterocanonical books are not in the Van Dyck text, so they are not bundled. The
-generator is `scripts/build-christian-data.mjs`; per-file details are in
+The deuterocanonical books are a separate set (`assets/christian/deutero.json`, from
+St-Takla.org) and are always marked الأسفار القانونية الثانية. The generator is
+`scripts/build-christian-data.mjs`; per-file details, including the page for every
+deuterocanonical book, are in
 [`assets/christian/SOURCES.md`](../assets/christian/SOURCES.md).

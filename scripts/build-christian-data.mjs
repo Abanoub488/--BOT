@@ -15,6 +15,9 @@
 //   · Coptic Agpeya prayers (Arabic): https://st-takla.org/Agpeya/Agbeya_01_Prime_.html
 //     (windows-1256 encoded)
 //   · Quran (Uthmani text, Tanzil): https://api.alquran.cloud/v1/quran/quran-uthmani
+//   · Deuterocanonical books (الأسفار القانونية الثانية), Arabic: St-Takla.org,
+//     one page per book, starting at the index
+//     https://st-takla.org/pub_Deuterocanon/Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__0-index_.html
 // ─────────────────────────────────────────────
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,6 +32,8 @@ const BIBLE_URL = 'https://api.getbible.net/v2/arabicsv.json';
 const SYNAX_URL = 'https://raw.githubusercontent.com/abanobmikaeel/coptic.io/HEAD/packages/data/src/ar/synaxarium/canonical.json';
 const AGPEYA_URL = 'https://st-takla.org/Agpeya/Agbeya_01_Prime_.html';
 const QURAN_URL = 'https://api.alquran.cloud/v1/quran/quran-uthmani';
+const DEUTERO_BASE = 'https://st-takla.org/pub_Deuterocanon/';
+const DEUTERO_INDEX = `${DEUTERO_BASE}Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__0-index_.html`;
 
 const MONTHS_EN = ['Tout', 'Baba', 'Hator', 'Kiahk', 'Toba', 'Amshir', 'Baramhat', 'Baramouda', 'Bashans', 'Paona', 'Epep', 'Mesra', 'Nasie'];
 
@@ -247,3 +252,157 @@ write('prayers.json', {
 });
 
 console.log(`synaxarium: ${entryCount} entries over ${Object.keys(days).length} days, empty: ${emptyDays.length}`);
+
+// ── 4. Deuterocanonical books (الأسفار القانونية الثانية) ───────────────────
+// St-Takla publishes one page per book; each chapter is either an ordered list
+// of verses or, for Tobit, one numbered verse anchor per verse.
+const DEUTERO_PAGES = [
+  { id: 'tobit', name: 'طوبيا', sub: 'سفر طوبيا (طوبيت)', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__1-Tobit_.html' },
+  { id: 'judith', name: 'يهوديت', sub: 'سفر يهوديت', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__2-Judith_.html' },
+  { id: 'esther', name: 'تتمة أستير', sub: 'تتمة سفر أستير (الإصحاحات 10-16)', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__3-Esther_.html' },
+  { id: 'wisdom', name: 'الحكمة', sub: 'سفر الحكمة (حكمة سليمان)', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__4-Wisdon-of-Solomon_.html' },
+  { id: 'sirach', name: 'يشوع بن سيراخ', sub: 'سفر يشوع بن سيراخ', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__5-Wisdon-of-Joshua-Son-of-Sirach_.html' },
+  { id: 'baruch', name: 'باروخ', sub: 'سفر نبوة باروخ (ومعه رسالة إرميا)', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__6-Baruch_.html' },
+  { id: 'daniel-song', name: 'تسبحة الثلاثة فتية', sub: 'تتمة دانيال — الإصحاح الثالث', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__7-Daniel_.html', pick: 0 },
+  { id: 'daniel-susanna', name: 'قصة سوسنة', sub: 'تتمة دانيال — الإصحاح الثالث عشر', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__7-Daniel_.html', pick: 1 },
+  { id: 'daniel-bel', name: 'بيل والتنين', sub: 'تتمة دانيال — الإصحاح الرابع عشر', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__7-Daniel_.html', pick: 2 },
+  { id: 'macc1', name: 'المكابيين الأول', sub: 'سفر المكابيين الأول', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__8-First-of-Maccabees_.html' },
+  { id: 'macc2', name: 'المكابيين الثاني', sub: 'سفر المكابيين الثاني', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya__9-Second-of-Maccabees_.html' },
+  { id: 'ps151', name: 'المزمور 151', sub: 'المزمور المائة والحادي والخمسون', file: 'Deuterocanon-Apocrypha_El-Asfar_El-Kanoneya_El-Tanya_10-Psalm151-El-Mazmoor-151_.html' },
+];
+
+const cleanHtml = (raw) => {
+  let text = raw
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&quot;/g, '"').replace(/&nbsp;/g, ' ')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+  for (const cut of ['←', 'روابط تفسير', 'اضغط هنا']) {
+    const at = text.indexOf(cut);
+    if (at > 20) text = text.slice(0, at).trim();
+  }
+  return text.replace(/^\s*\d+\s*[-–.]\s*/, '').replace(/^[\s.|]+|[\s.|]+$/g, '');
+};
+
+const UNIT_ORD = { 'الحادي': 1, 'الأول': 1, 'الاول': 1, 'الثاني': 2, 'الثالث': 3, 'الرابع': 4, 'الخامس': 5, 'السادس': 6, 'السابع': 7, 'الثامن': 8, 'التاسع': 9 };
+const TEN_ORD = { 'العاشر': 10, 'العشرون': 20, 'الثلاثون': 30, 'الأربعون': 40, 'الخمسون': 50 };
+
+/** "الإصحاح الحادي والعشرون" → 21 */
+function chapterNumber(heading) {
+  const text = String(heading || '');
+  for (const [unit, n] of Object.entries(UNIT_ORD)) {
+    if (new RegExp(`${unit}\\s+عشر`).test(text)) return 10 + n;
+  }
+  for (const [ten, tn] of Object.entries(TEN_ORD)) {
+    for (const [unit, n] of Object.entries(UNIT_ORD)) {
+      if (new RegExp(`${unit}\\s+و\\s*${ten}`).test(text)) return tn + n;
+    }
+    if (text.includes(ten)) return tn;
+  }
+  for (const [unit, n] of Object.entries(UNIT_ORD)) if (text.includes(unit)) return n;
+  return null;
+}
+
+/** All chapters of one St-Takla page: verse anchors, ordered lists, or numbered paragraphs. */
+function parseDeuteroPage(html) {
+  const headings = [];
+  const headRe = /<a name="[^"]*">([^<]*)<\/a>/gi;
+  let hm;
+  while ((hm = headRe.exec(html))) {
+    const title = hm[1].replace(/<[^>]+>/g, '').trim();
+    if (title && (title.includes('صحاح') || (title.includes('مزمور') && title.includes('المائة')))) {
+      headings.push({ title, at: hm.index });
+    }
+  }
+
+  // Tobit: one verse anchor per verse, numbered by the page itself
+  const anchors = [...html.matchAll(/<a[^>]+showVerses\.php\?book=\d+&(?:amp;)?chapter=(\d+)&(?:amp;)?vmin=\d+[^>]*>[^<]*<\/a>/gi)];
+  if (anchors.length >= 3) {
+    const chapters = new Map();
+    anchors.forEach((m, i) => {
+      const start = m.index + m[0].length;
+      const end = i + 1 < anchors.length ? anchors[i + 1].index : html.length;
+      const text = cleanHtml(html.slice(start, end));
+      const nr = Number(m[1]);
+      if (!chapters.has(nr)) chapters.set(nr, []);
+      if (text) chapters.get(nr).push(text);
+    });
+    return [...chapters.entries()].sort((x, y) => x[0] - y[0])
+      .map(([chapter, verses]) => ({ chapter, title: '', verses }));
+  }
+
+  // everything else: walk the chapter headings; inside each one the verses are
+  // either ordered lists (one <ol> per chapter, two for Daniel 13) or numbered <p>
+  const units = [];
+  for (let i = 0; i < headings.length; i += 1) {
+    const slice = html.slice(headings[i].at, i + 1 < headings.length ? headings[i + 1].at : html.length);
+    const lists = [...slice.matchAll(/<ol[^>]*>([\s\S]*?)<\/ol>/gi)];
+    if (lists.length) {
+      for (const list of lists) {
+        const verses = [...list[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)]
+          .map((m) => cleanHtml(m[1]))
+          .filter((v) => v.length > 3);
+        if (verses.length) units.push({ chapter: chapterNumber(headings[i].title), title: headings[i].title, verses });
+      }
+      continue;
+    }
+    const verses = [...slice.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
+      .map((m) => {
+        const plain = m[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        return { numbered: /^\d+\s*[-–.]/.test(plain), text: cleanHtml(m[1]) };
+      })
+      .filter((v) => v.numbered && v.text.length > 3)
+      .map((v) => v.text);
+    if (verses.length) units.push({ chapter: chapterNumber(headings[i].title), title: headings[i].title, verses });
+  }
+  return units;
+}
+
+const deuteroBooks = [];
+const cacheDir = '/tmp/deut-cache';
+fs.mkdirSync(cacheDir, { recursive: true });
+const pages = new Map();
+
+for (const page of DEUTERO_PAGES) {
+  if (!pages.has(page.file)) {
+    const file = path.join(cacheDir, page.file);
+    if (!fs.existsSync(file) || fs.statSync(file).size < 10000) {
+      if (offline) throw new Error(`offline: ${file} missing`);
+      const res = await fetch(DEUTERO_BASE + page.file);
+      if (!res.ok) throw new Error(`${page.file} → HTTP ${res.status}`);
+      fs.writeFileSync(file, Buffer.from(await res.arrayBuffer()));
+    }
+    pages.set(page.file, new TextDecoder('windows-1256').decode(fs.readFileSync(file)));
+  }
+  const sections = parseDeuteroPage(pages.get(page.file));
+  const chosen = page.pick === undefined ? sections : [sections[page.pick]];
+  if (!chosen.length || chosen.some((c) => !c || c.verses.length === 0)) {
+    throw new Error(`deutero ${page.id}: no verses parsed`);
+  }
+  const chapters = chosen.map((c, i) => ({
+    chapter: page.pick === undefined ? (c.chapter || i + 1) : 1,
+    title: page.pick === undefined ? undefined : c.title,
+    verses: c.verses,
+  }));
+  deuteroBooks.push({
+    id: page.id,
+    name: page.name,
+    sub: page.sub,
+    url: DEUTERO_BASE + page.file,
+    chapters,
+  });
+}
+
+write('deutero.json', {
+  _meta: {
+    source: 'الأسفار القانونية الثانية (Deuterocanonical books) — موقع الأنبا تكلا هيمانوت',
+    url: DEUTERO_INDEX,
+    books: deuteroBooks.length,
+    note: 'نص الأسفار القانونية الثانية كما هو على صفحات الموقع، صفحة لكل سفر',
+  },
+  books: deuteroBooks,
+});
+console.log('deuterocanonical:', deuteroBooks.map((b) => `${b.name} (${b.chapters.reduce((n, c) => n + c.verses.length, 0)} آية)`).join(' · '));

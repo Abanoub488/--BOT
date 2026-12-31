@@ -289,6 +289,7 @@ const bibleCommand       = lazy('./modules/x-christian.js', 'bibleCommand');
 const bibleBookCommand   = lazy('./modules/x-christian.js', 'bibleBookCommand');
 const feastsCommand      = lazy('./modules/x-christian.js', 'feastsCommand');
 const feastCommand       = lazy('./modules/x-christian.js', 'feastCommand');
+const deuteroCommand     = lazy('./modules/x-christian.js', 'deuteroCommand');
 const religionGate       = lazy('./modules/x-christian.js', 'religionGate');
 
 // getMode + EPHOTO list, resolved lazily via cached promises
@@ -591,6 +592,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'religion', 'دين', 'verse', 'اية', 'psalm', 'مزمور', 'saint', 'قديس', 'prayer', 'صلاة',
         'coptic', 'قبطي', 'psalms', 'مزامير', 'christian', 'gospel', 'انجيل', 'إنجيل', 'قرآن',
         'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
+        'deutero', 'قانونيه', 'قانونية',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -1046,6 +1048,9 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'أعياد': await feastsCommand(csock, chat, msg, rest); break;
           case 'feast':
           case 'عيد': await feastCommand(csock, chat, msg, rest); break;
+          case 'deutero':
+          case 'قانونيه':
+          case 'قانونية': await deuteroCommand(csock, chat, msg, rest); break;
           case 'img':
           case 'image': await imageCommand(csock, chat, msg, rest); break;
           case 'movie': await movieCommand(csock, chat, msg, rest); break;
