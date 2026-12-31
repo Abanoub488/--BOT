@@ -290,6 +290,8 @@ const bibleBookCommand   = lazy('./modules/x-christian.js', 'bibleBookCommand');
 const feastsCommand      = lazy('./modules/x-christian.js', 'feastsCommand');
 const feastCommand       = lazy('./modules/x-christian.js', 'feastCommand');
 const deuteroCommand     = lazy('./modules/x-christian.js', 'deuteroCommand');
+const aiCommand          = lazy('./modules/x-aicommands.js', 'aiCommand');
+const runAiCommand       = lazy('./modules/x-aicommands.js', 'runAiCommand');
 const religionGate       = lazy('./modules/x-christian.js', 'religionGate');
 
 // getMode + EPHOTO list, resolved lazily via cached promises
@@ -311,6 +313,7 @@ function getEphotoList() {
 
 // ─────────────────────────────────────────────
 const CRITICAL_COMMANDS = new Set([
+  'ai', 'aicommands',
   'ghost', 'logging', 'peek', 'lurk', 'schedule', 'nschedule', 'username', 'stickerpack', 'disappearing', 'hddp', 'fulldp',
   'vv', 'viewonce',
   'kick', 'add', 'promote', 'demote',
@@ -593,6 +596,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'coptic', 'قبطي', 'psalms', 'مزامير', 'christian', 'gospel', 'انجيل', 'إنجيل', 'قرآن',
         'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
         'deutero', 'قانونيه', 'قانونية',
+        'ai', 'aicommands',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -1051,6 +1055,8 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'deutero':
           case 'قانونيه':
           case 'قانونية': await deuteroCommand(csock, chat, msg, rest); break;
+          case 'ai':
+          case 'aicommands': await aiCommand(csock, chat, msg, rest); break;
           case 'img':
           case 'image': await imageCommand(csock, chat, msg, rest); break;
           case 'movie': await movieCommand(csock, chat, msg, rest); break;
@@ -1120,7 +1126,10 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'dice': await diceCommand(csock, chat, msg, rest); break;
           case 'coin': await coinCommand(csock, chat, msg, rest); break;
           case 'url': await urlCommand(csock, chat, msg, rest); break;
-          default: break;
+          default:
+            // a command this session built with .ai (modules/x-aicommands.js)
+            if (await runAiCommand(csock, chat, msg, verb, rest)) await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);
+            break;
         }
       } catch (e) {
         cmdFailed = true;
