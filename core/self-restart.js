@@ -86,20 +86,14 @@ export function scheduleSelfRestart() {
   if (!argv.length) return false;
   const target = argv;
 
-  // The helper is plain node, not a shell: Termux has no /bin/sh at all (its
-  // shell lives in $PREFIX/bin), so anything that assumes /bin would silently
-  // leave the bot down.
-  let helperPath;
-  try {
-    helperPath = inState('self-restart-helper.cjs');
-    fs.mkdirSync(path.dirname(helperPath), { recursive: true });
-    fs.writeFileSync(helperPath, HELPER_SRC, 'utf8');
-  } catch (e) {
-    console.error('[self-restart] could not write the helper:', e?.message || e);
-    return false;
-  }
+  // an older version left a helper file in the state folder; drop it so nothing
+  // stale can ever be picked up again
+  try { fs.rmSync(inState('self-restart-helper.cjs'), { force: true }); } catch {}
 
-  const child = spawn(execPath, [helperPath], {
+  // The helper is handed to node as an inline script: no shell, no file on disk,
+  // nothing that could ever be executed on its own (a text file exec'd directly
+  // is what produced "bad ELF magic" on Termux).
+  const child = spawn(execPath, ['-e', HELPER_SRC], {
     cwd: process.cwd(),
     env: {
       ...process.env,
@@ -115,6 +109,7 @@ export function scheduleSelfRestart() {
   child.on('error', (e) => {
     failed = true;
     console.error('[self-restart] could not start the helper:', e?.message || e);
+    console.error('[self-restart] node:', execPath, '| script:', JSON.stringify(argv));
   });
   child.unref();
   if (!failed) console.log('[self-restart] relaunch helper started (pid', child.pid, ')');
