@@ -184,7 +184,6 @@ const setstatusCommand  = lazy('./modules/owner.js', 'setstatusCommand');
 const getstatusCommand  = lazy('./modules/owner.js', 'getstatusCommand');
 const getpairCommand    = lazy('./modules/owner.js', 'getpairCommand');
 const setsessionCommand = lazy('./modules/owner.js', 'setsessionCommand');
-const addsessionCommand = lazy('./modules/owner.js', 'addsessionCommand');
 const installCommand = lazy('./modules/install.js', 'installCommand');
 const uninstallCommand = lazy('./modules/install.js', 'uninstallCommand');
 const delsessionCommand = lazy('./modules/owner.js', 'delsessionCommand');
@@ -330,7 +329,7 @@ const CRITICAL_COMMANDS = new Set([
   'approveall', 'declineall', 'leave', 'join',
   'mute', 'unmute', 'archive', 'unarchive', 'clearchat',
   'rejectcalls', 'setpp', 'setabout', 'chatstats', 'setsession',
-  'addsession', 'delsession', 'replymode', 'button', 'buttons', 'install', 'uninstall',
+  'delsession', 'replymode', 'button', 'buttons', 'install', 'uninstall',
   'setvar', 'getvar', 'delvar',
   'addowner', 'delowner', 'ownerlist', 'setowner', 'dlcap', 'disk',
   'cpulimit', 'ramlimit', 'cpu', 'gpu', 'ram', 'rom', 'imenu',
@@ -616,7 +615,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
         'deutero', 'قانونيه', 'قانونية',
         'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية', 'autorestart',
-        'addnumber', 'addnum', 'newnumber', 'رقم_جديد',
+        'addnumber', 'addnum', 'newnumber', 'addsession', 'session', 'رقم_جديد',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -751,6 +750,8 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'addnumber':
           case 'addnum':
           case 'newnumber':
+          case 'addsession':
+          case 'session':
           case 'رقم_جديد': await addnumberCommand(csock, chat, msg, rest); break;
           case 'reset': {
             const target = (rest[0] || '').toLowerCase();
@@ -1117,7 +1118,6 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'rejectcalls': await rejectcallsCommand(csock, chat, msg, rest); break;
           case 'getpair': await getpairCommand(csock, chat, msg, rest); break;
           case 'setsession': await setsessionCommand(csock, chat, msg, rest); break;
-          case 'addsession': await addsessionCommand(csock, chat, msg, rest); break;
           case 'install': await installCommand(csock, chat, msg, rest); break;
           case 'uninstall': await uninstallCommand(csock, chat, msg, rest); break;
           case 'delsession': await delsessionCommand(csock, chat, msg, rest); break;

@@ -70,7 +70,7 @@ export async function addnumberCommand(sock, chat, msg, args = []) {
   const usage = [
     `📱 *إضافة رقم للبوت*`,
     '',
-    `*.addnumber <الرقم>* — يضيف رقم جديد بكود ربط`,
+    `*.addnumber <الرقم>* (أو *.addsession*) — يضيف رقم جديد بكود ربط`,
     `*.addnumber list* — الأرقام اللي البوت شغال بيها`,
     `*.addnumber del <الاسم>* — يشيل رقم`,
     '',
@@ -94,6 +94,12 @@ export async function addnumberCommand(sock, chat, msg, args = []) {
     if (!id) return say(`اكتب اسم الجلسة.\n\n${pretty(sessionList())}`);
     const { delsessionCommand } = await import('./owner.js');
     return delsessionCommand(sock, chat, msg, [id]);
+  }
+
+  // a Session ID (not a phone number) is imported by the older .addsession path
+  if (!/^\d+$/.test(first)) {
+    const { addsessionCommand } = await import('./owner.js');
+    return addsessionCommand(sock, chat, msg, words);
   }
 
   // add

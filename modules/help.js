@@ -652,7 +652,7 @@ export const REGISTRY = [
       c('.replymode text|poll|list|buttons', true),
       c('.getpair <number>', true),
       c('.setsession <number|Session ID>', true),
-      c('.addsession <number|Session ID>', true),
+      c('.addsession <number|Session ID>', true),   // same command as .addnumber
       c('.addnumber <number>', true),
       c('.delsession <id>', true),
       c('.install [name]', true),
