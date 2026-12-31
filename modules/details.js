@@ -7,6 +7,7 @@ import { sendWithCta } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { X_DETAILS } from './x-details.js';
 import { religionHidden } from './x-christian.js';
+import { applyRenames, renamedVerb } from './x-cmdrename.js';
 
 const BASE_COMMAND_DETAILS = {
   // ── CORE ──
@@ -1060,10 +1061,12 @@ export async function detailsCommand(sock, chat, msg, args) {
     }
 
     listText += `Provided by 𝐔𝐀𝟎𝟕`;
-    return sendWithCta(sock, chat, listText, { quoted: msg });
+    return sendWithCta(sock, chat, applyRenames(listText), { quoted: msg });
   }
 
-  const detailKey = query.replace(/^[\.\/]/, '');
+  // a command renamed with .rename answers to its new name here too
+  const asked = query.replace(/^[\.\/]/, '');
+  const detailKey = renamedVerb(asked) || asked;
   if (religionHidden(detailKey)) {
     return sendWithCta(sock, chat, [
       `🕊️ *${query}* مش متاح في الوضع الديني الحالي.`,
@@ -1091,5 +1094,5 @@ export async function detailsCommand(sock, chat, msg, args) {
   }
 
   text += `\nProvided by 𝐔𝐀𝟎𝟕`;
-  return sendWithCta(sock, chat, text, { quoted: msg });
+  return sendWithCta(sock, chat, applyRenames(text), { quoted: msg });
 }

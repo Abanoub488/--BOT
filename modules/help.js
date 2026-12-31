@@ -8,6 +8,7 @@ import { newsletterContext, sendWithCta, sendInteractive, createSingleSelect, cr
 import { businessStatusQuote } from '../lib/fakequote.js';
 import { X_MENU } from './x-details.js';
 import { getReligion } from './x-christian.js';
+import { applyRenames } from './x-cmdrename.js';
 import { THEME_COMMANDS, THEME_OFF } from '../lib/theme-commands.js';
 import { readJson } from '../core/state-io.js';
 import { CONFIG } from '../config.js';
@@ -244,6 +245,8 @@ export const REGISTRY = [
       c('.script'),
       c('.repo'),
       c('.owner'),
+      c('.ai <what you want>', true),
+      c('.rename <command> <new name>', true),
     ],
   },
   {
@@ -921,7 +924,7 @@ export async function helpCommand(sock, chat, msg, args) {
 
     if (!target || target === 'all') {                 // ".help all" = the whole menu (what the "All" row of the list sends)
       const text = renderAllPlainText(prefix, isOwnerUser, senderJid);
-      return await sendMenu(sock, chat, text, msg, mentions);
+      return await sendMenu(sock, chat, applyRenames(text), msg, mentions);
     }
 
     const group = findGroup(target);
@@ -951,7 +954,7 @@ export async function helpCommand(sock, chat, msg, args) {
 
     const text = [renderHeaderBox(prefix, isOwnerUser, senderJid), box].join('\n');
 
-    return await sendMenu(sock, chat, text, msg, mentions);
+    return await sendMenu(sock, chat, applyRenames(text), msg, mentions);
   } catch (e) {
     try {
       await sock.sendMessage(

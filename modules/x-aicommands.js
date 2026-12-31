@@ -26,6 +26,7 @@ import { inState } from '../core/paths.js';
 import { isOwner } from '../core/identity.js';
 import { getPrefix } from '../core/settings.js';
 import { aiChat } from '../lib/ai.js';
+import { renamedNames } from './x-cmdrename.js';
 
 const FILE = () => inState('ai-commands.json');
 const MAX_COMMANDS = 40;
@@ -33,7 +34,7 @@ const KINDS = ['prompt', 'text', 'list'];
 
 // names the bot already answers to; a generated command may never take one
 const RESERVED = new Set([
-  'ai', 'aicommands', 'help', 'menu', 'ping', 'alive', 'uptime', 'restart', 'settings', 'details',
+  'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'help', 'menu', 'ping', 'alive', 'uptime', 'restart', 'settings', 'details',
   'prefix', 'mode', 'replymode', 'lang', 'usermanual', 'update', 'owner', 'script', 'repo',
   'dl', 'download', 'mp3', 'play', 'ytv', 'video', 'ytdl', 'yt', 'yta', 'youtube', 'pdl', 'pdlzip',
   'twitter', 'tw', 'pinterest', 'pin', 'threads', 'reddit', 'instagram', 'ig', 'tiktok', 'fb',
@@ -89,6 +90,7 @@ function findSpec(db, name) {
 
 function takenNames(db, skipVerb = null) {
   const taken = new Set(RESERVED);
+  try { for (const n of renamedNames()) taken.add(n); } catch {}   // .rename holds these
   for (const spec of Object.values(db.commands)) {
     if (spec.verb === skipVerb) continue;
     taken.add(spec.verb);

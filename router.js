@@ -291,6 +291,10 @@ const feastsCommand      = lazy('./modules/x-christian.js', 'feastsCommand');
 const feastCommand       = lazy('./modules/x-christian.js', 'feastCommand');
 const deuteroCommand     = lazy('./modules/x-christian.js', 'deuteroCommand');
 const aiCommand          = lazy('./modules/x-aicommands.js', 'aiCommand');
+const renameCommand      = lazy('./modules/x-cmdrename.js', 'renameCommand');
+const renamedVerb        = lazy('./modules/x-cmdrename.js', 'renamedVerb');
+const renamedAwayTo      = lazy('./modules/x-cmdrename.js', 'renamedAwayTo');
+const renamedText        = lazy('./modules/x-cmdrename.js', 'applyRenames');
 const runAiCommand       = lazy('./modules/x-aicommands.js', 'runAiCommand');
 const religionGate       = lazy('./modules/x-christian.js', 'religionGate');
 
@@ -313,7 +317,7 @@ function getEphotoList() {
 
 // ─────────────────────────────────────────────
 const CRITICAL_COMMANDS = new Set([
-  'ai', 'aicommands',
+  'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية',
   'ghost', 'logging', 'peek', 'lurk', 'schedule', 'nschedule', 'username', 'stickerpack', 'disappearing', 'hddp', 'fulldp',
   'vv', 'viewonce',
   'kick', 'add', 'promote', 'demote',
@@ -566,6 +570,19 @@ export async function dispatch(sock, update, sessionId = 'main') {
         if (al) { verb = al.verb; rest = al.args; }
       } catch {}
 
+      // .rename: a command may answer to another name (modules/x-cmdrename.js)
+      try {
+        const original = await renamedVerb(verb);
+        if (original) verb = original;
+        else {
+          const moved = await renamedAwayTo(verb);
+          if (moved) {
+            try { await sock.sendMessage(chat, { text: `🔤 *${prefix}${verb}* بقى *${prefix}${moved}*` }, { quoted: msg }); } catch {}
+            continue;
+          }
+        }
+      } catch {}
+
       let mode = 'public';
       try { mode = await getModeLazy(); } catch { mode = 'public'; }
       if (!senderIsOwner) {
@@ -596,7 +613,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'coptic', 'قبطي', 'psalms', 'مزامير', 'christian', 'gospel', 'انجيل', 'إنجيل', 'قرآن',
         'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
         'deutero', 'قانونيه', 'قانونية',
-        'ai', 'aicommands',
+        'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -650,7 +667,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         continue;
       }
 
-      if (xHasExtra(verb)) {
+      if (!KNOWN.has(verb) && xHasExtra(verb)) {
         try {
           await xRunExtra(csock, chat, msg, verb, rest);
           await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);
@@ -692,7 +709,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         // religion mode: the other side's commands answer with a short note (modules/x-christian.js)
         try {
           const gate = await religionGate(verb, rest);
-          if (gate) { await sock.sendMessage(chat, { text: gate }, { quoted: msg }); continue; }
+          if (gate) { await sock.sendMessage(chat, { text: await renamedText(gate) }, { quoted: msg }); continue; }
         } catch (e) { console.error('[router] religion gate', e.message); }
 
         switch (verb) {
@@ -1057,6 +1074,11 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'قانونية': await deuteroCommand(csock, chat, msg, rest); break;
           case 'ai':
           case 'aicommands': await aiCommand(csock, chat, msg, rest); break;
+          case 'rename':
+          case 'changecommands':
+          case 'cmdrename':
+          case 'تسميه':
+          case 'تسمية': await renameCommand(csock, chat, msg, rest); break;
           case 'img':
           case 'image': await imageCommand(csock, chat, msg, rest); break;
           case 'movie': await movieCommand(csock, chat, msg, rest); break;

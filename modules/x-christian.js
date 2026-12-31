@@ -30,6 +30,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getSetting, setSetting } from '../core/settings.js';
+import { renamedVerb, applyRenames } from './x-cmdrename.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA_DIR = path.join(HERE, '..', 'assets', 'christian');
@@ -60,7 +61,7 @@ function data(name) {
   return store[name];
 }
 
-const send = (sock, chat, msg, text) => sock.sendMessage(chat, { text }, { quoted: msg });
+const send = (sock, chat, msg, text) => sock.sendMessage(chat, { text: applyRenames(text) }, { quoted: msg });
 
 /** ٢٣ / ۲۳ → 23, so the number forms work on an Arabic keyboard. */
 const asciiDigits = (v) => String(v)
@@ -92,7 +93,7 @@ const OFF_WORDS = ['off', 'ايقاف', 'إيقاف', 'وقف', 'قفل', 'اط�
 
 // every religious command: which side it belongs to, what to call it, and the
 // verbs that reach it (aliases included, so a toggle works from any of them)
-const RELIGION_COMMANDS = {
+export const RELIGION_COMMANDS = {
   verse: { side: 'christian', label: 'آية اليوم', verbs: ['verse', 'اية', 'آية'] },
   psalm: { side: 'christian', label: 'المزمور', verbs: ['psalm', 'مزمور'] },
   saint: { side: 'christian', label: 'القديس', verbs: ['saint', 'قديس'] },
@@ -129,7 +130,10 @@ export function getReligion() {
 export function religionCommandId(verb, rest = []) {
   const v = String(verb || '').toLowerCase();
   if (v === 'search' && String(rest[0] || '').toLowerCase() === 'quran') return 'quransearch';
-  return VERB_TO_ID.get(v) || null;
+  const direct = VERB_TO_ID.get(v);
+  if (direct) return direct;
+  const original = renamedVerb(v);              // a name given by .rename
+  return original ? VERB_TO_ID.get(String(original).toLowerCase()) || null : null;
 }
 
 const enabledMap = () => {
@@ -277,7 +281,7 @@ export async function religionCommand(sock, chat, msg, args = []) {
       : `⛔ كل أوامر الناحية دي اتوقفت (${ids.length}).`);
   }
 
-  const id = VERB_TO_ID.get(target);
+  const id = religionCommandId(words[1].toLowerCase()) || religionCommandId(target);
   if (!id) {
     return send(sock, chat, msg, `⚠️ مفيش أمر ديني بالاسم *${words[1]}*.\n*.religion* يعرض الأوامر.`);
   }

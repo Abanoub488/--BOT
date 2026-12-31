@@ -5,6 +5,9 @@ for you. You can switch every command on and off, or switch the whole feature of
 
 [← Back to the README](../README.md) · [All docs](./README.md)
 
+`.ai` only ever **adds** commands. It never changes, renames or deletes one of
+the bot's own commands — for renaming there is [Change commands](./change-commands.md).
+
 ## Making one
 
 ```
