@@ -45,6 +45,26 @@ function pretty(list) {
   }).join('\n');
 }
 
+/**
+ * A session id (sess2) or the phone number it runs (2010…), both accepted:
+ * the number is matched against what listSessions() reports.
+ */
+function resolveSession(list, raw) {
+  const wanted = String(raw || '').trim().replace(/^[.@+]/, '');
+  if (!wanted) return null;
+  const byId = list.find((s) => s.id.toLowerCase() === wanted.toLowerCase());
+  if (byId) return byId.id;
+
+  const num = digits(wanted);
+  if (num.length < 7) return null;
+  const byNumber = list.find((s) => {
+    if (!s.number) return false;
+    const have = String(s.number);
+    return have === num || (num.length >= 9 && have.endsWith(num)) || (have.length >= 9 && num.endsWith(have));
+  });
+  return byNumber ? byNumber.id : null;
+}
+
 /** the next free session id (sess2, sess3 …) */
 function nextSessionId() {
   const used = new Set((host()?.listSessions?.() || []).map((s) => s.id));
@@ -72,7 +92,7 @@ export async function addsessionCommand(sock, chat, msg, args = []) {
     '',
     `*.addsession <الرقم>* — يضيف رقم جديد بكود ربط`,
     `*.addsession list* — الأرقام اللي البوت شغال بيها`,
-    `*.addsession del <الاسم>* — يشيل رقم`,
+    `*.addsession del <الاسم أو الرقم>* — يشيل رقم`,
     '',
     'الأمر ده ليك انت بس — مش بيظهر لحد تاني و لا بيشتغل معاه.',
   ].join('\n');
@@ -90,8 +110,13 @@ export async function addsessionCommand(sock, chat, msg, args = []) {
 
   // delete → the existing session command already does the safe teardown
   if (first === 'del' || first === 'delete' || first === 'مسح' || first === 'حذف') {
-    const id = (words[1] || '').trim();
-    if (!id) return say(`اكتب اسم الجلسة.\n\n${pretty(sessionList())}`);
+    const raw = (words[1] || '').trim();
+    if (!raw) return say(`اكتب اسم الجلسة أو الرقم.\n\n${pretty(sessionList())}`);
+    const list = sessionList();
+    const id = resolveSession(list, raw);
+    if (!id) {
+      return say(`❓ مفيش جلسة بالاسم أو الرقم *${raw}*.\n\n${pretty(list)}`);
+    }
     const { delsessionCommand } = await import('./owner.js');
     return delsessionCommand(sock, chat, msg, [id]);
   }
