@@ -156,7 +156,7 @@ Many WhatsApp bots need a custom Baileys fork or extra plugins for the good part
 | **📚 Dedicated book engine** | `.book` finds and sends free books ([details](docs/book-downloader.md)). |
 | **🎬 Dedicated movie and series engine** | Seasons, episodes, paging and quality choice ([details](docs/whatsapp-movie-series-downloader.md)). |
 | **🕌 Quran and Islamic search** | Verse lookup, AI and keyword search, hadith, plus full **Surah** and **Juz/Para** PDF downloads ([details](docs/islamic-tools.md)). |
-| **🤖 AI Commands** | `.ai <what you want>` in plain Arabic and the bot builds a real command for you, with its own name, that you can switch on and off. Nothing the AI writes runs as code — every command is one of three safe shapes ([details](docs/ai-commands.md)). |
+| **🤖 AI — command code** | `.ai <what you want>` in plain Arabic and the AI writes the whole module file for that command plus the exact router hookup, ready to copy into the repo. Nothing is registered, stored or run by the bot — you add the file and restart ([details](docs/ai-commands.md)). |
 | **✝️ Religion mode and Christian tools** | Religion is a personal filter: each user picks `.religion christian`, `.religion muslim` or `.religion off` for themselves (nobody sees or changes anyone else's), and every command (verse of the day and by reference, psalm of the day, saint of the day from the Coptic Synaxarium, prayers, the Coptic date, the 66 books of the Bible as downloads, the deuterocanonical books, the feasts) is switched on one by one — nothing is on by itself. The other side is hidden from `.details` and the help menus ([details](docs/christian-tools.md)). |
 | **🔤 Change commands** | `.rename <command> <new name>` gives any command of the bot another name — same behaviour, same permissions — and `.rename off` puts every original name back. `.details` and the menus follow the new names ([details](docs/change-commands.md)). |
 | **⏰ Full scheduling** | Schedule text or media to groups, channels and private chats. |
@@ -366,7 +366,7 @@ Stuck while deploying? Message the developer on WhatsApp. Support is free and ne
 | Movies, series, books | `.movie` `.series` `.continue` `.book` | [Movies](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) |
 | Islamic tools | `.quran` (verse, surah document, list) `.mushaf` `.sora` `.para` `.islamsearch` `.bukhari` `.muslim` `.prayertimes` | [Islamic tools](docs/islamic-tools.md) |
 | Religion mode and Christian tools | `.religion` (`.religion christian\|muslim\|off`, `.religion on\|off <command>`) `.verse` `.psalm` `.saint` `.prayer` `.coptic` `.psalms` `.gospel` `.book <سفر>` `.deutero` `.feasts` | [Christian tools](docs/christian-tools.md) |
-| AI Commands | `.ai <what you want>` `.ai list` `.ai on/off <name>` `.ai del <name>` | [AI Commands](docs/ai-commands.md) |
+| AI — command code | `.ai <what the command should do>` | [AI — command code](docs/ai-commands.md) |
 | Change commands | `.rename <command> <new name>` `.rename list` `.rename reset` `.rename on/off` | [Change commands](docs/change-commands.md) |
 | Auto-restart | `.autorestart` `.autorestart on` `.autorestart off` | [Troubleshooting](docs/whatsapp-bot-troubleshooting.md#the-bot-stays-down-after-update) |
 | Add a number (owner) | `.addsession <number>` `.addsession list` `.addsession del <session id|number>` | [Multi-session](docs/multi-session.md#commands) |
@@ -396,7 +396,7 @@ Everything beyond this page lives in [`docs/`](docs/README.md).
 |---|---|
 | 🚀 Getting started | [One-click start](docs/one-click-deploy.md) · [Manual install](docs/manual-install.md) · [Deployment](docs/whatsapp-bot-deployment.md) · [Lite and hosting](docs/lite-and-hosting.md) · [Bun support](docs/bun-launcher.md) |
 | 🎮 Using the bot | [Features](docs/features.md) · [Commands](docs/whatsapp-bot-commands.md) · [Categories](docs/command-categories.md) · [Stealth](docs/stealth.md) · [Settings and keys](docs/settings-and-keys.md) · [Configuration](docs/whatsapp-bot-configuration.md) |
-| 🎬 Dedicated engines | [Movies and series](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) · [Islamic tools](docs/islamic-tools.md) · [Christian tools](docs/christian-tools.md) · [AI Commands](docs/ai-commands.md) · [Change commands](docs/change-commands.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) |
+| 🎬 Dedicated engines | [Movies and series](docs/whatsapp-movie-series-downloader.md) · [Books](docs/book-downloader.md) · [Islamic tools](docs/islamic-tools.md) · [Christian tools](docs/christian-tools.md) · [AI — command code](docs/ai-commands.md) · [Change commands](docs/change-commands.md) · [Subtitles](docs/subtitles.md) · [PowerPoint](docs/presentations.md) |
 | 🔧 Help | [Troubleshooting](docs/whatsapp-bot-troubleshooting.md) · [FAQ](docs/faq.md) · [Support](docs/support.md) |
 | 🏗️ Reference | [Project structure](docs/project-structure.md) · [Architecture](docs/whatsapp-bot-architecture.md) · [JID system](docs/whatsapp-jid-system.md) · [Changelog](docs/changelog/README.md) · [𝐔𝐀𝟎𝟕 vs other bots](docs/ua07-vs-other-whatsapp-bots.md) · [𝐔𝐀𝟎𝟕 vs Levanter & Knight](docs/ua07-vs-levanter-knight-and-more.md) · [Baileys 7.2.4+ features](docs/baileys-7-features.md) |
 | 🤝 Project | [Contributing](docs/contributing.md) · [MIT License](LICENSE) |

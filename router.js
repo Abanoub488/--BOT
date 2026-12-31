@@ -296,7 +296,6 @@ const renameCommand      = lazy('./modules/x-cmdrename.js', 'renameCommand');
 const renamedVerb        = lazy('./modules/x-cmdrename.js', 'renamedVerb');
 const renamedAwayTo      = lazy('./modules/x-cmdrename.js', 'renamedAwayTo');
 const renamedText        = lazy('./modules/x-cmdrename.js', 'applyRenames');
-const runAiCommand       = lazy('./modules/x-aicommands.js', 'runAiCommand');
 const religionGate       = lazy('./modules/x-christian.js', 'religionGate');
 
 // getMode + EPHOTO list, resolved lazily via cached promises
@@ -1152,10 +1151,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'dice': await diceCommand(csock, chat, msg, rest); break;
           case 'coin': await coinCommand(csock, chat, msg, rest); break;
           case 'url': await urlCommand(csock, chat, msg, rest); break;
-          default:
-            // a command this session built with .ai (modules/x-aicommands.js)
-            if (await runAiCommand(csock, chat, msg, verb, rest)) await reactMsg(sock, chat, msg.key, EMOJIS.SUCCESS);
-            break;
+          default: break;
         }
       } catch (e) {
         cmdFailed = true;

@@ -13,10 +13,8 @@
 //
 //  Only the name changes: the command itself, its arguments and its behaviour are
 //  untouched, and .rename off always brings the original back. .ai never touches
-//  these — AI Commands only add their own commands.
+//  these — .ai only writes code for the owner to add, it never renames anything.
 // ─────────────────────────────────────────────
-import fs from 'node:fs';
-import { inState } from '../core/paths.js';
 import { getSetting, setSetting, getPrefix } from '../core/settings.js';
 
 const MAX_LEN = 24;
@@ -111,22 +109,6 @@ async function knownVerbs() {
   return known;
 }
 
-/** names an AI command already answers to (read from its own store, no import cycle) */
-function aiCommandNames() {
-  const names = new Set();
-  try {
-    const raw = fs.readFileSync(inState('ai-commands.json'), 'utf8');
-    const db = JSON.parse(raw);
-    const specs = Array.isArray(db.commands) ? db.commands : Object.values(db.commands || {});
-    for (const spec of specs) {
-      if (!spec || typeof spec !== 'object') continue;
-      if (spec.verb) names.add(String(spec.verb).toLowerCase());
-      for (const a of spec.aliases || []) names.add(String(a).toLowerCase());
-    }
-  } catch {}
-  return names;
-}
-
 export async function renameCommand(sock, chat, msg, args = []) {
   const p = getPrefix();
   const words = (args || []).map((x) => String(x));
@@ -219,7 +201,6 @@ export async function renameCommand(sock, chat, msg, args = []) {
 
   if (known.has(newVerb)) return send(`❌ *${p}${newVerb}* أمر موجود بالفعل — اختار اسم تاني.`);
   if (Object.values(map).some((n) => String(n).toLowerCase() === newVerb)) return send(`❌ *${p}${newVerb}* مستخدم كاسم لأمر تاني.`);
-  if (aiCommandNames().has(newVerb)) return send(`❌ *${p}${newVerb}* اسم أمر من أوامر AI — اختار اسم تاني.`);
 
   map[oldVerb] = newVerb;
   setSetting('cmdRenames', map);

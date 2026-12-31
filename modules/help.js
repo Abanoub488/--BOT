@@ -246,7 +246,7 @@ export const REGISTRY = [
       c('.script'),
       c('.repo'),
       c('.owner'),
-      c('.ai <what you want>', true),
+      c('.ai <what the command should do>', true),
       c('.rename <command> <new name>', true),
     ],
   },
