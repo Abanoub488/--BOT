@@ -829,7 +829,13 @@ async function deleteSession(id) {
   return { removed, loggedOut };
 }
 
-const listSessions = () => [...runtimes.values()].map((rt) => ({ id: rt.id, online: !!rt.sock?.user, stopped: rt.stopped }));
+const listSessions = () => [...runtimes.values()].map((rt) => ({
+  id: rt.id,
+  online: !!rt.sock?.user,
+  stopped: rt.stopped,
+  // the number this session is linked to, for .addnumber / .delsession
+  number: rt.number || (rt.sock?.user?.id ? String(rt.sock.user.id).split(':')[0].split('@')[0].replace(/\D/g, '') : null),
+}));
 const hasSession = (id) => runtimes.has(id);
 
 globalThis.__aljinHost = { startSession, stopSession, deleteSession, listSessions, hasSession };

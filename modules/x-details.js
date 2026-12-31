@@ -50,6 +50,7 @@ const BOT = [
     ['bot', '🤖 AI Chatbot', 'AI chat that remembers every person (history, name, things they told it) and knows this bot\'s whole manual, so it can guide anyone on how to use any command. Engines: GPT, Gemini, Groq or Free (no API key). Alias: chatbot.', ['.bot <question>', '.bot memory', '.bot forget', '.bot reset', '.bot auto on|mention|off', '.bot ai gpt|gemini|groq|free|auto', '.bot key gpt|gemini|groq <key>', '.bot status']],
     ['assistant', '🧑‍💼 AI Assistant', 'Turns the bot into your AI assistant for private chats: it introduces itself to people, answers every message, and tells you about important ones. On: people who use the bot. `private on`: everybody who messages you privately. Never replies in groups. Owner only. Alias: assistance.', ['.assistant', '.assistant on|off', '.assistant private on|off', '.assistant notify on|off', '.assistant ainame <assistant name>', '.assistant name <your name>', '.assistant info <instructions>'], true],
     ['ai', '🤖 AI Commands', 'Write what you want in plain Arabic and the AI builds a real bot command for you, then switch it on or off whenever you like. Nothing the AI writes ever runs as code: a command is one of three safe shapes — an AI answer to your question, a fixed reply, or a random pick from a list. Alias: aicommands.', ['.ai <what you want>', '.ai list', '.ai off <name>', '.ai on <name>', '.ai show <name>', '.ai del <name>', '.ai off', '.ai on'], true],
+    ['addnumber', '📱 Add a Number', 'Adds another WhatsApp number to this bot: it starts a new session for that number and sends the pairing code to your own chat, never to the chat the command was typed in. Owner only, and hidden from everyone else — other users of the bot do not see it in the menus and get no answer if they type it. `.addnumber list` shows the numbers the bot runs; `.addnumber del <session>` removes one. Aliases: addnum, newnumber.', ['.addnumber', '.addnumber <number>', '.addnumber list', '.addnumber del <session>'], true],
     ['autorestart', '🔁 Auto-restart', 'The bot brings itself back after .update and .restart on a plain install (Termux, a VPS, a terminal) where nothing else restarts the process. Under pm2, Pterodactyl, docker or systemd it stays out of the way and lets them do it. Owner only.', ['.autorestart', '.autorestart on', '.autorestart off'], true],
     ['rename', '🔤 Change Command Names', 'Give any built-in command another name. The command itself is untouched — only the name you type changes — and .rename off puts every original name back (the changes are kept). Never renames .rename itself or .update. Aliases: changecommands, cmdrename, تسمية.', ['.rename', '.rename <old command> <new name>', '.rename list', '.rename reset <command>', '.rename reset', '.rename off', '.rename on'], true],
     ['shutdown', '⏻ Shutdown', 'Stops the bot process.', ['.shutdown confirm'], true],
@@ -191,6 +192,10 @@ const ALIASES = {
     movies: 'movie', moviedl: 'movie', minfo: 'movieinfo', tvseries: 'series', seriesdl: 'series', cont: 'continue',
 };
 for (const [a, v] of Object.entries(ALIASES)) X_DETAILS[a] = X_DETAILS[v];
+
+/** details entries that only the owner may see at all (others get "no details") */
+export const OWNER_ONLY_DETAILS = new Set(['addnumber']);
+for (const k of OWNER_ONLY_DETAILS) if (X_DETAILS[k]) X_DETAILS[k].ownerOnly = true;
 
 /** Categories for modules/help.js — [{ id, icon, title, commands:[{cmd, ownerOnly}] }] */
 export const X_MENU = SECTIONS.map((s) => ({

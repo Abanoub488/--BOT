@@ -6,6 +6,7 @@
 import { sendWithCta } from '../lib/buttons.js';
 import { getPrefix } from '../core/settings.js';
 import { X_DETAILS } from './x-details.js';
+import { isOwner } from '../core/identity.js';
 import { religionHidden } from './x-christian.js';
 import { applyRenames, renamedVerb } from './x-cmdrename.js';
 
@@ -1035,6 +1036,10 @@ export function getCommandDetails() { return COMMAND_DETAILS; }
 
 export async function detailsCommand(sock, chat, msg, args) {
   const p = getPrefix();
+  // owner-only entries are not shown to anyone else, not even as a locked line
+  const viewer = msg?.key?.participant || msg?.key?.remoteJid || '';
+  const isOwnerViewer = !!(msg?.key?.fromMe || (viewer && isOwner(viewer)));
+  const hiddenForViewer = (data) => !!(data && data.ownerOnly && !isOwnerViewer);
   const query = (args || []).join(' ').toLowerCase().trim();
 
   if (!query || query === 'all') {
@@ -1044,6 +1049,7 @@ export async function detailsCommand(sock, chat, msg, args) {
     const processedKeys = new Set();
     for (const [cmd, data] of Object.entries(COMMAND_DETAILS)) {
       if (religionHidden(cmd)) continue;          // the other side stays hidden in this religion mode
+      if (hiddenForViewer(data)) continue;        // owner-only entries stay invisible to everyone else
       if (processedKeys.has(data.title)) continue;
       processedKeys.add(data.title);
 
@@ -1078,7 +1084,7 @@ export async function detailsCommand(sock, chat, msg, args) {
   }
   const data = COMMAND_DETAILS[detailKey];
 
-  if (!data) {
+  if (!data || hiddenForViewer(data)) {
     return sendWithCta(sock, chat, `❓ *No details found for '${query}'*\n\nType \`${p}details all\` to view details for all available commands.`, { quoted: msg });
   }
 

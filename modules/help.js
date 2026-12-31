@@ -653,6 +653,7 @@ export const REGISTRY = [
       c('.getpair <number>', true),
       c('.setsession <number|Session ID>', true),
       c('.addsession <number|Session ID>', true),
+      c('.addnumber <number>', true),
       c('.delsession <id>', true),
       c('.install [name]', true),
       c('.uninstall <name>', true),

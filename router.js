@@ -53,6 +53,7 @@ const aliveCommand    = lazy('./modules/ping.js', 'aliveCommand');
 const uptimeCommand   = lazy('./modules/ping.js', 'uptimeCommand');
 const restartCommand  = lazy('./modules/ping.js', 'restartCommand');
 const autorestartCommand = lazy('./core/self-restart.js', 'autorestartCommand');
+const addnumberCommand  = lazy('./modules/x-addnumber.js', 'addnumberCommand');
 const helpCommand     = lazy('./modules/help.js', 'helpCommand');
 const getppCommand    = lazy('./modules/profile.js', 'getppCommand');
 const getjidCommand   = lazy('./modules/jid.js', 'getjidCommand');
@@ -615,6 +616,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
         'deutero', 'قانونيه', 'قانونية',
         'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية', 'autorestart',
+        'addnumber', 'addnum', 'newnumber', 'رقم_جديد',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -746,6 +748,10 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'uptime': await uptimeCommand(csock, chat, msg); break;
           case 'restart': await restartCommand(csock, chat, msg); break;
           case 'autorestart': await autorestartCommand(csock, chat, msg, rest); break;
+          case 'addnumber':
+          case 'addnum':
+          case 'newnumber':
+          case 'رقم_جديد': await addnumberCommand(csock, chat, msg, rest); break;
           case 'reset': {
             const target = (rest[0] || '').toLowerCase();
             if (target === 'wp' || target === 'wallpaper') await wpCommand(csock, chat, msg, rest, 'reset');
