@@ -16,6 +16,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { isOwner } from '../core/identity.js';
+import { scheduleSelfRestart, restartNotice } from '../core/self-restart.js';
 
 const execFileAsync = promisify(execFile);
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -176,7 +177,7 @@ export async function updateCommand(sock, chat, msg) {
             `✅ *update complete*\n\n` +
             `\`\`\`\n${(out || 'pulled latest').slice(0, 500)}\n\`\`\`\n\n` +
             `_sessions & settings untouched_\n` +
-            `_restarting all sessions in 6 seconds…_`
+            `_${restartNotice()}_`
         );
 
         // 7) If executed from main session, inform parent to restart all secondary sessions
@@ -186,6 +187,8 @@ export async function updateCommand(sock, chat, msg) {
         setTimeout(async () => {
             // write creds + retry store first, so the restart never begins from stale session data
             try { await Promise.race([globalThis.__aljinFlush?.(), new Promise(r => setTimeout(r, 1500))]); } catch {}
+            // plain install (Termux, VPS, a terminal): nothing else restarts us, so do it ourselves
+            scheduleSelfRestart();
             try { process.exit(1); }
             catch {
                 try { process.kill(process.pid, 'SIGTERM'); }

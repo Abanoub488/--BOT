@@ -368,6 +368,7 @@ Stuck while deploying? Message the developer on WhatsApp. Support is free and ne
 | Religion mode and Christian tools | `.religion` (`.religion christian\|muslim\|off`, `.religion on\|off <command>`) `.verse` `.psalm` `.saint` `.prayer` `.coptic` `.psalms` `.gospel` `.book <سفر>` `.deutero` `.feasts` | [Christian tools](docs/christian-tools.md) |
 | AI Commands | `.ai <what you want>` `.ai list` `.ai on/off <name>` `.ai del <name>` | [AI Commands](docs/ai-commands.md) |
 | Change commands | `.rename <command> <new name>` `.rename list` `.rename reset` `.rename on/off` | [Change commands](docs/change-commands.md) |
+| Auto-restart | `.autorestart` `.autorestart on` `.autorestart off` | [Troubleshooting](docs/whatsapp-bot-troubleshooting.md#the-bot-stays-down-after-update) |
 | Scheduling | `.schedule` for groups, channels and chats, including group open/close | [Features](docs/features.md#scheduling) |
 | Group admin | `.kick` `.promote` `.tagall` `.antilink` `.antispam` `.warn` `.gshield` | [Features](docs/features.md#group-management) |
 | AI and documents | `.jin` `.bot` `.gemini` `.ppt` `.ocr` `.tts` `.subtitle` | [Features](docs/features.md#ai-speech-and-documents) |

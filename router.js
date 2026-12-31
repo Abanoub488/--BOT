@@ -52,6 +52,7 @@ const pingCommand     = lazy('./modules/ping.js', 'pingCommand');
 const aliveCommand    = lazy('./modules/ping.js', 'aliveCommand');
 const uptimeCommand   = lazy('./modules/ping.js', 'uptimeCommand');
 const restartCommand  = lazy('./modules/ping.js', 'restartCommand');
+const autorestartCommand = lazy('./core/self-restart.js', 'autorestartCommand');
 const helpCommand     = lazy('./modules/help.js', 'helpCommand');
 const getppCommand    = lazy('./modules/profile.js', 'getppCommand');
 const getjidCommand   = lazy('./modules/jid.js', 'getjidCommand');
@@ -317,7 +318,7 @@ function getEphotoList() {
 
 // ─────────────────────────────────────────────
 const CRITICAL_COMMANDS = new Set([
-  'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية',
+  'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية', 'autorestart', 'الرجوع_التلقائي',
   'ghost', 'logging', 'peek', 'lurk', 'schedule', 'nschedule', 'username', 'stickerpack', 'disappearing', 'hddp', 'fulldp',
   'vv', 'viewonce',
   'kick', 'add', 'promote', 'demote',
@@ -613,7 +614,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
         'coptic', 'قبطي', 'psalms', 'مزامير', 'christian', 'gospel', 'انجيل', 'إنجيل', 'قرآن',
         'bible', 'سفر', 'mushaf', 'مصحف', 'feasts', 'اعياد', 'أعياد', 'feast', 'عيد',
         'deutero', 'قانونيه', 'قانونية',
-        'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية',
+        'ai', 'aicommands', 'rename', 'changecommands', 'cmdrename', 'تسميه', 'تسمية', 'autorestart',
         'relocation', 'details', 'settings', 'forward', 'ytcookies', 'fetch',
         'exifwipe', 'sanitize', 'trim', 'tomp3', 'vn', 'compress', 'extracompress',
         'ocr', 'readtext', 'barcode', 'vcard', 'tts',
@@ -744,6 +745,7 @@ export async function dispatch(sock, update, sessionId = 'main') {
           case 'alive': await aliveCommand(csock, chat, msg); break;
           case 'uptime': await uptimeCommand(csock, chat, msg); break;
           case 'restart': await restartCommand(csock, chat, msg); break;
+          case 'autorestart': await autorestartCommand(csock, chat, msg, rest); break;
           case 'reset': {
             const target = (rest[0] || '').toLowerCase();
             if (target === 'wp' || target === 'wallpaper') await wpCommand(csock, chat, msg, rest, 'reset');

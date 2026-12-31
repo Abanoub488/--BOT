@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import { isOwner } from '../core/identity.js';
+import { scheduleSelfRestart } from '../core/self-restart.js';
 import { sendWithCta } from '../lib/buttons.js';
 import { autoHealStatus } from '../core/autoheal.js';
 import {
@@ -424,6 +425,8 @@ export async function restartCommand(sock, chat, msg) {
     }
     await sock.sendMessage(chat, { text: '🔄 *Restarting 𝐔𝐀𝟎𝟕 server…*' }, { quoted: msg });
     setTimeout(() => {
+        // plain install: come back by ourselves; under a panel/pm2 that stays their job
+        scheduleSelfRestart();
         process.exit(0);
     }, 1000);
 }

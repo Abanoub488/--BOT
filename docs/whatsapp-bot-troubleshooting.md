@@ -6,6 +6,25 @@
 
 `.sticker` on a video with sound sends one native sound sticker. If it shows as a plain sticker, your WhatsApp app may not have sound stickers yet (update it). Check the console for `[sticker] sound sticker sent` or `[sticker:sound] …`. `.sticker split` or `WA_SOUND_STICKER=0` sends sticker + audio separately. If anything fails, the bot says why in the chat.
 
+## The bot stays down after `.update`
+
+`.update` pulls the new files, installs dependencies if they changed, and then has to
+restart the process. On a panel or pm2 the panel starts it again. On a plain install
+(Termux, a VPS, a normal terminal) nothing did, so the bot simply stopped.
+
+Since this version it brings itself back: before exiting it starts a small detached
+helper that waits for the old process to disappear and then runs the exact same command
+again — same node, same `--number`, same folder, same console output. Nothing to install
+and nothing to configure.
+
+- `.autorestart` shows whether it is on and who is in charge (the bot itself, or pm2 /
+  Pterodactyl / docker / systemd when those are detected — they are left to do it, so two
+  copies never run at once).
+- `.autorestart off` turns it off if you would rather start the bot by hand.
+
+If the bot still does not come back, run the start command yourself once and look at the
+console: the error that stopped it is printed there.
+
 ## The bot logged out: where did my session go?
 
 It is renamed to `session.bak-<time>` next to the old session folder (the newest 3 are kept). These folders contain your login, so keep them private.

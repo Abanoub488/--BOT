@@ -226,6 +226,7 @@ export const REGISTRY = [
       c('.ping'),
       c('.uptime'),
       c('.restart', true),
+      c('.autorestart <on|off>', true),
       c('.imenu <on|off|preview|card|quote> [url]', true),
       c('.cpu', true),
       c('.gpu', true),
