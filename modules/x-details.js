@@ -193,9 +193,33 @@ const ALIASES = {
 };
 for (const [a, v] of Object.entries(ALIASES)) X_DETAILS[a] = X_DETAILS[v];
 
-/** details entries that only the owner may see at all (others get "no details") */
-export const OWNER_ONLY_DETAILS = new Set(['addsession']);
-for (const k of OWNER_ONLY_DETAILS) if (X_DETAILS[k]) X_DETAILS[k].ownerOnly = true;
+/**
+ * details entries that only the owner may see at all (others get "no details").
+ * Two sources, both already the bot's own:
+ *   • the `owner` column of the rows above — the menus hide those from everyone else;
+ *   • base commands the router refuses for a non-owner (CRITICAL_COMMANDS in
+ *     router.js) or that check the owner first in their own module.
+ */
+export const OWNER_ONLY_DETAILS = new Set([
+    ...SECTIONS.flatMap((s) => s.rows.filter((r) => r[4]).map((r) => r[0])),
+    // router.js CRITICAL_COMMANDS — "⛔ Owner only." for everyone but the owner
+    'activity', 'add', 'addowner', 'aicommands', 'antilink', 'antispam', 'antisticker', 'approveall',
+    'archive', 'chatstats', 'clearchat', 'cpu', 'cpulimit', 'declineall', 'delowner', 'delsession',
+    'delvar', 'demote', 'disappearing', 'getvar', 'ghost', 'gitdl', 'gpu', 'imenu', 'install', 'join',
+    'kick', 'kickall', 'kickcc', 'leave', 'logging', 'lurk', 'mfdl', 'mode', 'mute', 'pdd', 'pdl',
+    'pdlzip', 'peek', 'pinchat', 'prefix', 'presence', 'promote', 'ram', 'ramlimit', 'rejectcalls',
+    'replymode', 'restart', 'rom', 'schedule', 'setabout', 'setgpp', 'setpp', 'setsession', 'setvar',
+    'stalk', 'stickerpack', 'tag', 'unarchive', 'uninstall', 'unmute', 'unpinchat', 'update', 'url',
+    'ytcookies',
+    // owner-gated in their own module instead of the router's list
+    'block', 'blocklist', 'close', 'getpair', 'getstatus', 'ginfo', 'noaction', 'open', 'ownerlist',
+    'protection', 'setgdesc', 'setstatus', 'statusalert', 'tagall', 'unblock', 'unblockall', 'upload',
+    'watch',
+    // .settings prints the bot's feature states (modules/settings-cmd.js)
+    'settings',
+]);
+// a second name for an owner-only command stays hidden too (e.g. .assistance → .assistant)
+for (const [alias, verb] of Object.entries(ALIASES)) if (OWNER_ONLY_DETAILS.has(verb)) OWNER_ONLY_DETAILS.add(alias);
 
 /** Categories for modules/help.js — [{ id, icon, title, commands:[{cmd, ownerOnly}] }] */
 export const X_MENU = SECTIONS.map((s) => ({

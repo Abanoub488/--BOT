@@ -667,6 +667,10 @@ export async function antidemoteCommand(sock, chat, msg, args) {
 
 // ── .purge [count] ──────────────────────────────────────────────────────────
 export async function purgeCommand(sock, chat, msg, args) {
+  if (!isGroup(chat)) return sock.sendMessage(chat, { text: '❌ Group only.' }, { quoted: msg });
+  if (!(await canManageGroup(sock, chat, msg))) {
+    return sock.sendMessage(chat, { text: '⛔ Group admins or owner only.' }, { quoted: msg });
+  }
   try {
     let count = parseInt(args?.[0] || '10', 10);
     if (isNaN(count) || count < 1) count = 10;

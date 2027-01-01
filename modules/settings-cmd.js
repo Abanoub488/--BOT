@@ -8,6 +8,7 @@ import { getPrefix, getReplyMode } from '../core/settings.js';
 import { sendWithCta } from '../lib/buttons.js';
 import { getMaxDownloadMB, getVideoHeight } from '../core/limits.js';
 import { getOwnerDetails } from '../core/identity.js';
+import { ownerOnly } from '../lib/targets.js';
 
 function safeReadJson(filePath, fallback) {
   try {
@@ -19,6 +20,7 @@ function safeReadJson(filePath, fallback) {
 }
 
 export async function settingsCommand(sock, chat, msg) {
+  if (ownerOnly(sock, chat, msg)) return;
   const ghostState = safeReadJson(inState('ghost.json'), { on: true, edit: true });
   const lurkState = safeReadJson(inState('lurk.json'), { on: false, react: false, emoji: '❤️', download: true });
   const peekState = safeReadJson(inState('peek.json'), { auto: false, dest: 'owner', watchQuoted: true });
