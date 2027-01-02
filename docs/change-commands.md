@@ -35,8 +35,8 @@ it is now `.بينج`.
 - `.rename off` always brings the original names back, and `.rename` can never be renamed,
   so there is always a way back. `.update` cannot be renamed either.
 - `.details` and the help menus show the new name, and `.details <new name>` works.
-- AI Commands never touch this: `.ai` only writes code for you to add, it cannot rename,
-  register or delete anything the bot already has.
+- AI Commands never touch this: `.ai` only reads the command list to tell you which command
+  does what you described. It cannot rename, register or delete anything the bot already has.
 
 ## Rules
 

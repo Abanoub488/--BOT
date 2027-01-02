@@ -1,62 +1,65 @@
-# AI — command code
+# AI — find a command
 
-Describe the command you want in plain Arabic and the AI writes it for you: a complete
-module file for `modules/`, the one-line router hookup, and a `.details` row when the
-command belongs there — all ready to copy.
+Describe what you want in plain Arabic and `.ai` tells you the command that already does it:
+its real name, what it does, and how to call it.
+
+```
+.ai عايز أمر يجيب صورة أي حد
+```
+
+```
+✅ *.getpp* — بيجيب صورة بروفايل أي حد
+📌 الاستخدام: `.getpp [number_or_jid]`
+_🔎 من فهرس أوامر البوت_
+```
 
 [← Back to the README](../README.md) · [All docs](./README.md)
 
-**The bot does not register, store or run anything.** It writes code; you add it. Until
-you drop the file in and restart, nothing changes.
-
-## Using it
+**It only ever answers with a command the bot really has.** It cannot write code, register
+anything, or name a command that does not exist. If nothing in the bot does what you
+described, it says so:
 
 ```
-.ai أمر يقول نكتة مصرية جديدة كل مرة
-.ai أمر يرد بآية عشوائية من المزامير
-.ai أمر يحسبلي الفرق بين تاريخين
+❓ مفيش أمر في البوت بيعمل كده.
+
+اكتب *.details all* تشوف كل الأوامر، أو *.help* للقائمة.
 ```
 
-The answer is the file, the hookup and a note:
+## How it looks
 
-````
-🤖 نكتة
-
-ملف modules/x-nokta.js — انسخه كملف جديد في فولدر modules/، و بعدين ضيف سطر الربط.
-
-```js
-// modules/x-nokta.js
-import ...
-export async function noktaCommand(sock, chat, msg) { ... }
+```
+.ai عايز أمر يحول الصورة لملصق
+.ai حاجة تقولي حالة الجو
+.ai أمر يشيل عضو من الجروب
+.ai أمر يقرا النص اللي في صورة
+.ai أمر يكتب الكلام اللي في الصوت
 ```
 
-// 1) في أول router.js مع باقي الـ lazy loaders:
-const noktaCommand = lazy('./modules/x-nokta.js', 'noktaCommand');
+## How the search works
 
-// 2) جوه switch (verb) في router.js:
-case 'nokta': await noktaCommand(csock, chat, msg, rest); break;
-````
+It looks in the bot's own catalogue: every command in `.details` plus the help menus
+(`modules/help.js` `REGISTRY`) — name, what it does and how it is called. Two passes run
+over it:
 
-Then `.restart` (or `.update` on his own install) and the command is live.
+1. **A keyword pass** (`lib/command-catalog.js`): his Arabic is folded to one spelling
+   (أ/ا، ى/ي، ة/ه), the glue words are dropped, and each command has its own Arabic words —
+   "ملصق" for `.sticker`, "صورة بروفايل" for `.getpp`, "الكلام اللي في الصوت" for `.trb`.
+   A clear hit is answered straight away, with no AI call at all, so it still works when
+   every AI provider is busy. The reply ends with `_🔎 من فهرس أوامر البوت_`.
+2. **The AI pass**, only when the keyword pass is not sure: the whole catalogue goes to the
+   AI as context and it picks one command from it (or none). Its pick is checked against the
+   catalogue before it is sent — a name that is not in the list is never shown. That reply
+   ends with `_🤖 من مطابقة الـ AI على فهرس الأوامر_`.
 
-If the code is too long for one WhatsApp message, it arrives as a `.js` file you download
-and drop into `modules/` — the router lines come in the caption.
-
-## What the AI is told
-
-The prompt pins the repo's own conventions, so the code fits without editing:
-
-- one file, one export: `export async function <name>Command(sock, chat, msg, args = [])`
-- `sock.sendMessage(chat, { text }, { quoted: msg })` for the reply, a document for long output
-- no new dependencies — only `node:` builtins and what the repo already has (`core/settings.js`,
-  `core/identity.js`, `core/paths.js`, `lib/buttons.js`, `lib/ai.js`)
-- Arabic text for anything the user reads, settings through `getSetting`/`setSetting`
-- under ~120 lines, and a verb that does not collide with a command the bot already has
+If the AI cannot be reached, a weak keyword hit is still shown, marked plainly as the
+closest one (`🔸 أقرب أمر موجود`). Nothing is guessed.
 
 ## Limits worth knowing
 
-- It is owner-only, and it needs the AI providers to answer. Without a key the free tier can
-  be busy; a free key from aistudio.google.com/apikey set with `.setvar GEMINI_API_KEY <key>`
-  makes it reliable.
-- The code is a draft written by a model. Read it before you add it: it is not run, checked
-  or sandboxed by the bot.
+- Owner-only.
+- The keyword pass knows the words written for it; anything worded very differently goes to
+  the AI pass. Without a key the free tier can be busy — a free key from
+  aistudio.google.com/apikey set with `.setvar GEMINI_API_KEY <key>` makes the second pass
+  reliable. The first pass does not need a key.
+- It answers with what the command does, not with a tutorial. `.details <command>` has the
+  full usage lines and examples.

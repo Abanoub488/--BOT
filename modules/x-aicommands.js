@@ -1,135 +1,115 @@
 // ─────────────────────────────────────────────
 //  𝐔𝐀𝟎𝟕 · modules/x-aicommands.js
-//  .ai — describe the command you want, get the code for it.
+//  .ai — tell it what you want, it tells you the command that already does it.
 //
-//  .ai <الوصف>   a complete module file for that command, written to this repo's
-//                conventions, plus the exact one-line router hookup
+//  .ai <الوصف>   the real command: its name, what it does, how to call it
 //  .ai           how it works
 //
-//  Nothing here registers, stores or runs anything: the answer is code you copy
-//  into the repo yourself (or drop in from the .js file it sends when the code is
-//  too long for a message). The bot keeps behaving exactly as before until you
-//  add the file and the hookup line.
+//  It never writes code and never invents a command. Every name it answers with comes from
+//  the bot's own catalogue (lib/command-catalog.js — the menu registry plus .details).
+//  The keyword pass runs first and answers on its own; the AI is asked only when that pass
+//  finds nothing clear, and its pick is checked against the same catalogue before it is sent.
+//  When nothing fits, it says so plainly.
 // ─────────────────────────────────────────────
 import { isOwner } from '../core/identity.js';
 import { getPrefix } from '../core/settings.js';
 import { aiChat } from '../lib/ai.js';
+import { getCatalog, find, promptBlock, usageLine } from '../lib/command-catalog.js';
 
-const MAX_MESSAGE_CHARS = 3200;      // above this the code goes out as a .js file
+const STRONG = 6;      // a keyword score that answers without the AI
+const WEAK = 3;        // a plausible hit to fall back on when the AI cannot be reached
 
 const send = (sock, chat, msg, text) => sock.sendMessage(chat, { text }, { quoted: msg });
 
-// verbs the bot already answers to, so the generated command never collides
-const TAKEN = [
-  'ai', 'aicommands', 'rename', 'changecommands', 'help', 'menu', 'ping', 'alive', 'uptime', 'restart',
-  'settings', 'details', 'prefix', 'mode', 'replymode', 'lang', 'usermanual', 'update', 'owner',
-  'script', 'repo', 'dl', 'download', 'mp3', 'play', 'ytv', 'video', 'ytdl', 'yt', 'yta', 'youtube',
-  'twitter', 'tw', 'pinterest', 'pin', 'threads', 'reddit', 'instagram', 'ig', 'tiktok', 'fb',
-  'sticker', 's', 'toimg', 'tovid', 'tomp3', 'vv', 'viewonce', 'peek', 'lurk', 'ghost', 'antilink',
-  'antispam', 'kick', 'add', 'promote', 'demote', 'tagall', 'hidetag', 'purge', 'warn', 'warns',
-  'welcome', 'goodbye', 'schedule', 'nschedule', 'block', 'unblock', 'gemini', 'bot', 'assistant',
-  'ocr', 'readtext', 'tts', 'vn', 'weather', 'define', 'wiki', 'wikipedia', 'quran', 'sora', 'para',
-  'muslim', 'bukhari', 'prayertimes', 'pts', 'search', 'quransearch', 'islamsearch', 'religion',
-  'verse', 'psalm', 'saint', 'prayer', 'coptic', 'psalms', 'gospel', 'bible', 'feasts', 'deutero',
-  'addsession', 'session', 'setsession', 'delsession', 'getpair', 'autorestart', 'book', 'books',
-];
+const SYSTEM = (catalog) => `أنت بتدوّر على أمر موجود في بوت واتساب اسمه 𝐔𝐀𝟎𝟕.
+تحت فهرس أوامر البوت الحقيقية: اسم الأمر — بيعمل إيه.
 
-const SYSTEM = `أنت تكتب أوامر لبوت واتساب اسمه 𝐔𝐀𝟎𝟕 (Node.js، ESM، مكتبة Baileys v7).
-المطلوب: ملف موديول واحد كامل للأمر اللي المستخدم وصفه، + سطر الربط في الراوتر.
+شغلك: تشوف وصف المستخدم و تقول هو في أمر في الفهرس بيعمل كده ولا لأ.
 
-قواعد لازم تلتزم بها حرفياً:
-1. الملف كامل و صالح للتشغيل كما هو: يبدأ بتعليق قصير، ثم import، ثم التصدير.
-2. التصدير الوحيد المطلوب: export async function <name>Command(sock, chat, msg, args = []) { ... }
-3. الإرسال: sock.sendMessage(chat, { text }, { quoted: msg }) — و لو الرسالة طويلة استخدم document.
-4. ممنوع أي مكتبة جديدة. مسموح فقط: node:fs, node:path, node:child_process, node:util, node:crypto, node:buffer, node:url, fetch (المدمج).
-5. مسموح تستورد من الريبو نفسه: ../core/settings.js (getPrefix, getSetting, setSetting), ../core/identity.js (isOwner), ../core/paths.js (inState), ../lib/buttons.js (sendWithCta), ../lib/ai.js (aiChat).
-6. كل النصوص اللي المستخدم بيشوفها بالعربي المصري البسيط.
-7. لو الأمر محتاج إعدادات، خزّنها بـ getSetting/setSetting — مش ملفات جديدة.
-8. كود قصير و مباشر: أقل من 120 سطر، من غير تعقيد و من غير try/catch زيادة.
-9. لو الأمر خطر أو مش واضح، اختار أبسط تفسير معقول.
-10. اسم الأمر (verb) كلمة واحدة صغيرة، مش من الأسماء المحجوزة دي: ${TAKEN.join(', ')}.
+قواعد لازم تلتزم بها:
+1. اختار أمر واحد بس، و اسمه يكون مكتوب في الفهرس حرفياً. ممنوع تخترع أمر أو تكتب اسم مش موجود في الفهرس.
+2. لو مفيش أمر بيعمل اللي المستخدم عايزه، رجّع found=false. متقربش أي أمر تاني.
+3. الرد JSON بس، من غير أي كلام حواليه:
+{"found":true,"verb":"getpp","why":"بيجيب صورة بروفايل أي حد"}
+{"found":false}
+4. "why" جملة عربية قصيرة (أقل من 12 كلمة) بتقول الأمر بيعمل إيه.
 
-رجّع JSON فقط، من غير أي كلام حواليه، بالشكل ده:
-{"verb":"اسم الأمر","title":"عنوان قصير","code":"محتوى الملف كامل كسلسلة واحدة مع \\n","import_line":"const nameCommand = lazy('./modules/x-name.js', 'nameCommand');","router":"case 'verb': await nameCommand(csock, chat, msg, rest); break;","notes":"سطر أو اتنين للمستخدم عن أي حاجة محتاج يعرفها"}`;
-
-export function stripFences(text) {
-  let t = String(text || '').trim();
-  const fence = t.match(/```(?:json|js|javascript)?\s*([\s\S]*?)```/i);
-  if (fence) t = fence[1].trim();
-  if (!t.startsWith('{')) {
-    // the model wrapped the JSON in a sentence — keep what is between the outermost braces
-    const a = t.indexOf('{');
-    const b = t.lastIndexOf('}');
-    if (a !== -1 && b > a) t = t.slice(a, b + 1);
-  }
-  return t;
-}
-
-export function parseSpec(raw) {
-  let data;
-  try { data = JSON.parse(stripFences(raw)); } catch { return null; }
-  if (!data || typeof data !== 'object') return null;
-  const code = String(data.code || '').trim();
-  if (!code || !/export\s+(async\s+)?function|export\s+const/.test(code)) return null;
-  const verb = String(data.verb || '').trim().toLowerCase().replace(/[^\p{L}\p{N}_]/gu, '').slice(0, 24);
-  const file = String(data.file || (verb ? `modules/x-${verb}.js` : 'modules/x-new.js')).trim();
-  return {
-    verb: verb || 'newcmd',
-    title: String(data.title || verb || 'New command').trim(),
-    code,
-    importLine: String(data.import_line || '').trim(),
-    router: String(data.router || '').trim(),
-    notes: String(data.notes || '').trim(),
-    file: file.startsWith('modules/') ? file : `modules/x-${file.replace(/^.*\//, '')}`,
-  };
-}
+الفهرس:
+${promptBlock(catalog)}`;
 
 function helpText(prefix) {
   const p = prefix || '.';
   return [
-    '🤖 *AI — كود الأمر*',
+    '🤖 *AI — دور على أمر موجود*',
     '',
-    `اكتب اللي انت عايزه و أنا أكتبلك كود الأمر كامل، انت تضيفه بنفسك:`,
-    `*${p}ai أمر يقول نكتة مصرية كل مرة*`,
+    'اكتب اللي انت عايزه و أنا أدوّر في أوامر البوت و أقولك الأمر الجاهز:',
+    `*${p}ai عايز أمر يجيب صورة أي حد*`,
     '',
-    'الرد بيبقى فيه:',
-    '• ملف الموديول كامل جاهز للنسخ',
-    '• سطر الربط في الراوتر',
-    '• سطر الديتيلس لو الأمر محتاج',
-    '',
-    'لو الكود طويل، بيتبعتلك كملف `.js` تنزّله و تحطه في فولدر `modules/`.',
-    '',
-    '_مفيش حاجة بتشتغل لوحدها — البوت مش بيسجل الأمر و لا بيحفظه._',
+    'الرد بيبقى: الأمر + بيعمل إيه + طريقة استخدامه.',
+    'لو مفيش أمر بيعمل كده، أقولك مفيش — مش بكتب كود و لا بختار أسماء من عندي.',
   ].join('\n');
 }
 
-/** the copy-paste answer for a spec: one message when it fits, otherwise a .js file */
-export function renderReply(spec) {
-  const hookup = [
-    spec.importLine ? `// 1) في أول router.js مع باقي الـ lazy loaders:\n${spec.importLine}` : '',
-    spec.router ? `// 2) جوه switch (verb) في router.js:\n${spec.router}` : '',
-  ].filter(Boolean).join('\n\n');
+/** one short line, no code, no backticks */
+function cleanLine(text, max = 160) {
+  const t = String(text || '')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/[`*_]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+}
 
-  const text = [
-    `🤖 *${spec.title}*`,
-    '',
-    `ملف *${spec.file}* — انسخه كملف جديد في فولدر \`modules/\`${hookup ? '، و بعدين ضيف سطر الربط' : ''}.`,
-    '',
-    '```js',
-    spec.code,
-    '```',
-    hookup ? `\n${hookup}` : '',
-    spec.notes ? `\n📌 ${spec.notes}` : '',
-    `\n_مفيش حاجة اتسجلت — الأمر هيشتغل بعد ما تضيف الملف و سطر الربط و تعمل .restart_`,
-  ].filter(Boolean).join('\n');
+/** the answer for one catalogue entry */
+export function answerText(entry, prefix = '.', { source = '', why = '', near = false } = {}) {
+  const p = prefix || '.';
+  const what = cleanLine(why) || entry.ar || cleanLine(entry.desc) || entry.title || 'أمر موجود في البوت';
+  const usage = usageLine(entry, p);
+  const lines = [
+    `${near ? '🔸 أقرب أمر موجود:' : '✅'} *${p}${entry.verb}* — ${what}`,
+    `📌 الاستخدام: \`${usage}\``,
+  ];
+  if (source) lines.push(`_${source}_`);
+  return lines.join('\n');
+}
 
-  return {
-    asFile: text.length > MAX_MESSAGE_CHARS,
-    text,
-    code: spec.code,
-    fileName: spec.file.split('/').pop() || 'x-command.js',
-    hookup,
-  };
+function notFoundText(prefix, { aiDown = false } = {}) {
+  const p = prefix || '.';
+  const lines = [
+    '❓ *مفيش أمر في البوت بيعمل كده.*',
+    '',
+    `اكتب *${p}details all* تشوف كل الأوامر، أو *${p}help* للقائمة.`,
+  ];
+  if (aiDown) lines.push('', '_مقدرتش أسأل الـ AI دلوقتي — ده بحث في فهرس الأوامر بس._');
+  return lines.join('\n');
+}
+
+/** the entry an AI reply points at, or null. A name that is not in the catalogue is dropped. */
+export function pickFromAi(raw, catalog) {
+  const text = String(raw || '').trim();
+  let data = null;
+  const braces = text.match(/\{[\s\S]*\}/);
+  if (braces) { try { data = JSON.parse(braces[0]); } catch { /* not JSON */ } }
+
+  if (data && data.found === false) return { found: false };
+
+  const asked = data ? String(data.verb || '').trim().toLowerCase().replace(/^[./]/, '') : '';
+  if (asked) {
+    const direct = catalog.byVerb.get(asked);
+    if (direct) return { found: true, entry: direct, why: data.why };
+    // a near-miss spelling of a real verb is still that verb
+    const close = [...catalog.byVerb.keys()].filter((v) => v.length >= 4 && (v.startsWith(asked) || asked.startsWith(v)));
+    if (close.length === 1) return { found: true, entry: catalog.byVerb.get(close[0]), why: data.why };
+    return { found: false };       // a name that does not exist is never shown
+  }
+
+  if (data) return null;           // found:true with no usable verb → treat as no answer
+
+  // no JSON at all: accept only a name the catalogue really has
+  const known = (text.toLowerCase().match(/[a-z0-9_]{3,}/g) || []).find((w) => catalog.byVerb.has(w));
+  if (known) return { found: true, entry: catalog.byVerb.get(known), why: '' };
+  if (/found"?\s*:\s*false/i.test(text)) return { found: false };
+  return null;
 }
 
 export async function aiCommand(sock, chat, msg, args = []) {
@@ -145,43 +125,47 @@ export async function aiCommand(sock, chat, msg, args = []) {
     return send(sock, chat, msg, helpText(prefix));
   }
 
-  await send(sock, chat, msg, '🤖 بكتبلك الكود… (ثواني)');
+  const catalog = await getCatalog();
+  const hits = find(request, catalog);
+  const best = hits[0] || null;
+  const second = hits[1] || null;
 
-  let raw = '';
+  // 1) the keyword pass is sure enough → answer from the catalogue, no AI needed
+  const confident = !!best && best.score >= STRONG && best.score - (second?.score || 0) >= 2;
+  if (confident) {
+    return send(sock, chat, msg, answerText(best.entry, prefix, { source: '🔎 من فهرس أوامر البوت' }));
+  }
+
+  // 2) let the AI read the same catalogue and pick, if it can be reached
+  let pick = null;
+  let aiDown = false;
   try {
     const res = await aiChat([
-      { role: 'system', content: SYSTEM },
-      { role: 'user', content: `الطلب: ${request}` },
-    ], { maxTokens: 2200 });
-    raw = typeof res === 'string' ? res : (res?.text || '');
+      { role: 'system', content: SYSTEM(catalog) },
+      { role: 'user', content: `الوصف: ${request}` },
+    ], { maxTokens: 200 });
+    pick = pickFromAi(typeof res === 'string' ? res : (res?.text || ''), catalog);
   } catch (e) {
-    return send(sock, chat, msg, `⚠️ مقدرتش أوصل للـ AI دلوقتي: ${String(e?.message || e).slice(0, 160)}\n\nجرّب تاني بعد شوية.`);
+    aiDown = true;
   }
 
-  const spec = parseSpec(raw);
-  if (!spec) {
-    return send(sock, chat, msg, [
-      '⚠️ الرد اللي رجع مش كود كامل.',
-      '',
-      'جرّب توصف الأمر أبسط، مثلاً:',
-      `*${prefix}ai أمر يرد بآية عشوائية من المزامير*`,
-    ].join('\n'));
+  if (pick?.found) {
+    return send(sock, chat, msg, answerText(pick.entry, prefix, {
+      source: '🤖 من مطابقة الـ AI على فهرس الأوامر',
+      why: pick.why,
+    }));
+  }
+  if (pick && pick.found === false) {
+    return send(sock, chat, msg, notFoundText(prefix));
   }
 
-  const reply = renderReply(spec);
-  if (!reply.asFile) return send(sock, chat, msg, reply.text);
+  // 3) no answer from the AI: a weak keyword hit is still worth naming, clearly as the closest
+  if (best && best.score >= WEAK) {
+    return send(sock, chat, msg, answerText(best.entry, prefix, {
+      source: '🔎 من فهرس أوامر البوت (الـ AI مش متاح دلوقتي)',
+      near: true,
+    }));
+  }
 
-  await sock.sendMessage(chat, {
-    document: Buffer.from(reply.code, 'utf8'),
-    fileName: reply.fileName,
-    mimetype: 'application/javascript',
-    caption: [
-      `🤖 *${spec.title}* — الملف كامل في المرفق (${reply.fileName})`,
-      reply.hookup ? `\n${reply.hookup}` : '',
-      spec.notes ? `\n📌 ${spec.notes}` : '',
-      `\n_حطه في \`${spec.file}\` و بعدين .restart_`,
-    ].filter(Boolean).join('\n'),
-  }, { quoted: msg }).catch(async (e) => {
-    await send(sock, chat, msg, `⚠️ الكود طويل و مش قادر أبعته كملف: ${String(e?.message || e).slice(0, 120)}`);
-  });
+  return send(sock, chat, msg, notFoundText(prefix, { aiDown }));
 }
